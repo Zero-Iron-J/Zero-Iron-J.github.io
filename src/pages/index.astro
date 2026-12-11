@@ -68,7 +68,7 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
     </div>
     <ol class="path">
       {path.map((p) => (
-        <li class:list={['path-step', 'reveal', { now: p.now }]}>
+        <li class:list={['path-step', 'reveal', { 'is-now': p.now }]}>
           <span class="path-dot" aria-hidden="true"></span>
           <span class="path-year mono">{p.year || '\u00a0'}</span>
           <a class="path-title" href={p.href}>{p.title}</a>
@@ -273,10 +273,10 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
   .path { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 28px 24px; }
   .path-step { position: relative; display: flex; flex-direction: column; gap: 8px; padding-top: 22px; border-top: 1px solid var(--line-strong); }
   .path-dot { position: absolute; top: -5px; left: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--text); }
-  .path-step.now .path-dot { background: var(--accent); box-shadow: 0 0 0 4px rgba(158, 79, 30, 0.15); }
-  .path-step.now { border-top-color: var(--accent); }
+  .path-step.is-now .path-dot { background: var(--accent); box-shadow: 0 0 0 4px rgba(158, 79, 30, 0.15); }
+  .path-step.is-now { border-top-color: var(--accent); }
   .path-year { font-size: 13px; color: var(--text-dim); }
-  .path-step.now .path-year { color: var(--accent); }
+  .path-step.is-now .path-year { color: var(--accent); }
   .path-title { font-family: var(--font-serif); font-weight: 600; font-size: 19px; line-height: 1.4; }
   .path-text { font-size: 14px; line-height: 1.7; color: var(--text-body); }
   .path-section { padding-top: 24px; }
