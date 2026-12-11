@@ -100,7 +100,7 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
 
     <!-- 자격증 -->
     {certifications.length > 0 && (
-      <section id="certifications" class="split reveal">
+      <section id="certifications" class="split reveal tight">
         <h2 class="split-title">자격증</h2>
         <div class="split-body">
           {certifications.map((c) => (
@@ -300,7 +300,8 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
   /* 학력: 디자인은 그대로, 위아래 간격만 줄여 경력과 붙임 */
   .blocks > .compact:first-child { margin-top: calc(var(--block-gap) * -0.35); }
   /* 줄 안쪽 여백은 다른 섹션과 같게 두어 제목·항목 정렬을 맞추고, 바깥 간격만 줄임 */
-  .compact + section { margin-top: calc(var(--block-gap) * -0.6 - 25px); }
+  /* 학력·경력·자격증은 이력서 한 묶음: 서로 같은 좁은 간격으로 붙임 */
+  .compact + section, .tight { margin-top: calc(var(--block-gap) * -0.6 - 25px); }
 
   @media (max-width: 640px) {
     .hero { padding-block: 56px 0; }
