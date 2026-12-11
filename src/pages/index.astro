@@ -6,7 +6,7 @@ import ProfilePhoto from '../components/ProfilePhoto.astro';
 import { talks, courses, bioListed, courseTotals, checkedAt } from '../lib/evidence';
 import {
   profile, links, projects, experience, training, teaching, education,
-  certifications, awards, skills, notes, ym, period, projectHref,
+  certifications, languages, awards, skills, notes, ym, period, projectHref,
 } from '../lib/profile';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -109,15 +109,39 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
       </div>
     </section>
 
-    <!-- 자격증 -->
-    {certifications.length > 0 && (
+    <!-- 자격증 · 어학 (어학 점수가 있으면 위에 먼저) -->
+    {(languages.length > 0 || certifications.length > 0) && (
       <section id="certifications" class="split reveal tight">
-        <h2 class="split-title">자격증</h2>
+        <h2 class="split-title">자격증 · 어학</h2>
         <div class="split-body">
+          {languages.map((l: any) => (
+            <div class="row">
+              <span class="row-date">{ym(l.issuedAt)}</span>
+              <div class="row-body"><div class="row-title">{l.name}{l.score && <span class="score"> {l.score}</span>}{(l.type || l.issuer) && <small class="nowrap">{[l.type, l.issuer].filter(Boolean).join(' · ')}</small>}</div></div>
+            </div>
+          ))}
           {certifications.map((c) => (
             <div class="row">
               <span class="row-date">{ym(c.issuedAt)}</span>
               <div class="row-body"><div class="row-title">{c.name}{(c.type || c.issuer) && <small class="nowrap">{[c.type, c.issuer].filter(Boolean).join(' · ')}</small>}</div></div>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <!-- 교육 이수 -->
+    {training.length > 0 && (
+      <section id="training" class="split reveal">
+        <h2 class="split-title">교육 이수</h2>
+        <div class="split-body">
+          {training.map((t) => (
+            <div class="row">
+              <span class="row-date">{t.status === 'in_progress' ? <span class="accent">진행 중</span> : period(t.startDate, t.endDate)}</span>
+              <div class="row-body">
+                <div class="row-title">{t.title}<small>{t.provider.replace(' (교육 운영)', '')}</small></div>
+                <p class="row-meta">{t.topics.join(' · ')}</p>
+              </div>
             </div>
           ))}
         </div>
@@ -170,24 +194,6 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
         ))}
       </div>
     </section>
-
-    <!-- 교육 이수 -->
-    {training.length > 0 && (
-      <section id="training" class="split reveal">
-        <h2 class="split-title">교육 이수</h2>
-        <div class="split-body">
-          {training.map((t) => (
-            <div class="row">
-              <span class="row-date">{t.status === 'in_progress' ? <span class="accent">진행 중</span> : period(t.startDate, t.endDate)}</span>
-              <div class="row-body">
-                <div class="row-title">{t.title}<small>{t.provider.replace(' (교육 운영)', '')}</small></div>
-                <p class="row-meta">{t.topics.join(' · ')}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-    )}
 
     <!-- 기술 -->
     <section id="skills" class="split reveal">
@@ -289,6 +295,7 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
   .skill-cat .accent, .skill-cat .dot-off, .legend .accent, .legend .dot-off { font-size: 9px; letter-spacing: 1px; vertical-align: 2px; }
   .row-text .line { display: block; }
   .tech span { white-space: nowrap; }
+  .score { font-family: var(--font-mono); font-size: 16px; font-weight: 500; color: var(--accent); }
   @media (min-width: 641px) { .nowrap { white-space: nowrap; } }
   /* 경력 → 관련 프로젝트 링크 */
   .related { align-self: flex-start; display: inline-flex; align-items: baseline; gap: 10px; margin-top: 4px; font-size: 14px; color: var(--accent); }

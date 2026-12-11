@@ -86,6 +86,8 @@ export const teaching: Json = {
   engagements: (data.teaching?.engagements ?? []).filter(canPublishDetails),
 };
 export const education: Json[] = data.education ?? [];
+/** 어학 점수: profile.json → languages: [{ name, score, issuedAt, issuer? }] (최신순) */
+export const languages: Json[] = [...(data.languages ?? [])].sort((a, b) => String(b.issuedAt ?? '').localeCompare(String(a.issuedAt ?? '')));
 export const certifications: Json[] = [...(data.certifications ?? [])].sort((a, b) =>
   b.issuedAt.localeCompare(a.issuedAt),
 );
