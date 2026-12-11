@@ -36,6 +36,7 @@ export const CATEGORY_KO: Record<string, string> = {
   'Robotics Software': '로봇 소프트웨어',
   'Robot Manipulation': '로봇 매니퓰레이션',
   'Data Science & Engineering': '데이터 사이언스 · 엔지니어링',
+  'Natural Language Processing': '자연어 처리 · AI',
 };
 
 export const SKILL_LEVEL: Record<string, { label: string; dots: number }> = {

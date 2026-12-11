@@ -111,7 +111,8 @@
         "NLP",
         "Machine Learning",
         "Deep Learning"
-      ]
+      ],
+      "projectId": "nlp-ai-service"
     }
   ],
   "training": [
@@ -405,6 +406,44 @@
       "titleKo": "교육시장 데이터 인텔리전스 플랫폼",
       "cardSummary": "데이터 수집부터 분석, BI 리포팅, 내부 탐색 서비스까지 하나로 연결한 시스템을 설계하고 운영했습니다.",
       "order": 2,
+      "publicationApproved": false
+    },
+    {
+      "id": "nlp-ai-service",
+      "title": "NLP Model Development & AI Service Architecture",
+      "category": "Natural Language Processing",
+      "featured": false,
+      "status": "professional_completed",
+      "period": {
+        "start": "2022-01",
+        "end": "2022-04"
+      },
+      "summary": "자연어 데이터 처리부터 NLP 모델 개발, AI 서비스 아키텍처 설계까지 수행한 실무 프로젝트.",
+      "contributions": [
+        "NLP 학습·분석용 데이터 전처리 및 정제",
+        "NLP AI 모델 개발 및 결과 검증",
+        "AI 서비스 아키텍처 설계",
+        "실무 결과 문서화 및 프로젝트 지원"
+      ],
+      "technologies": [
+        "Python",
+        "NLP",
+        "Machine Learning",
+        "Deep Learning"
+      ],
+      "media": {
+        "thumbnail": null,
+        "demoVideo": null
+      },
+      "links": {
+        "detail": null,
+        "repository": null,
+        "report": null
+      },
+      "publicationReviewRequired": true,
+      "titleKo": "NLP 모델 개발과 AI 서비스 설계",
+      "cardSummary": "자연어 데이터 처리부터 NLP 모델 개발, AI 서비스 아키텍처 설계까지 수행했습니다.",
+      "order": 5,
       "publicationApproved": false
     }
   ],
