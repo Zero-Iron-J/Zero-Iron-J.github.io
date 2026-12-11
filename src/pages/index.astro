@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import ProjectList from '../components/ProjectList.astro';
 import EvidenceLinks from '../components/EvidenceLinks.astro';
 import ProfilePhoto from '../components/ProfilePhoto.astro';
-import { talks, courses, courseTotals, checkedAt } from '../lib/evidence';
+import { talks, courses, bioListed, courseTotals, checkedAt } from '../lib/evidence';
 import {
   profile, links, projects, experience, training, teaching, education,
   certifications, languages, awards, notes, ym, period, projectHref,
@@ -14,10 +14,9 @@ const featured = projects.filter((p) => p.featured);
 const projectById = (id: string) => projects.find((p) => p.id === id);
 // 걸어온 길: 강의 이력 중 숫자·기관으로 바로 읽히는 순간만 골라 연혁으로. 모든 값은 아래 강의·발표의 증빙과 같음
 const path = [
-  { year: '2020.08', big: '100명', title: '서초구청 AI 코딩 여름캠프', text: '중학생 대상 파이썬·딥러닝, Zoom 실시간 수업' },
   { year: '2020.10', big: 'ETRI', title: '오픈 API 활용사례 세미나 발표', text: '음성인식 API로 만든 유아용 질의응답 비서' },
-  { year: '2022.03', big: '36강', title: 'AI 자율주행자동차 과정', text: '라즈베리파이·센서·OpenCV·CNN 공동 강사진' },
-  { year: '2026.09', big: '4.4 / 5', title: 'FastAPI 강좌 수강생 만족도', text: `국비과정 수강생 68명 · 담당 강좌 ${courseTotals.lessons}강, 영상 약 ${courseTotals.videoHours}시간`, now: true },
+  { year: '강사 약력', big: 'KRISS', title: '시각 인공지능 강의', text: '한국표준과학연구원' },
+  { year: '온라인 강좌', big: `${courseTotals.lessons}강`, title: '파이썬 · FastAPI 강좌 담당 강사', text: `영상 약 ${courseTotals.videoHours}시간 · 국비과정 만족도 4.4 / 5 (수강생 68명)`, now: true },
 ] as { year: string; big: string; title: string; text?: string; now?: boolean }[];
 // 걸어온 길 경로 곡선: 점 위치(CSS --rise 26px, 점 지름 12px)와 같은 좌표로 계산
 const RISE = 26;
@@ -161,7 +160,7 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
       <header class="journey-head">
         <span class="eyebrow mono">강의 연혁</span>
         <h2>걸어온 길</h2>
-        <p class="journey-lede">2020년부터,<br />AI와 데이터를 가르쳐 왔습니다.</p>
+        <p class="journey-lede">국가 연구기관과 온라인 강좌에서<br />AI와 파이썬을 가르쳐 왔습니다.</p>
       </header>
       <div class="route" style={`--n:${path.length}`}>
         <svg class="route-line" viewBox={`0 0 ${path.length * 200} ${routeH}`} preserveAspectRatio="none" aria-hidden="true">
@@ -181,7 +180,7 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
           ))}
         </ol>
       </div>
-      <p class="journey-src dim"><a href="#teaching">각 항목의 출처는 아래 강의 · 발표에 있습니다 ↓</a></p>
+      <div class="journey-src dim"><a href="#teaching">ETRI · 강좌 출처는 아래 강의 · 발표 ↓</a><span aria-hidden="true">·</span><span>KRISS는 공식 강좌 페이지 강사 약력</span><EvidenceLinks sources={bioListed.sourceList} inline /></div>
     </section>
 
     <!-- 강의 · 발표 -->
