@@ -81,6 +81,7 @@
         "Vercel",
         "OpenAI API"
       ],
+      "projectId": "education-market-intelligence",
       "publicationReviewRequired": true,
       "publicationApproved": false
     },

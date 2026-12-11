@@ -11,6 +11,7 @@ import {
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const featured = projects.filter((p) => p.featured);
+const projectById = (id: string) => projects.find((p) => p.id === id);
 const dots = (n: number) => ({ on: '●'.repeat(n), off: '●'.repeat(3 - n) });
 const path = [
   { year: '2020', title: 'AI 교육과 발표', text: 'ETRI 오픈 API 세미나 발표, 서초구청 AI 코딩 캠프 교육 참여', href: '#teaching' },
@@ -84,6 +85,13 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
                 </ul>
               )}
               {e.technologies?.length > 0 && <p class="row-meta tech">{e.technologies.map((t: string, i: number) => <>{i > 0 && ' · '}<span>{t}</span></>)}</p>}
+              {e.projectId && projectById(e.projectId) && (
+                <a class="related" href={base + projectHref(e.projectId)}>
+                  <span class="related-label">관련 프로젝트</span>
+                  <span class="related-title">{projectById(e.projectId).titleKo}</span>
+                  <span class="related-arrow" aria-hidden="true">→</span>
+                </a>
+              )}
             </div>
           </div>
         ))}
@@ -281,6 +289,13 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
   .skill-cat .accent, .skill-cat .dot-off, .legend .accent, .legend .dot-off { font-size: 9px; letter-spacing: 1px; vertical-align: 2px; }
   .row-text .line { display: block; }
   .tech span { white-space: nowrap; }
+  /* 경력 → 관련 프로젝트 링크 */
+  .related { align-self: flex-start; display: inline-flex; align-items: baseline; gap: 10px; margin-top: 4px; font-size: 14px; color: var(--accent); }
+  .related-label { font-size: 12px; font-weight: 600; color: var(--text-dim); }
+  .related-title { font-weight: 500; border-bottom: 1px solid transparent; transition: border-color 0.2s; }
+  .related-arrow { transition: transform 0.2s; }
+  .related:hover .related-title { border-color: currentColor; }
+  .related:hover .related-arrow { transform: translateX(3px); }
   .row.is-now .row-date, .row.is-now .row-title { color: var(--accent); }
   /* 학력: 디자인은 그대로, 위아래 간격만 줄여 경력과 붙임 */
   .blocks > .compact:first-child { margin-top: calc(var(--block-gap) * -0.35); }
