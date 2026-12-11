@@ -51,6 +51,21 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
   </section>
 
   <div class="container blocks">
+    <!-- 학력 -->
+    <section id="education" class="split reveal compact">
+      <h2 class="split-title">학력</h2>
+      <div class="split-body">
+        {education.map((ed) => (
+          <div class="row">
+            <span class="row-date">{period(ed.startDate, ed.endDate)}</span>
+            <div class="row-body">
+              <div class="row-title">{ed.institution}<small>{ed.major} {ed.degree}</small></div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
     <!-- 경력 -->
     <section id="experience" class="split reveal">
       <h2 class="split-title">경력</h2>
@@ -72,21 +87,6 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
       </div>
     </section>
 
-    <!-- 학력 -->
-    <section id="education" class="split reveal">
-      <h2 class="split-title">학력</h2>
-      <div class="split-body">
-        {education.map((ed) => (
-          <div class="row">
-            <span class="row-date">{period(ed.startDate, ed.endDate)}</span>
-            <div class="row-body">
-              <div class="row-title">{ed.institution}<small>{ed.major} {ed.degree}</small></div>
-            </div>
-          </div>
-        ))}
-      </div>
-    </section>
-
     <!-- 자격증 -->
     {certifications.length > 0 && (
       <section id="certifications" class="split reveal">
@@ -101,17 +101,6 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
         </div>
       </section>
     )}
-
-    <!-- 대표 프로젝트 -->
-    <section id="projects" class="split reveal">
-      <div class="split-title">
-        <h2>대표 프로젝트</h2>
-        <p class="dim side-note">{featured.length}개 · 옆으로 넘겨 보기</p>
-      </div>
-      <div class="split-body">
-        <ProjectSlider projects={featured} />
-      </div>
-    </section>
 
     <!-- 강의 · 발표 -->
     <section id="teaching" class="split reveal">
@@ -157,6 +146,17 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
             </div>
           </div>
         ))}
+      </div>
+    </section>
+
+    <!-- 대표 프로젝트 -->
+    <section id="projects" class="split reveal">
+      <div class="split-title">
+        <h2>대표 프로젝트</h2>
+        <p class="dim side-note">{featured.length}개 · 옆으로 넘겨 보기</p>
+      </div>
+      <div class="split-body">
+        <ProjectSlider projects={featured} />
       </div>
     </section>
 
@@ -277,6 +277,9 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
   .skill-cat { font-family: var(--font-sans); font-size: 14px; font-weight: 500; color: var(--text); padding-top: 1px; }
   .skill-cat .accent, .skill-cat .dot-off, .legend .accent, .legend .dot-off { font-size: 9px; letter-spacing: 1px; vertical-align: 2px; }
   .row.is-now .row-date, .row.is-now .row-title { color: var(--accent); }
+  /* 학력: 한 줄로 짧게, 다음 섹션(경력)과 가깝게 */
+  .compact .row { padding-block: 10px; }
+  .compact + section { margin-top: calc(var(--block-gap) * -0.5); }
 
   @media (max-width: 640px) {
     .hero { padding-block: 56px 0; }
