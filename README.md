@@ -23,7 +23,6 @@ npm run dev      # http://localhost:4321
 ### 자주 하는 업데이트
 
 - **실험 기록 추가**: 해당 `.mdx` 파일의 `log:`에 한 줄 추가 (오래된 순으로 쓰면 화면엔 최신이 위로)
-- **지금 하고 있는 일**: `profile.json` → `profile.now`
 - **최종 업데이트 날짜**: `profile.json` → `updatedAt`
 - **데모 영상**: 영상 파일을 `public/media/`에 넣고 `projects[].media.demoVideo`에 `/media/파일.mp4`
 - **소개 문구**: `profile.json` → `profile.summaryLinesKo` (한 줄에 한 문장). `summaryKo`는 검색·공유 미리보기용으로 같은 내용을 한 문단으로 둡니다. 한 줄 문구 `taglineKo`는 모바일에서 쉼표 뒤에서 줄이 바뀝니다.

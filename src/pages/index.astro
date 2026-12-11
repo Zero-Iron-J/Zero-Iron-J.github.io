@@ -49,15 +49,6 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
         </p>
       </div>
     </div>
-
-    {profile.now?.length > 0 && (
-      <div class="now card">
-        <span class="now-label accent">● 지금 하고 있는 일</span>
-        {profile.now.map((n: any) =>
-          n.projectId ? <a class="underline" href={base + projectHref(n.projectId)}>{n.label}</a> : <span>{n.label}</span>,
-        )}
-      </div>
-    )}
   </section>
 
   <!-- 걸어온 길 -->
@@ -275,8 +266,6 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
   .summary .line { display: block; text-wrap: pretty; }
   .tagline { text-wrap: balance; }
   .m-br { display: none; }
-  .now { position: relative; margin-top: 56px; display: flex; flex-wrap: wrap; gap: 10px 32px; align-items: baseline; padding: 20px 24px; font-size: 15px; color: var(--text-body); }
-  .now-label { font-size: 13px; font-weight: 600; }
 
   .section { padding-block: var(--section-gap); }
   .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 32px; }
