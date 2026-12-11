@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import ProjectSlider from '../components/ProjectSlider.astro';
+import ProjectList from '../components/ProjectList.astro';
 import EvidenceLinks from '../components/EvidenceLinks.astro';
 import ProfilePhoto from '../components/ProfilePhoto.astro';
 import { talks, courses, bioListed, courseTotals, checkedAt } from '../lib/evidence';
@@ -12,14 +12,6 @@ import {
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const featured = projects.filter((p) => p.featured);
 const projectById = (id: string) => projects.find((p) => p.id === id);
-// 레이아웃 확인용 예시 카드: 로컬 개발 서버(npm run dev)에서만 보이고, 빌드·배포에는 절대 포함되지 않습니다.
-const samples = import.meta.env.DEV
-  ? [1, 2, 3].map((n) => ({
-      id: `sample-${n}`, href: '#projects', titleKo: `예시 프로젝트 ${n}`, title: `Sample Project ${n}`,
-      categoryKo: '예시', status: { label: '예시 카드', live: false }, media: { thumbnail: null },
-    }))
-  : [];
-const slides = [...featured, ...samples];
 const dots = (n: number) => ({ on: '●'.repeat(n), off: '●'.repeat(3 - n) });
 const path = [
   { year: '2020', title: 'AI 교육과 발표', text: 'ETRI 오픈 API 세미나 발표, 서초구청 AI 코딩 캠프 교육 참여', href: '#teaching' },
@@ -64,10 +56,10 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
     <section id="projects" class="split reveal">
       <div class="split-title">
         <h2>대표 프로젝트</h2>
-        <p class="dim side-note">{slides.length}개 · 옆으로 넘겨 보기</p>
+        <p class="dim side-note">로보틱스 · Physical AI<br />누르면 상세 내용</p>
       </div>
       <div class="split-body">
-        <ProjectSlider projects={slides} />
+        <ProjectList projects={featured} />
       </div>
     </section>
 

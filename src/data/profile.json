@@ -339,7 +339,7 @@
       },
       "titleKo": "ROS 2 엔지니어링 실습",
       "cardSummary": "ROS 2 기반 로봇 소프트웨어 구조를 익히고, Isaac Sim 시뮬레이션과 연동하고 있습니다.",
-      "order": 3
+      "order": 2
     },
     {
       "id": "robot-manipulation",
@@ -371,13 +371,13 @@
       },
       "titleKo": "로봇팔 기구학과 제어",
       "cardSummary": "로봇팔 기구학과 제어를 학습하고, 물리 시뮬레이션에서 물체를 집어 옮기는(Pick & Place) 실험을 하고 있습니다.",
-      "order": 4
+      "order": 3
     },
     {
       "id": "education-market-intelligence",
       "title": "Education Market Data Intelligence Platform",
       "category": "Data Science & Engineering",
-      "featured": true,
+      "featured": false,
       "status": "professional_completed",
       "period": {
         "start": "2025-04",
@@ -410,7 +410,7 @@
       "publicationReviewRequired": true,
       "titleKo": "교육시장 데이터 인텔리전스 플랫폼",
       "cardSummary": "데이터 수집부터 분석, BI 리포팅, 내부 탐색 서비스까지 하나로 연결한 시스템을 설계하고 운영했습니다.",
-      "order": 2,
+      "order": 4,
       "publicationApproved": false
     },
     {
