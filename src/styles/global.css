@@ -25,7 +25,7 @@
   --lead-gap: 56px;
   /* 섹션 사이 간격 (모든 섹션 공통) / 소개 아래 첫 섹션까지 */
   --block-gap: 84px;
-  --block-top: 72px;
+  --block-top: 83px;
   --gutter: 40px;
   --section-gap: 64px;
 }

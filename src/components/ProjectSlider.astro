@@ -15,7 +15,7 @@ const img = (src: string | null | undefined) => (src ? (src.startsWith('http') ?
       const src = img(p.media?.thumbnail);
       return (
         <li class="slide">
-          <a class="card-link" href={base + projectHref(p.id)}>
+          <a class="card-link" href={p.href ?? base + projectHref(p.id)}>
             <div class="thumb">
               {src ? (
                 <img src={src} alt={`${p.titleKo} 대표 이미지`} loading="lazy" decoding="async" />
