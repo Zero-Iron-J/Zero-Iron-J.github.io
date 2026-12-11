@@ -158,9 +158,8 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
 
     <!-- 걸어온 길: 두 번째 흐름의 표지. 소개의 곡선 모티프를 이어받아, 한 단계씩 올라가는 경로로 표현 -->
     <section id="path" class="journey reveal">
-      <span class="journey-num" aria-hidden="true">02</span>
       <header class="journey-head">
-        <span class="eyebrow mono">PART 02 · 이력 너머, 가르쳐 온 이야기</span>
+        <span class="eyebrow mono">이력 너머, 가르쳐 온 이야기</span>
         <h2>걸어온 길</h2>
         <p class="journey-lede">가르치며 쌓은 AI·하드웨어 경험에서<br />데이터, 로보틱스로.</p>
       </header>
@@ -284,10 +283,6 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
     position: relative; overflow: hidden; margin-top: calc(var(--block-gap) * 0.4);
     padding: 56px 48px 52px; background: var(--surface-muted); border-top: 1px solid var(--line-strong);
   }
-  .journey-num {
-    position: absolute; right: 28px; top: -18px; font-family: var(--font-serif); font-size: 168px; font-weight: 600;
-    line-height: 1; color: transparent; -webkit-text-stroke: 1px #d9d2c6; pointer-events: none; user-select: none;
-  }
   .journey-head { position: relative; display: flex; flex-direction: column; gap: 10px; max-width: 560px; }
   .eyebrow { font-size: 12px; color: var(--accent); letter-spacing: 0.04em; }
   .journey-head h2 { font-size: 26px; }
@@ -312,8 +307,7 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
 
   @media (max-width: 1100px) {
     .journey { padding: 44px 32px; }
-    .journey-num { font-size: 120px; top: -12px; right: 16px; }
-    .route { margin-top: 32px; }
+      .route { margin-top: 32px; }
     .route-line { display: none; }
     .steps { grid-template-columns: 1fr; gap: 24px; }
     .steps::before { content: ''; position: absolute; left: 5.5px; top: 8px; bottom: 8px; width: 1px; background: #bdb4a6; }
@@ -322,8 +316,7 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
   }
   @media (max-width: 640px) {
     .journey { padding: 36px 22px; margin-inline: calc(var(--gutter) * -1); }
-    .journey-num { font-size: 96px; }
-    .journey-lede { font-size: 18px; }
+      .journey-lede { font-size: 18px; }
   }
   /* 학력: 디자인은 그대로, 위아래 간격만 줄여 경력과 붙임 */
   .blocks > .compact:first-child { margin-top: calc(var(--block-gap) * -0.35); }
