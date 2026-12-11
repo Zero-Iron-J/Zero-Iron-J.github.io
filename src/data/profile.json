@@ -60,14 +60,18 @@
       "startDate": "2025-04",
       "endDate": "2026-05",
       "status": "completed",
-      "summary": "교육시장 데이터 인텔리전스 시스템을 설계·구축하고 데이터 분석 결과를 사업 의사결정에 연결했습니다.",
+      "summary": "교육시장 데이터 인텔리전스 시스템을 설계·구축하고, 분석 결과를 사업 의사결정에 연결했습니다.",
+      "summaryLines": [
+        "교육시장 데이터 인텔리전스 시스템을 설계·구축하고,",
+        "분석 결과를 사업 의사결정에 연결했습니다."
+      ],
       "responsibilities": [
-        "Python·PostgreSQL 기반 데이터 수집, 정제 및 자동화 파이프라인 설계·운영",
-        "Raw, Course, Company, BI의 4개 스키마를 활용한 데이터 모델링 및 원본 보존",
+        "데이터 수집·정제 자동화 파이프라인 설계·운영",
+        "원본을 보존하는 4단계 스키마 데이터 모델링",
         "교육시장·경쟁사 데이터 분석 및 BI 리포팅",
-        "Next.js·Vercel 기반 내부 데이터 탐색 서비스 구축 및 운영",
-        "OpenAI API를 활용한 BI 지표 설명 및 월간 HTML 리포팅 자동화",
-        "AI Pre-Campus 신규 사업 제안 총괄 및 KDT 수강생 멘토링"
+        "내부 데이터 탐색 웹 서비스 구축·운영",
+        "LLM 기반 BI 지표 해설·월간 리포트 자동화",
+        "AI Pre-Campus 신규 사업 제안 총괄, KDT 수강생 멘토링"
       ],
       "technologies": [
         "Python",
@@ -75,7 +79,6 @@
         "PostgreSQL",
         "Next.js",
         "Vercel",
-        "Google Sheets",
         "OpenAI API"
       ],
       "publicationReviewRequired": true,

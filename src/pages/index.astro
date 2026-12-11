@@ -75,12 +75,15 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
             <span class="row-date">{e.periodText}</span>
             <div class="row-body">
               <div class="row-title">{e.organization}<small>{[e.role?.startsWith(e.department) ? null : e.department, e.role].filter(Boolean).join(' · ')}</small></div>
-              <p class="row-text">{e.summary}</p>
+              <p class="row-text">
+                {(e.summaryLines ?? [e.summary]).map((line: string) => <span class="line">{line}</span>)}
+              </p>
               {(e.achievements.length ? e.achievements : e.responsibilities ?? []).length > 0 && (
                 <ul class="row-list">
                   {(e.achievements.length ? e.achievements : e.responsibilities).map((r: string) => <li>{r}</li>)}
                 </ul>
               )}
+              {e.technologies?.length > 0 && <p class="row-meta tech">{e.technologies.map((t: string, i: number) => <>{i > 0 && ' · '}<span>{t}</span></>)}</p>}
             </div>
           </div>
         ))}
@@ -276,6 +279,8 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
   .dot-off { color: #d6d1c7; }
   .skill-cat { font-family: var(--font-sans); font-size: 14px; font-weight: 500; color: var(--text); padding-top: 1px; }
   .skill-cat .accent, .skill-cat .dot-off, .legend .accent, .legend .dot-off { font-size: 9px; letter-spacing: 1px; vertical-align: 2px; }
+  .row-text .line { display: block; }
+  .tech span { white-space: nowrap; }
   .row.is-now .row-date, .row.is-now .row-title { color: var(--accent); }
   /* 학력: 디자인은 그대로, 위아래 간격만 줄여 경력과 붙임 */
   .blocks > .compact:first-child { margin-top: calc(var(--block-gap) * -0.35); }
