@@ -301,7 +301,11 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
   .blocks > .compact:first-child { margin-top: calc(var(--block-gap) * -0.35); }
   /* 줄 안쪽 여백은 다른 섹션과 같게 두어 제목·항목 정렬을 맞추고, 바깥 간격만 줄임 */
   /* 학력·경력·자격증은 이력서 한 묶음: 서로 같은 좁은 간격으로 붙임 */
-  .compact + section, .tight { margin-top: calc(var(--block-gap) * -0.6 - 25px); }
+  .compact + section { margin-top: calc(var(--block-gap) * -0.6 - 25px); }
+  /* 자격증: 경력 바로 아래에 붙이고 줄 간격을 촘촘하게 (첫 줄 위 여백은 다른 섹션과 같게 두어 제목 정렬 유지) */
+  .tight { margin-top: calc(var(--block-gap) * -0.6 - 37px); }
+  .tight .row { padding-block: 10px; }
+  .tight .row:first-child { padding-top: 20px; }
 
   @media (max-width: 640px) {
     .hero { padding-block: 56px 0; }
