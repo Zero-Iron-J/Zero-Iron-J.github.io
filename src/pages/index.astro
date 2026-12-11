@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import ProjectList from '../components/ProjectList.astro';
 import EvidenceLinks from '../components/EvidenceLinks.astro';
 import ProfilePhoto from '../components/ProfilePhoto.astro';
-import { talks, courses, bioListed, courseTotals, checkedAt } from '../lib/evidence';
+import { talks, courses, courseTotals, checkedAt } from '../lib/evidence';
 import {
   profile, links, projects, experience, training, teaching, education,
   certifications, languages, awards, notes, ym, period, projectHref,
@@ -12,14 +12,13 @@ import {
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const featured = projects.filter((p) => p.featured);
 const projectById = (id: string) => projects.find((p) => p.id === id);
-// 걸어온 길: 공식 강좌 페이지의 강사 약력(evidence.json → bioListed)에 기재된 이력만 사용. 날짜가 없어 연도는 표시하지 않음
+// 걸어온 길: 강의 이력 중 숫자·기관으로 바로 읽히는 순간만 골라 연혁으로. 모든 값은 아래 강의·발표의 증빙과 같음
 const path = [
-  { year: '2020.08', org: '한국인공지능아카데미', title: '파이썬·딥러닝 프로젝트 강의', text: '서초구청 AI 코딩 온라인 여름캠프 (Zoom)' },
-  { org: '알파코 × 대원여고·포항고', title: 'AI 활용 시스템 개발', text: '온·오프라인 강의' },
-  { org: '알파코', title: 'R 프로그래밍·데이터 분석 강의' },
-  { org: '한국표준과학연구원(KRISS)', title: '시각 인공지능 강의' },
-  { org: '유비온', title: 'K-디지털 기초역량훈련 SME·콘텐츠 제작', text: 'Python · 데이터 분석 · 아두이노 · 라즈베리파이 키트' },
-] as { year?: string; org: string; title: string; text?: string; now?: boolean }[];
+  { year: '2020.08', big: '100명', title: '서초구청 AI 코딩 여름캠프', text: '중학생 대상 파이썬·딥러닝, Zoom 실시간 수업' },
+  { year: '2020.10', big: 'ETRI', title: '오픈 API 활용사례 세미나 발표', text: '음성인식 API로 만든 유아용 질의응답 비서' },
+  { year: '2022.03', big: '36강', title: 'AI 자율주행자동차 과정', text: '라즈베리파이·센서·OpenCV·CNN 공동 강사진' },
+  { year: '2026.09', big: '4.4 / 5', title: 'FastAPI 강좌 수강생 만족도', text: `국비과정 수강생 68명 · 담당 강좌 ${courseTotals.lessons}강, 영상 약 ${courseTotals.videoHours}시간`, now: true },
+] as { year: string; big: string; title: string; text?: string; now?: boolean }[];
 // 걸어온 길 경로 곡선: 점 위치(CSS --rise 26px, 점 지름 12px)와 같은 좌표로 계산
 const RISE = 26;
 const routeH = RISE * (path.length - 1) + 12;
@@ -160,9 +159,9 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
     <!-- 걸어온 길: 두 번째 흐름의 표지. 소개의 곡선 모티프를 이어받아, 한 단계씩 올라가는 경로로 표현 -->
     <section id="path" class="journey reveal">
       <header class="journey-head">
-        <span class="eyebrow mono">강사 약력</span>
+        <span class="eyebrow mono">강의 연혁</span>
         <h2>걸어온 길</h2>
-        <p class="journey-lede">연구기관, 고등학교, 교육기관에서<br />AI와 데이터를 가르쳐 왔습니다.</p>
+        <p class="journey-lede">2020년부터,<br />AI와 데이터를 가르쳐 왔습니다.</p>
       </header>
       <div class="route" style={`--n:${path.length}`}>
         <svg class="route-line" viewBox={`0 0 ${path.length * 200} ${routeH}`} preserveAspectRatio="none" aria-hidden="true">
@@ -174,14 +173,15 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
           {path.map((p, i) => (
             <li class:list={['step', { 'is-now': p.now }]} style={`--i:${path.length - 1 - i}`}>
               <span class="step-dot" aria-hidden="true"></span>
-              <span class="step-org">{p.year && <span class="mono">{p.year} · </span>}{p.org}</span>
+              <span class="step-year mono">{p.year}</span>
+              <strong class="step-big">{p.big}</strong>
               <span class="step-title">{p.title}</span>
               {p.text && <p class="step-text">{p.text}</p>}
             </li>
           ))}
         </ol>
       </div>
-      <div class="journey-src dim"><span>출처: 공식 강좌 페이지 강사 약력</span><EvidenceLinks sources={bioListed.sourceList} inline /></div>
+      <p class="journey-src dim"><a href="#teaching">각 항목의 출처는 아래 강의 · 발표에 있습니다 ↓</a></p>
     </section>
 
     <!-- 강의 · 발표 -->
@@ -291,7 +291,11 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
     position: absolute; left: 0; top: calc(var(--i) * var(--rise)); width: 12px; height: 12px; border-radius: 50%;
     background: var(--surface-muted); border: 1.5px solid #a69d90;
   }
-  .step-org { font-size: 13px; color: var(--text-dim); line-height: 1.5; }
+  .step-year { font-size: 13px; color: var(--text-dim); }
+  .step-big { font-family: var(--font-serif); font-size: 34px; font-weight: 600; line-height: 1.15; letter-spacing: -0.02em; color: var(--text); margin: 2px 0 4px; }
+  .step.is-now .step-big { color: var(--accent); }
+  .journey-src a { color: var(--text-dim); }
+  .journey-src a:hover { color: var(--accent); }
   .journey-src { position: relative; margin-top: 36px; padding-top: 16px; border-top: 1px solid #ddd6cb; font-size: 13px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
   .step-title { font-size: 16px; font-weight: 600; line-height: 1.5; color: var(--text); }
   .step-text { font-size: 14px; line-height: 1.7; color: var(--text-muted); text-wrap: pretty; }
