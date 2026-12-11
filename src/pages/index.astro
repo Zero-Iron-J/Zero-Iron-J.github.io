@@ -19,6 +19,15 @@ const path = [
   { year: '2025–26', title: '데이터 사이언티스트', text: '교육시장 데이터 인텔리전스 시스템 설계·운영 (유비온)', href: '#experience' },
   { year: '2026', title: '로보틱스 · Physical AI', text: 'NVIDIA 로보틱스 과정, MPC·ROS 2·로봇팔 제어 실험', href: '#projects', now: true },
 ];
+// 걸어온 길 경로 곡선: 점 위치(CSS --rise 26px, 점 지름 12px)와 같은 좌표로 계산
+const RISE = 26;
+const routeH = RISE * (path.length - 1) + 12;
+const routePts = path.map((_, i) => [i * 200 + 6, (path.length - 1 - i) * RISE + 6] as [number, number]);
+const routeD = routePts.map(([x, y], i) => {
+  if (i === 0) return `M${x} ${y}`;
+  const [px, py] = routePts[i - 1];
+  return `C ${px + 110} ${py}, ${x - 90} ${y}, ${x} ${y}`;
+}).join(' ');
 const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실습 경험', 1: '학습 중' }[n] }));
 ---
 <Base>
@@ -147,24 +156,31 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
       </section>
     )}
 
-    <!-- 걸어온 길: 이력서 본문과 분리된 덧붙임 (조금 더 알고 싶은 분을 위해) -->
+    <!-- 걸어온 길: 두 번째 흐름의 표지. 소개의 곡선 모티프를 이어받아, 한 단계씩 올라가는 경로로 표현 -->
     <section id="path" class="journey reveal">
+      <span class="journey-num" aria-hidden="true">02</span>
       <header class="journey-head">
-        <span class="eyebrow mono">이력 너머, 가르쳐 온 이야기</span>
+        <span class="eyebrow mono">PART 02 · 이력 너머, 가르쳐 온 이야기</span>
         <h2>걸어온 길</h2>
-        <p class="dim">가르치며 쌓은 AI·하드웨어 경험에서 데이터, 로보틱스로</p>
+        <p class="journey-lede">가르치며 쌓은 AI·하드웨어 경험에서<br />데이터, 로보틱스로.</p>
       </header>
-      <ol class="journey-line">
-        {path.map((p) => (
-          <li class:list={['step', { 'is-now': p.now }]}>
-            <span class="step-dot" aria-hidden="true"></span>
-            <span class="step-year mono">{p.year || '\u00a0'}</span>
-            <a class="step-title" href={p.href}>{p.title}</a>
-            <p class="step-text">{p.text}</p>
-            {p.now && <span class="step-now mono">지금</span>}
-          </li>
-        ))}
-      </ol>
+      <div class="route" style={`--n:${path.length}`}>
+        <svg class="route-line" viewBox={`0 0 ${path.length * 200} ${routeH}`} preserveAspectRatio="none" aria-hidden="true">
+          <path d={routeD} fill="none" stroke="#bdb4a6" stroke-width="1.2" vector-effect="non-scaling-stroke" />
+          <path d={`M${routePts.at(-1)![0]} ${routePts.at(-1)![1]} C ${routePts.at(-1)![0] + 90} ${routePts.at(-1)![1]}, ${routePts.at(-1)![0] + 150} 0, ${path.length * 200 + 40} -8`}
+            fill="none" stroke="var(--accent)" stroke-opacity="0.5" stroke-width="1.5" stroke-dasharray="4 6" vector-effect="non-scaling-stroke" />
+        </svg>
+        <ol class="steps">
+          {path.map((p, i) => (
+            <li class:list={['step', { 'is-now': p.now }]} style={`--i:${path.length - 1 - i}`}>
+              <span class="step-dot" aria-hidden="true"></span>
+              <span class="step-year mono">{p.year || '\u00a0'}{p.now && <em class="step-now">지금</em>}</span>
+              <a class="step-title" href={p.href}>{p.title}</a>
+              <p class="step-text">{p.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
     </section>
 
     <!-- 강의 · 발표 -->
@@ -263,30 +279,52 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
   .related-arrow { transition: transform 0.2s; }
   .related:hover .related-title { border-color: currentColor; }
   .related:hover .related-arrow { transform: translateX(3px); }
-  /* 걸어온 길: 본문과 분리된 덧붙임 영역 */
-  .journey { margin-top: calc(var(--block-gap) * 0.4); padding: 48px 44px 44px; background: var(--surface-muted); border-top: 1px solid var(--line-strong); }
-  .journey-head { display: flex; flex-direction: column; gap: 6px; margin-bottom: 40px; }
-  .eyebrow { font-size: 12px; color: var(--accent); letter-spacing: 0.02em; }
+  /* 걸어온 길: 두 번째 흐름의 표지 */
+  .journey {
+    position: relative; overflow: hidden; margin-top: calc(var(--block-gap) * 0.4);
+    padding: 56px 48px 52px; background: var(--surface-muted); border-top: 1px solid var(--line-strong);
+  }
+  .journey-num {
+    position: absolute; right: 28px; top: -18px; font-family: var(--font-serif); font-size: 168px; font-weight: 600;
+    line-height: 1; color: transparent; -webkit-text-stroke: 1px #d9d2c6; pointer-events: none; user-select: none;
+  }
+  .journey-head { position: relative; display: flex; flex-direction: column; gap: 10px; max-width: 560px; }
+  .eyebrow { font-size: 12px; color: var(--accent); letter-spacing: 0.04em; }
   .journey-head h2 { font-size: 26px; }
-  .journey-head .dim { font-size: 14px; }
-  .journey-line { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px; position: relative; }
-  .journey-line::before { content: ''; position: absolute; left: 0; right: 0; top: 5px; height: 1px; background: #cfc8bc; }
-  .step { position: relative; display: flex; flex-direction: column; gap: 6px; padding-top: 28px; }
-  .step-dot { position: absolute; top: 0; left: 0; width: 11px; height: 11px; border-radius: 50%; background: var(--bg); border: 1px solid #a69d90; }
-  .step-year { font-size: 13px; color: var(--text-dim); }
+  .journey-lede { font-family: var(--font-serif); font-size: 20px; line-height: 1.6; color: var(--text-body); }
+
+  /* 경로: 단계마다 조금씩 올라가는 계단. 점의 높이와 곡선이 같은 값(--i)으로 맞물림 */
+  .route { --rise: 26px; position: relative; margin-top: 44px; }
+  .route-line { position: absolute; left: 0; top: 0; width: 100%; height: calc(var(--rise) * (var(--n) - 1) + 12px); overflow: visible; }
+  .steps { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
+  .step { position: relative; display: flex; flex-direction: column; gap: 6px; padding: calc(var(--i) * var(--rise) + 26px) 24px 0 0; }
+  .step-dot {
+    position: absolute; left: 0; top: calc(var(--i) * var(--rise)); width: 12px; height: 12px; border-radius: 50%;
+    background: var(--surface-muted); border: 1.5px solid #a69d90;
+  }
+  .step-year { font-size: 13px; color: var(--text-dim); display: flex; align-items: center; gap: 8px; }
   .step-title { font-size: 16px; font-weight: 600; line-height: 1.5; color: var(--text); }
   .step-title:hover { color: var(--accent); }
   .step-text { font-size: 14px; line-height: 1.7; color: var(--text-muted); text-wrap: pretty; }
-  .step.is-now .step-dot { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 4px rgba(158, 79, 30, 0.15); }
+  .step.is-now .step-dot { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 5px rgba(158, 79, 30, 0.14); }
   .step.is-now .step-year, .step.is-now .step-title { color: var(--accent); }
-  .step-now { align-self: flex-start; margin-top: 4px; font-size: 11px; color: var(--accent); border: 1px solid currentColor; padding: 1px 8px; }
+  .step-now { font-style: normal; font-size: 11px; border: 1px solid currentColor; padding: 0 7px; line-height: 1.6; }
+
   @media (max-width: 1100px) {
-    .journey { padding: 36px 28px; }
-    .journey-line { grid-template-columns: 1fr; gap: 24px; }
-    .journey-line::before { left: 5px; right: auto; top: 6px; bottom: 6px; width: 1px; height: auto; }
-    .step { padding-top: 0; padding-left: 32px; }
+    .journey { padding: 44px 32px; }
+    .journey-num { font-size: 120px; top: -12px; right: 16px; }
+    .route { margin-top: 32px; }
+    .route-line { display: none; }
+    .steps { grid-template-columns: 1fr; gap: 24px; }
+    .steps::before { content: ''; position: absolute; left: 5.5px; top: 8px; bottom: 8px; width: 1px; background: #bdb4a6; }
+    .step { padding: 0 0 0 32px; }
+    .step-dot { top: 4px; }
   }
-  @media (max-width: 640px) { .journey { padding: 32px 22px; margin-inline: calc(var(--gutter) * -1); } }
+  @media (max-width: 640px) {
+    .journey { padding: 36px 22px; margin-inline: calc(var(--gutter) * -1); }
+    .journey-num { font-size: 96px; }
+    .journey-lede { font-size: 18px; }
+  }
   /* 학력: 디자인은 그대로, 위아래 간격만 줄여 경력과 붙임 */
   .blocks > .compact:first-child { margin-top: calc(var(--block-gap) * -0.35); }
   /* 줄 안쪽 여백은 다른 섹션과 같게 두어 제목·항목 정렬을 맞추고, 바깥 간격만 줄임 */
