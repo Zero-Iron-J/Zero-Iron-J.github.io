@@ -39,8 +39,14 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
           <span class="dim en-name">{profile.nameEn}</span>
         </div>
         <p class="headline accent">{profile.headlineKo}</p>
-        <p class="tagline">{profile.taglineKo}</p>
-        <p class="summary">{profile.summaryKo}</p>
+        <p class="tagline">
+          {(profile.taglineKo ?? '').split(/(?<=,)\s*/).map((part: string, i: number) => (
+            <>{i > 0 && <br class="m-br" />}{i > 0 ? ' ' : ''}{part}</>
+          ))}
+        </p>
+        <p class="summary">
+          {(profile.summaryLinesKo ?? [profile.summaryKo]).map((line: string) => <span class="line">{line}</span>)}
+        </p>
       </div>
     </div>
 
@@ -264,7 +270,11 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
   .en-name { font-size: 17px; }
   .headline { font-weight: 500; }
   .tagline { font-family: var(--font-serif); font-size: 30px; line-height: 1.45; font-weight: 500; letter-spacing: -0.02em; }
-  .summary { line-height: 1.85; color: var(--text-body); max-width: 640px; }
+  /* 한 문장 = 한 줄. 줄 끝에 한 글자만 남지 않게 */
+  .summary { line-height: 1.85; color: var(--text-body); max-width: 680px; display: flex; flex-direction: column; gap: 4px; }
+  .summary .line { display: block; text-wrap: pretty; }
+  .tagline { text-wrap: balance; }
+  .m-br { display: none; }
   .now { position: relative; margin-top: 56px; display: flex; flex-wrap: wrap; gap: 10px 32px; align-items: baseline; padding: 20px 24px; font-size: 15px; color: var(--text-body); }
   .now-label { font-size: 13px; font-weight: 600; }
 
@@ -305,6 +315,8 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
     .hero { padding-block: 56px 48px; }
     h1 { font-size: 40px; }
     .tagline { font-size: 24px; }
+    .m-br { display: inline; }
+    .summary { gap: 10px; }
     .hero-main :global(.hero-photo) { --w: 150px !important; }
     .hero-main { gap: 24px; }
   }

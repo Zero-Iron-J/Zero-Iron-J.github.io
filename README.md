@@ -26,6 +26,7 @@ npm run dev      # http://localhost:4321
 - **지금 하고 있는 일**: `profile.json` → `profile.now`
 - **최종 업데이트 날짜**: `profile.json` → `updatedAt`
 - **데모 영상**: 영상 파일을 `public/media/`에 넣고 `projects[].media.demoVideo`에 `/media/파일.mp4`
+- **소개 문구**: `profile.json` → `profile.summaryLinesKo` (한 줄에 한 문장). `summaryKo`는 검색·공유 미리보기용으로 같은 내용을 한 문단으로 둡니다. 한 줄 문구 `taglineKo`는 모바일에서 쉼표 뒤에서 줄이 바뀝니다.
 - **프로필 사진**: `public/profile.jpg`에 넣고 `profile.image`에 `"/profile.jpg"` (세로 4:5, 800×1000px 이상 권장). 비워 두면 같은 크기의 자리 표시가 나옵니다.
 - **사이드바 메뉴**: `src/layouts/Base.astro`의 `nav` 목록 (id는 홈 섹션 id와 같게)
 - **공개 이메일, 이력서 PDF**: `profile.links.publicEmail`, `profile.links.cv` (PDF는 `public/`에)
