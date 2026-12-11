@@ -1,86 +1,108 @@
 ---
-// 그림 2. 시스템 전체 구조 (논리 구조를 다시 그린 그림). 아이콘은 IconDefs.astro, 회사 코드·내부 화면은 쓰지 않는다.
+// 그림 1. 시스템 전체 구조 (논리 구조를 다시 그린 그림). 아이콘은 IconDefs.astro, 회사 코드·내부 화면은 쓰지 않는다.
+// 데스크톱: 수집 · 저장 · 활용 3묶음 가로 도식 / 모바일: MobileFlow 세로 배치
 import '../../styles/figure.css';
-const C = { ink: '#30353e', gray: '#6f7581', db: '#474d58', accent: '#1e3a8a' };
+import MobileFlow from '../MobileFlow.astro';
+const C = { ink: '#30353e', gray: '#6f7581', teal: 'var(--c-teal)', amber: 'var(--c-amber)' };
 type N = { icon: string; x: number; y: number; color: string; label: string; sub?: string[] };
+const S = 40;
 const nodes: N[] = [
-  // 수집
-  { icon: 'i-cal', x: 110, y: 130, color: C.ink, label: '작업 스케줄러', sub: ['월초 · 새벽 예약 실행'] },
-  { icon: 'i-web', x: 110, y: 300, color: C.gray, label: '고용24', sub: ['KDT · KDC 등 국비 과정'] },
-  { icon: 'i-bot', x: 280, y: 215, color: C.ink, label: 'Python 수집', sub: ['Selenium → 조회 API'] },
-  // 저장
-  { icon: 'i-db', x: 500, y: 215, color: C.accent, label: 'Raw', sub: ['원본 보존'] },
-  { icon: 'i-db', x: 640, y: 130, color: C.db, label: 'Course', sub: ['강좌 · 회차'] },
-  { icon: 'i-db', x: 640, y: 300, color: C.db, label: 'Company', sub: ['기관 · 회사'] },
-  { icon: 'i-db', x: 770, y: 215, color: C.db, label: 'BI', sub: ['분석 view'] },
-  // 조회
-  { icon: 'i-table', x: 905, y: 130, color: C.ink, label: 'Google Sheets', sub: ['NAS 대신 공유'] },
-  { icon: 'i-vercel', x: 1045, y: 130, color: C.ink, label: 'Next.js · Vercel', sub: ['탐색 서비스'] },
-  { icon: 'i-people', x: 1180, y: 130, color: C.gray, label: '내부 사용자', sub: ['약 15명'] },
-  // 보고
-  { icon: 'i-bars', x: 900, y: 320, color: C.ink, label: '팀별 추출', sub: ['관심 사업별'] },
-  { icon: 'i-spark', x: 1005, y: 320, color: C.accent, label: 'OpenAI API', sub: ['JSON 코멘트'] },
-  { icon: 'i-doc', x: 1110, y: 320, color: C.ink, label: 'HTML', sub: ['템플릿'] },
-  { icon: 'i-mail', x: 1215, y: 320, color: C.gray, label: 'SMTP', sub: ['3개 팀 27명'] },
+  { icon: 'i-cal', x: 75, y: 100, color: C.teal, label: '작업 스케줄러', sub: ['매주 · 격주 · 매달'] },
+  { icon: 'i-web', x: 75, y: 250, color: C.gray, label: '고용24', sub: ['KDT · KDC 등'] },
+  { icon: 'i-bot', x: 195, y: 175, color: C.teal, label: 'Python 수집', sub: ['Selenium →', '조회 API'] },
+  { icon: 'i-table', x: 625, y: 98, color: C.amber, label: 'Google Sheets', sub: ['NAS 대신 공유'] },
+  { icon: 'i-vercel', x: 770, y: 98, color: C.ink, label: 'Next.js · Vercel', sub: ['탐색 서비스'] },
+  { icon: 'i-people', x: 920, y: 98, color: C.amber, label: '내부 사용자', sub: ['약 15명'] },
+  { icon: 'i-bars', x: 612, y: 230, color: C.amber, label: '팀별 추출', sub: ['관심 사업별'] },
+  { icon: 'i-openai', x: 718, y: 230, color: '#111318', label: 'OpenAI API', sub: ['JSON 코멘트'] },
+  { icon: 'i-doc', x: 824, y: 230, color: C.amber, label: 'HTML', sub: ['템플릿'] },
+  { icon: 'i-mail', x: 932, y: 230, color: C.amber, label: 'SMTP', sub: ['3개 팀 27명'] },
 ];
-const S = 52;
 const links = [
-  'M138 130 H210 V215 H248',
-  'M138 300 H210 V215',
-  'M310 215 H468',
-  'M528 215 H570 V130 H610',
-  'M570 215 V300 H610',
-  'M668 130 H710 V215 H738',
-  'M668 300 H710 V215',
-  'M798 215 H830 V130 H878',
-  'M830 215 V320 H868',
-  'M935 130 H1013',
-  'M1077 130 H1148',
-  'M928 320 H975',
-  'M1035 320 H1080',
-  'M1140 320 H1185',
+  'M97 100 H150 V175 H171',
+  'M219 175 H272 V84 H316',
+  'M650 98 H742',
+  'M800 98 H894',
+  'M636 230 H692',
+  'M742 230 H798',
+  'M848 230 H906',
 ];
-const groups = [
-  { x: 30, y: 60, w: 350, h: 380, label: '수집' },
-  { x: 430, y: 60, w: 380, h: 380, label: 'PostgreSQL · 4개 스키마' },
-  { x: 845, y: 60, w: 420, h: 380, label: '활용' },
+const tables = [
+  { x: 320, y: 64, w: 180, label: 'Raw', sub: '원본 보존' },
+  { x: 320, y: 148, w: 86, label: 'Course' },
+  { x: 414, y: 148, w: 86, label: 'Company' },
 ];
 ---
-<figure class="fg card">
+<figure class="fg card has-m">
   <div class="fg-body scroll">
-    <svg class="arch" viewBox="0 0 1280 520" role="img" aria-label="시스템 구조: 작업 스케줄러가 Python 수집을 실행해 고용24 국비 과정을 가져오고, PostgreSQL의 Raw에 원본을 보존한 뒤 Trigger로 Course와 Company에 파싱하고 BI view로 분석한다. 결과는 Google Sheets를 거쳐 Next.js 탐색 서비스로 약 15명이 조회하고, 팀별 지표와 OpenAI 코멘트를 HTML 리포트로 만들어 SMTP로 3개 팀 27명에게 보낸다.">
-      {groups.map((g) => (
+    <svg class="arch" viewBox="0 0 1000 392" role="img" aria-label="시스템 구조: 작업 스케줄러가 Python 수집을 실행해 고용24 국비 과정을 가져오고 PostgreSQL의 Raw에 원본을 보존한 뒤 Trigger로 Course와 Company에 파싱하고 BI view로 분석한다. 결과는 Google Sheets를 거쳐 Next.js 탐색 서비스로 약 15명이 조회하고 팀별 지표와 OpenAI 코멘트를 HTML 리포트로 만들어 SMTP로 3개 팀 27명에게 보낸다.">
+      <rect x="10" y="10" width="252" height="340" rx="14" fill="var(--t-teal)" stroke="var(--c-teal)" stroke-opacity=".3" />
+      <text x="28" y="38" class="glabel" style="fill:var(--c-teal)">수집</text>
+      <rect x="286" y="10" width="248" height="340" rx="14" fill="var(--t-blue)" stroke="var(--c-blue)" stroke-opacity=".3" />
+      <text x="304" y="38" class="glabel" style="fill:var(--c-blue)">PostgreSQL · 4개 스키마</text>
+      <rect x="558" y="10" width="432" height="340" rx="14" fill="var(--t-amber)" stroke="var(--c-amber)" stroke-opacity=".3" />
+      <text x="576" y="38" class="glabel" style="fill:var(--c-amber)">활용</text>
+      <text x="576" y="60" class="lane">탐색 서비스 · 상시</text>
+      <text x="576" y="190" class="lane">월간 리포트 · 월 1회</text>
+
+      {links.map((d) => <path d={d} class="ln" marker-end="url(#fg-arrow)" />)}
+      <path d="M410 104 V126 H363 V144 M410 126 H457 V144" class="ln" />
+      <text x="420" y="121" class="tg">Trigger</text>
+      <path d="M97 250 H150 V175" class="ln" />
+      <path d="M457 188 V206 H410" class="ln" />
+      <path d="M363 188 V206 H410 V224" class="ln" marker-end="url(#fg-arrow)" />
+      <path d="M500 250 H530 M530 98 V322" class="ln" />
+      <path d="M530 98 H598" class="ln" marker-end="url(#fg-arrow)" />
+      <path d="M530 230 H586" class="ln" marker-end="url(#fg-arrow)" />
+      <path d="M530 322 H592" class="ln" marker-end="url(#fg-arrow)" />
+      <rect x="596" y="307" width="376" height="30" rx="8" fill="#fff" stroke="var(--c-green)" stroke-opacity=".5" />
+      <text x="784" y="327" text-anchor="middle" class="srep">전략 보고 · 사업전략 보고서 · 마케팅 전략 보고서</text>
+
+      {tables.map((t) => (
         <g>
-          <rect x={g.x} y={g.y} width={g.w} height={g.h} rx="12" fill="none" stroke="#d9dce1" stroke-dasharray="6 5" />
-          <text x={g.x + 16} y={g.y + 26} class="glabel">{g.label}</text>
+          <rect x={t.x} y={t.y} width={t.w} height="40" rx="8" fill="var(--c-blue)" />
+          <text x={t.x + t.w / 2} y={t.y + 25} text-anchor="middle" class="tname">{t.label}{t.sub && <tspan class="tsub"> · {t.sub}</tspan>}</text>
         </g>
       ))}
-      <text x="1250" y="92" text-anchor="end" class="lane">조회 · 상시</text>
-      <text x="1250" y="262" text-anchor="end" class="lane">보고 · 월 1회</text>
-      <text x="578" y="252" class="note">Trigger</text>
-      {links.map((d) => <path d={d} fill="none" stroke="#a6abb3" stroke-width="1.5" marker-end="url(#fg-arrow)" />)}
+      <rect x="320" y="228" width="180" height="44" rx="8" fill="#fff" stroke="var(--c-blue)" stroke-width="1.5" stroke-dasharray="5 4" />
+      <text x="410" y="255" text-anchor="middle" class="vname">BI view · 분석</text>
+
       {nodes.map((n) => (
         <g>
           <use href={`#${n.icon}`} x={n.x - S / 2} y={n.y - S / 2} width={S} height={S} style={`color:${n.color}`} />
-          <text x={n.x} y={n.y + 50} text-anchor="middle" class="nlabel">{n.label}</text>
-          {n.sub?.map((s, i) => <text x={n.x} y={n.y + 73 + i * 18} text-anchor="middle" class="nsub">{s}</text>)}
+          <text x={n.x} y={n.y + 40} text-anchor="middle" class="nlabel">{n.label}</text>
+          {n.sub?.map((s, i) => <text x={n.x} y={n.y + 59 + i * 17} text-anchor="middle" class="nsub">{s}</text>)}
         </g>
       ))}
-      <path d="M30 462 V478 H1250 V462" fill="none" stroke="#1e3a8a" stroke-width="1.5" />
-      <rect x="452" y="466" width="376" height="26" fill="var(--surface)" />
-      <text x="640" y="486" text-anchor="middle" class="py">Python · 수집부터 메일 발송까지 자동 실행</text>
+
+      <path d="M10 360 V368 H990 V360" fill="none" stroke="#b6bcc6" stroke-width="1.4" />
+      <rect x="250" y="362" width="500" height="22" fill="#fff" />
+      <text x="500" y="379" text-anchor="middle" class="py">수집은 매주 · 격주 · 매달, 리포트는 매달 · 모두 Python 자동 실행</text>
     </svg>
   </div>
-  <figcaption><b>그림 2</b>전체 아키텍처. 고용24 국비 과정을 매달 수집해 역할별 스키마에 쌓고, 탐색 서비스와 월간 리포트 메일 두 갈래로 팀에 전달한다. 실제 코드 구조가 아니라 논리 구조를 다시 그린 그림이다.</figcaption>
+  <MobileFlow
+    stages={[
+      { title: '수집', tone: 'teal', rows: [{ t: '작업 스케줄러', d: '변경 빈도별 매주 · 격주 · 매달 배치' }, { t: 'Python 수집', d: '고용24 국비 과정 (KDT · KDC 등), Selenium → 조회 API' }] },
+      { title: 'PostgreSQL · 4개 스키마', tone: 'blue', rows: [{ t: 'Raw', d: '원본 보존' }, { t: 'Course · Company', d: 'Trigger 파싱' }, { t: 'BI view', d: '분석' }] },
+      { title: '활용', tone: 'amber', rows: [{ t: '탐색 서비스 · 상시', d: 'Google Sheets → Next.js · Vercel → 내부 사용자 약 15명' }, { t: '월간 리포트 · 월 1회', d: '팀별 추출 → OpenAI API 코멘트 → HTML → SMTP 3개 팀 27명' }, { t: '전략 보고', d: '사업전략 보고서 · 마케팅 전략 보고서' }] },
+    ]}
+    foot={['수집은 매주 · 격주 · 매달, 리포트는 매달 · 모두 Python 자동 실행']}
+  />
+  <figcaption><b>그림 1</b>전체 아키텍처. 수집 → 저장 → 조회 · 월간 리포트 · 전략 보고.</figcaption>
 </figure>
 
 <style>
   .scroll { overflow-x: auto; }
-  .arch { display: block; width: 100%; min-width: 860px; height: auto; font-family: var(--font-sans); }
-  .glabel { font-family: var(--font-mono); font-size: 16px; font-weight: 600; fill: var(--text-muted); letter-spacing: 0.03em; }
-  .lane { font-family: var(--font-mono); font-size: 14px; font-weight: 600; fill: var(--text-dim); }
-  .note { font-family: var(--font-mono); font-size: 14px; fill: var(--text-dim); }
-  .py { font-family: var(--font-mono); font-size: 16px; font-weight: 600; fill: var(--text); }
-  .nlabel { font-size: 18px; font-weight: 600; fill: var(--text); }
-  .nsub { font-size: 15px; fill: var(--text-muted); }
+  .arch { display: block; width: 100%; min-width: 760px; height: auto; font-family: var(--font-sans); }
+  .glabel { font-size: 16px; font-weight: 700; }
+  .lane { font-size: 13.5px; font-weight: 650; fill: var(--c-amber); }
+  .ln { fill: none; stroke: #9aa3b5; stroke-width: 1.6; }
+  .tg { font-size: 12.5px; font-weight: 650; fill: var(--c-blue); }
+  .tname { font-size: 14.5px; font-weight: 700; fill: #fff; }
+  .tsub { font-weight: 500; fill: #dfe6f5; }
+  .vname { font-size: 14.5px; font-weight: 700; fill: var(--c-blue); }
+  .py { font-size: 14px; font-weight: 600; fill: var(--text-muted); }
+  .nlabel { font-size: 15.5px; font-weight: 650; fill: var(--text); }
+  .nsub { font-size: 13px; fill: var(--text-muted); }
+  .srep { font-size: 14px; font-weight: 650; fill: var(--c-green); }
 </style>

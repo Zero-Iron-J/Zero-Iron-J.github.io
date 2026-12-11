@@ -1,78 +1,106 @@
 ---
-// 그림 3. 수집: 화면(DOM) 파싱에서 조회 요청 응답 파싱으로 전환, 실패 격리 흐름
+// 그림 2. 수집: 화면(DOM) 파싱에서 조회 요청 응답 파싱으로 전환, 실패 격리 흐름
 import '../../styles/figure.css';
+import MobileFlow from '../MobileFlow.astro';
 const S = 48;
 ---
-<figure class="fg card">
+<figure class="fg card has-m">
   <div class="fg-body scroll">
-    <svg class="arch" viewBox="0 0 1000 360" role="img" aria-label="수집 방식: 처음에는 Selenium으로 화면을 파싱했으나 화면 구조 변경과 팝업에 영향을 받아, 조회 요청 구조를 분석해 응답을 직접 파싱하도록 바꿨다. 수집 대상마다 실패하면 로그를 남기고 최대 5회 재시도하며, 계속 실패하면 그 항목만 건너뛰고 다음으로 넘어간다.">
+    <svg class="arch" viewBox="0 0 1000 414" role="img" aria-label="수집 방식: 처음에는 Selenium으로 화면을 파싱했으나 화면 구조 변경과 팝업에 영향을 받아, 조회 요청 구조를 분석해 응답을 직접 파싱하도록 바꿨다. 수집 대상마다 실패하면 로그를 남기고 최대 5회 재시도하며 계속 실패하면 그 항목만 건너뛰고 다음으로 넘어간다. 사무용 PC를 서버로 쓰고 자주 바뀌는 항목은 매주, 나머지는 격주·매달 배치로 작업 스케줄러가 새벽·주말·월초에 실행했다.">
       <!-- 왼쪽: 방식 전환 -->
-      <rect x="20" y="20" width="440" height="320" rx="12" fill="none" stroke="#d9dce1" stroke-dasharray="6 5" />
-      <text x="36" y="46" class="glabel">수집 방식 전환</text>
-
-      <text x="40" y="92" class="tag dim">초기</text>
-      <use href="#i-bot" x={130 - S / 2} y={100 - S / 2} width={S} height={S} style="color:#6f7581" />
-      <text x="130" y="144" text-anchor="middle" class="nsub">Selenium</text>
-      <path d="M160 100 H238" stroke="#a6abb3" stroke-width="1.5" fill="none" marker-end="url(#fg-arrow)" />
-      <use href="#i-web" x={270 - S / 2} y={100 - S / 2} width={S} height={S} style="color:#6f7581" />
-      <text x="270" y="144" text-anchor="middle" class="nsub">화면(DOM) 파싱</text>
-      <text x="340" y="96" class="warn">화면 구조 변경</text>
-      <text x="340" y="116" class="warn">팝업에 깨짐</text>
-
-      <path d="M240 168 V208" stroke="#1e3a8a" stroke-width="1.6" fill="none" marker-end="url(#fg-arrow-accent)" />
-      <text x="252" y="194" class="note">네트워크 요청 · 파라미터 분석</text>
-
-      <text x="40" y="252" class="tag">개선</text>
-      <use href="#i-bot" x={130 - S / 2} y={260 - S / 2} width={S} height={S} style="color:#30353e" />
-      <text x="130" y="304" text-anchor="middle" class="nsub">Python 요청</text>
-      <path d="M160 260 H238" stroke="#a6abb3" stroke-width="1.5" fill="none" marker-end="url(#fg-arrow)" />
-      <use href="#i-doc" x={270 - S / 2} y={260 - S / 2} width={S} height={S} style="color:#30353e" />
-      <text x="270" y="304" text-anchor="middle" class="nsub">조회 응답 파싱</text>
-      <text x="340" y="256" class="ok">화면 구조에</text>
-      <text x="340" y="276" class="ok">덜 의존</text>
+      <rect x="10" y="10" width="472" height="320" rx="14" fill="var(--t-teal)" stroke="var(--c-teal)" stroke-opacity=".3" />
+      <text x="28" y="38" class="glabel" style="fill:var(--c-teal)">수집 방식 전환</text>
+      <rect x="28" y="54" width="436" height="108" rx="10" fill="#fff" stroke="var(--c-red)" stroke-opacity=".45" />
+      <text x="44" y="80" class="tag" style="fill:var(--c-red)">초기</text>
+      <use href="#i-bot" x={110 - S / 2} y={104 - S / 2} width={S} height={S} style="color:#6f7581" />
+      <text x="110" y="146" text-anchor="middle" class="nsub">Selenium</text>
+      <path d="M136 104 H196" stroke="#a6abb3" stroke-width="1.5" fill="none" marker-end="url(#fg-arrow)" />
+      <use href="#i-web" x={228 - S / 2} y={104 - S / 2} width={S} height={S} style="color:#6f7581" />
+      <text x="228" y="146" text-anchor="middle" class="nsub">화면(DOM) 파싱</text>
+      <rect x="312" y="84" width="136" height="44" rx="8" fill="var(--t-red)" />
+      <text x="380" y="102" text-anchor="middle" class="warn">화면 구조 변경 ·</text>
+      <text x="380" y="120" text-anchor="middle" class="warn">팝업에 깨짐</text>
+      <path d="M246 162 V200" stroke="#9aa3b5" stroke-width="1.6" fill="none" marker-end="url(#fg-arrow)" />
+      <text x="258" y="187" class="note" style="fill:var(--c-teal);font-weight:600">네트워크 요청 · 파라미터 분석</text>
+      <rect x="28" y="204" width="436" height="108" rx="10" fill="#fff" stroke="var(--c-green)" stroke-opacity=".5" />
+      <text x="44" y="230" class="tag" style="fill:var(--c-green)">개선</text>
+      <use href="#i-bot" x={110 - S / 2} y={254 - S / 2} width={S} height={S} style="color:var(--c-teal)" />
+      <text x="110" y="296" text-anchor="middle" class="nsub">Python 요청</text>
+      <path d="M136 254 H196" stroke="#a6abb3" stroke-width="1.5" fill="none" marker-end="url(#fg-arrow)" />
+      <use href="#i-doc" x={228 - S / 2} y={254 - S / 2} width={S} height={S} style="color:var(--c-teal)" />
+      <text x="228" y="296" text-anchor="middle" class="nsub">조회 응답 파싱</text>
+      <rect x="312" y="234" width="136" height="44" rx="8" fill="var(--t-green)" />
+      <text x="380" y="252" text-anchor="middle" class="ok">화면 구조에</text>
+      <text x="380" y="270" text-anchor="middle" class="ok">덜 의존</text>
 
       <!-- 오른쪽: 실패 격리 -->
-      <rect x="500" y="20" width="480" height="320" rx="12" fill="none" stroke="#d9dce1" stroke-dasharray="6 5" />
-      <text x="516" y="46" class="glabel">실패 격리</text>
+      <rect x="500" y="10" width="490" height="320" rx="14" fill="var(--t-blue)" stroke="var(--c-blue)" stroke-opacity=".3" />
+      <text x="518" y="38" class="glabel" style="fill:var(--c-blue)">실패 격리</text>
 
       <rect x="540" y="80" width="130" height="40" rx="20" class="pill" />
       <text x="605" y="105" text-anchor="middle" class="ptxt">수집 대상 처리</text>
       <path d="M670 100 H728" stroke="#a6abb3" stroke-width="1.5" fill="none" marker-end="url(#fg-arrow)" />
-      <polygon points="780,72 830,100 780,128 730,100" class="dia" />
+      <polygon points="780,72 830,100 780,128 730,100" class="dia" style="stroke:var(--c-amber);fill:var(--t-amber)" />
       <text x="780" y="105" text-anchor="middle" class="ptxt">성공?</text>
       <path d="M830 100 H868" stroke="#a6abb3" stroke-width="1.5" fill="none" marker-end="url(#fg-arrow)" />
-      <text x="836" y="90" class="yn">예</text>
-      <rect x="870" y="80" width="90" height="40" rx="20" class="pill" />
+      <text x="836" y="90" class="yn" style="fill:var(--c-green)">예</text>
+      <rect x="870" y="80" width="90" height="40" rx="20" class="pill ok-pill" />
       <text x="915" y="105" text-anchor="middle" class="ptxt">DB 적재</text>
 
       <path d="M780 128 V178" stroke="#a6abb3" stroke-width="1.5" fill="none" marker-end="url(#fg-arrow)" />
-      <text x="788" y="158" class="yn">아니오</text>
-      <rect x="715" y="180" width="130" height="40" rx="20" class="pill" />
+      <text x="788" y="158" class="yn" style="fill:var(--c-red)">아니오</text>
+      <rect x="715" y="180" width="130" height="40" rx="20" class="pill bad-pill" />
       <text x="780" y="205" text-anchor="middle" class="ptxt">오류 로그 남김</text>
       <path d="M715 200 H605 V122" stroke="#a6abb3" stroke-width="1.5" fill="none" marker-end="url(#fg-arrow)" />
       <text x="613" y="168" class="note">최대 5회 재시도</text>
-      <path d="M780 220 V268" stroke="#1e3a8a" stroke-width="1.5" fill="none" marker-end="url(#fg-arrow-accent)" />
+      <path d="M780 220 V268" stroke="var(--c-blue)" stroke-width="1.8" fill="none" marker-end="url(#fg-arrow-accent)" />
       <text x="788" y="250" class="note">계속 실패</text>
       <rect x="690" y="270" width="180" height="40" rx="20" class="pill accent" />
       <text x="780" y="295" text-anchor="middle" class="ptxt">그 항목만 건너뛰고 다음</text>
+      <!-- 아래: 운영 -->
+      <rect x="10" y="346" width="980" height="58" rx="12" fill="var(--surface-muted)" stroke="var(--line)" />
+      <use href="#i-cal" x="28" y="361" width="28" height="28" style="color:var(--c-teal)" />
+      <text x="66" y="381" class="ops-k">운영</text>
+      <text x="112" y="381" class="ops">사무용 PC 서버 (본사 NAS 대신)</text>
+      <text x="398" y="381" class="ops-sep">·</text>
+      <text x="420" y="381" class="ops">변경 빈도별 매주 · 격주 · 매달 배치</text>
+      <text x="708" y="381" class="ops-sep">·</text>
+      <text x="730" y="381" class="ops">작업 스케줄러 · 새벽 · 주말 · 월초</text>
     </svg>
   </div>
-  <figcaption><b>그림 3</b>왼쪽: 화면 구조가 바뀌어 파싱이 깨지자, 조회 요청을 분석해 응답을 직접 파싱하도록 바꿨다. 오른쪽: 한 대상의 실패가 월간 배치 전체를 멈추지 않도록 실패 항목만 격리한다.</figcaption>
+  <MobileFlow stages={[
+    { title: '수집 방식 전환', tone: 'teal', rows: [
+      { t: '초기: Selenium → 화면(DOM) 파싱', d: '화면 구조 변경 · 팝업에 깨짐', tone: 'red' },
+      { t: '개선: Python 요청 → 조회 응답 파싱', d: '네트워크 요청 · 파라미터 분석, 화면 구조에 덜 의존', tone: 'green' },
+    ] },
+    { title: '실패 격리', tone: 'blue', rows: [
+      { t: '성공', d: 'DB 적재', tone: 'green' },
+      { t: '실패', d: '오류 로그 남기고 최대 5회 재시도', tone: 'red' },
+      { t: '계속 실패', d: '그 항목만 건너뛰고 다음' },
+    ] },
+    { title: '운영', rows: [{ t: '사무용 PC를 서버로 사용', d: '본사 NAS 대신' }, { t: '변경 빈도별 배치', d: '자주 바뀌는 항목은 매주, 나머지는 격주 · 매달' }, { t: '작업 스케줄러', d: '새벽 · 주말 · 월초 실행' }] },
+  ]} />
+  <figcaption><b>그림 2</b>수집 방식 전환과 실패 격리. 실패한 항목만 건너뛰어 배치가 끝까지 돈다.</figcaption>
 </figure>
 
 <style>
   .scroll { overflow-x: auto; }
   .arch { display: block; width: 100%; min-width: 760px; height: auto; font-family: var(--font-sans); }
-  .glabel { font-family: var(--font-mono); font-size: 14px; font-weight: 600; fill: var(--text-muted); letter-spacing: 0.03em; }
-  .tag { font-family: var(--font-mono); font-size: 13px; font-weight: 600; fill: var(--text); }
+  .glabel { font-size: 15px; font-weight: 700; }
+  .tag { font-size: 13px; font-weight: 700; fill: var(--c-teal); }
   .tag.dim { fill: var(--text-dim); }
   .nsub { font-size: 13.5px; fill: var(--text-muted); }
-  .note { font-family: var(--font-mono); font-size: 12.5px; fill: var(--text-muted); }
-  .warn { font-size: 13px; fill: var(--text-dim); }
-  .ok { font-size: 13px; fill: var(--text); font-weight: 600; }
+  .note { font-size: 13.5px; fill: var(--text-muted); }
+  .warn { font-size: 13px; font-weight: 650; fill: var(--c-red); }
+  .ops-k { font-size: 14px; font-weight: 700; fill: var(--text); }
+  .ops { font-size: 14px; fill: var(--text-body); }
+  .ops-sep { font-size: 14px; fill: var(--text-dim); }
+  .ok { font-size: 13px; fill: var(--c-green); font-weight: 650; }
   .yn { font-size: 12px; fill: var(--text-dim); }
   .pill { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.2; }
-  .pill.accent { stroke: var(--accent); }
+  .pill.accent { stroke: var(--c-blue); stroke-width: 1.6; }
+  .pill.ok-pill { stroke: var(--c-green); fill: var(--t-green); }
+  .pill.bad-pill { stroke: var(--c-red); fill: var(--t-red); }
   .dia { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.2; }
   .ptxt { font-size: 13.5px; fill: var(--text); }
 </style>

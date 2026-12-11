@@ -1,0 +1,28 @@
+---
+// 그림 2. 다중 로봇 MPC 아키텍처: 시뮬레이션 상태 → MPC 문제(모델 · 비용 · 제약) → 솔버 → 첫 입력만 적용, 매 주기 반복
+import ArchFigure from './ArchFigure.astro';
+---
+<ArchFigure num={2} w={1000} h={390}
+  aria="Isaac Sim의 여러 로봇에서 현재 상태 x(k)를 받아 상태공간 모델과 비용 · 제약으로 MPC 문제를 만들고, OSQP나 cuRobo로 풀어 N 스텝 계획 중 첫 입력 u(k)만 로봇에 적용한다. 다음 제어 주기에 다시 계산한다."
+  caption="전체 아키텍처. 제어 주기마다 현재 상태로 문제를 새로 풀고, 첫 입력만 로봇에 보낸다."
+  groups={[{ x: 290, y: 20, w: 690, h: 270, label: 'MPC 제어기 · 매 제어 주기', tone: 'blue' }]}
+  nodes={[
+    { x: 20, y: 90, w: 230, h: 130, label: 'Isaac Sim', sub: ['여러 로봇', '공유 작업 공간'], tone: 'teal', soft: true },
+    { x: 315, y: 66, w: 200, h: 92, label: '상태공간 모델', sub: ['x(k+1) = A x(k) + B u(k)'], tone: 'blue' },
+    { x: 315, y: 176, w: 200, h: 100, label: '비용 · 제약', sub: ['목표 오차 + 입력 크기', '로봇 간 거리 ≥ d_safe'], tone: 'blue' },
+    { x: 575, y: 90, w: 170, h: 130, label: '최적화 솔버', sub: ['OSQP (QP)', 'cuRobo (GPU)'], key: true, tone: 'violet' },
+    { x: 790, y: 90, w: 170, h: 130, label: 'N 스텝 계획', sub: ['첫 입력 u(k)만', '꺼내 쓰기'], tone: 'amber' },
+  ]}
+  links={[
+    { d: 'M250 155 H282 V112 H313' },
+    { d: 'M282 155 V226 H313' },
+    { d: 'M515 112 H545 V155 H573' },
+    { d: 'M515 226 H545 V155' },
+    { d: 'M745 155 H788' },
+    { d: 'M875 220 V336 H135 V224', accent: true },
+  ]}
+  notes={[
+    { x: 266, y: 144, text: 'x(k)', anchor: 'middle' },
+    { x: 505, y: 362, text: 'u(k)를 로봇에 적용 → 다음 주기에 다시 계산', strong: true },
+  ]}
+/>

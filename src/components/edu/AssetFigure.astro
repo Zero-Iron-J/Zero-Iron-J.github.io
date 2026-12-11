@@ -1,0 +1,80 @@
+---
+// 그림 6. 결과: 배치마다 쌓인 교육시장 DB → 분석 → 사업 활용. 항목은 사용자 확인 사실만 (2026-12-11).
+import '../../styles/figure.css';
+import MobileFlow from '../MobileFlow.astro';
+const analyses = [
+  { t: '경쟁사 사업성 추정' },
+  { t: '사업별 사업성 추정' },
+  { t: '강의 트렌드' },
+  { t: '교육상품 포지셔닝 (클러스터링)' },
+  { t: '자사 · 경쟁사 상품 비교' },
+  { t: '폐강 현황' },
+];
+const uses = [
+  { t: '사업전략 보고서' },
+  { t: '마케팅 전략 보고서' },
+  { t: '팀별 월간 리포트', s: '3개 팀 27명' },
+  { t: '사업 회의 자료' },
+  { t: '탐색 서비스', s: '약 15명' },
+];
+const ay = (i: number) => 52 + i * 66;
+const by = (i: number) => 48 + i * 45;
+const assets = ['약 7만 강좌', '약 350만 행', '배치마다 누적 · 원본 보존', '사라진 회차 이력까지'];
+const uy = (i: number) => 48 + i * 54;
+---
+<figure class="fg card has-m">
+  <div class="fg-body scroll">
+    <svg class="arch" viewBox="0 0 1000 330" role="img" aria-label="매주 · 격주 · 매달 배치로 쌓인 교육시장 DB(약 7만 강좌, 약 350만 행, 원본 보존, 고용24에서 사라진 회차 이력 포함)를 바탕으로 경쟁사 · 사업별 사업성 추정, 강의 트렌드, 교육상품 포지셔닝 클러스터링, 자사 · 경쟁사 상품 비교, 폐강 현황을 분석하고 사업전략 보고서, 마케팅 전략 보고서, 팀별 월간 리포트, 사업 회의 자료, 탐색 서비스에 썼다.">
+      <!-- 데이터 자산 -->
+      <rect x="10" y="10" width="282" height="310" rx="14" fill="var(--t-blue)" stroke="var(--c-blue)" stroke-opacity=".3" />
+      <text x="28" y="36" class="glabel" style="fill:var(--c-blue)">교육시장 DB</text>
+      {assets.map((a, i) => (
+        <g>
+          <rect x="26" y={ay(i)} width="250" height="52" rx="10" fill={i < 2 ? 'var(--c-blue)' : '#fff'} stroke="var(--c-blue)" stroke-opacity={i < 2 ? 1 : 0.45} />
+          <text x="42" y={ay(i) + 32} class:list={['ct', { inv: i < 2 }]}>{a}</text>
+        </g>
+      ))}
+
+      <path d="M292 165 H312 M312 67 V292" class="ln" />
+      {analyses.map((_, i) => <path d={`M312 ${by(i) + 19} H330`} class="ln" marker-end="url(#fg-arrow)" />)}
+
+      <!-- 분석 -->
+      <rect x="334" y="10" width="300" height="310" rx="14" fill="var(--t-amber)" stroke="var(--c-amber)" stroke-opacity=".3" />
+      <text x="352" y="36" class="glabel" style="fill:var(--c-amber)">분석</text>
+      {analyses.map((a, i) => (
+        <g>
+          <rect x="350" y={by(i)} width="268" height="38" rx="9" fill="#fff" stroke="var(--c-amber)" stroke-opacity=".45" />
+          <text x="366" y={by(i) + 24} class="ct">{a.t}</text>
+        </g>
+      ))}
+
+      <path d="M634 165 H652 M652 70 V286" class="ln" />
+      {uses.map((_, i) => <path d={`M652 ${uy(i) + 22} H670`} class="ln" marker-end="url(#fg-arrow)" />)}
+
+      <!-- 사업 활용 -->
+      <rect x="674" y="10" width="316" height="310" rx="14" fill="var(--t-green)" stroke="var(--c-green)" stroke-opacity=".3" />
+      <text x="692" y="36" class="glabel" style="fill:var(--c-green)">사업 활용</text>
+      {uses.map((u, i) => (
+        <g>
+          <rect x="690" y={uy(i)} width="284" height="44" rx="10" fill="#fff" stroke="var(--c-green)" stroke-opacity=".45" />
+          <text x="706" y={uy(i) + 28} class="ct">{u.t}{u.s && <tspan class="cs">  {u.s}</tspan>}</text>
+        </g>
+      ))}
+    </svg>
+  </div>
+  <MobileFlow stages={[
+    { title: '교육시장 DB', tone: 'blue', rows: assets.map((a) => ({ t: a })) },
+    { title: '분석', tone: 'amber', rows: analyses.map((a) => ({ t: a.t })) },
+    { title: '사업 활용', tone: 'green', rows: uses.map((u) => ({ t: u.t, d: u.s })) },
+  ]} />
+  <figcaption><b>그림 6</b>쌓인 데이터가 분석과 사업 보고서의 원천이 됐다.</figcaption>
+</figure>
+<style>
+  .scroll { overflow-x: auto; }
+  .arch { display: block; width: 100%; min-width: 760px; height: auto; font-family: var(--font-sans); }
+  .ln { fill: none; stroke: #9aa3b5; stroke-width: 1.6; }
+  .glabel { font-size: 15px; font-weight: 700; }
+  .ct { font-size: 15px; font-weight: 650; fill: var(--text); }
+  .ct.inv { fill: #fff; font-weight: 700; }
+  .cs { font-size: 13px; font-weight: 500; fill: var(--text-muted); }
+</style>

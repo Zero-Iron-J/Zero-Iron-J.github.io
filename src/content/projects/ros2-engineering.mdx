@@ -1,10 +1,17 @@
 ---
-# 남은 과제 아래에 표시할 다음 계획
+# MDX가 페이지를 직접 구성 (그림 1 → 한 일 · 확인한 것 → 아키텍처)
+compact: true
 next: []
-# 실험 기록: 위에서부터 오래된 순으로 추가 (화면에는 최신이 위로)
-# - date: "2026.12.15"
-#   title: 한 줄 제목
-#   body: 무엇을 했고 무엇을 확인했는지
 log: []
 ---
-{/* 여기에 그림, 수식, 설명을 MDX로 자유롭게 추가하세요. 비워 두면 profile.json 내용만 표시됩니다. */}
+import Ros2Hero from '../../components/robot/Ros2Hero.astro';
+import Ros2Arch from '../../components/robot/Ros2Arch.astro';
+import Outcome from '../../components/Outcome.astro';
+
+<Ros2Hero />
+
+<Outcome id="ros2-engineering" />
+
+## 전체 아키텍처
+
+<Ros2Arch />

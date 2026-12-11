@@ -1,53 +1,75 @@
 ---
-// 그림 4. 데이터 모델: Raw에 원본을 보존하고 Trigger로 Course · Company에 파싱, 둘을 합쳐 BI view로 분석
+// 그림 3. 데이터 모델: Raw에 원본을 보존하고 Trigger로 Course · Company에 파싱, 둘을 합쳐 BI view로 분석
 import '../../styles/figure.css';
-const C = { ink: '#30353e', db: '#474d58', accent: '#1e3a8a' };
-const S = 52;
-const nodes = [
-  { icon: 'i-db', x: 100, y: 200, color: C.accent, label: 'Raw', sub: ['수집 원본 보존', '고쳐 쓰지 않음'] },
-  { icon: 'i-db', x: 340, y: 110, color: C.db, label: 'Course', sub: ['강좌 · 회차 · 모집 지표'] },
-  { icon: 'i-db', x: 340, y: 290, color: C.db, label: 'Company', sub: ['사업자등록 기준 기관'] },
-  { icon: 'i-db', x: 560, y: 200, color: C.db, label: 'BI', sub: ['강좌 × 기관 결합 view'] },
-  { icon: 'i-bars', x: 820, y: 80, color: C.ink, label: '경쟁사 추정 순이익', sub: ['매출 추정 − 마케팅 예산'] },
-  { icon: 'i-trend', x: 820, y: 200, color: C.ink, label: '강의 트렌드', sub: ['기간별 변화'] },
-  { icon: 'i-table', x: 820, y: 320, color: C.accent, label: '사업별 추정 순이익', sub: ['폐강 현황 포함'] },
+import MobileFlow from '../MobileFlow.astro';
+type Card = { x: number; y: number; w: number; name: string; lines: string[]; view?: boolean };
+const H = 86, HEAD = 32;
+const cards: Card[] = [
+  { x: 36, y: 108, w: 150, name: 'Raw', lines: ['수집 원본 그대로', '고쳐 쓰지 않음'] },
+  { x: 296, y: 52, w: 168, name: 'Course', lines: ['강좌 · 회차', '모집 지표'] },
+  { x: 296, y: 164, w: 168, name: 'Company', lines: ['사업자등록 기준', '기관 · 회사'] },
+  { x: 520, y: 108, w: 150, name: 'BI view', lines: ['강좌 × 기관', '결합 view'], view: true },
 ];
-const links = [
-  'M128 200 H220 V110 H310',
-  'M220 200 V290 H310',
-  'M368 110 H450 V200 H528',
-  'M368 290 H450 V200',
-  'M588 200 H690 V80 H790',
-  'M690 200 H790',
-  'M690 200 V320 H790',
+const outs = [
+  { icon: 'i-bars', y: 52, label: '경쟁사 사업성 추정', sub: '매출 추정 − 마케팅 비용' },
+  { icon: 'i-trend', y: 124, label: '강의 트렌드', sub: '기간별 변화' },
+  { icon: 'i-table', y: 196, label: '사업별 사업성 추정', sub: '폐강 현황 포함' },
 ];
+const OX = 770, OW = 214, OH = 56;
 ---
-<figure class="fg card">
+<figure class="fg card has-m">
   <div class="fg-body scroll">
-    <svg class="arch" viewBox="0 0 1000 420" role="img" aria-label="데이터 모델: Raw에 원본을 보존하고 Trigger로 Course와 Company에 파싱한 뒤, 둘을 결합한 BI view로 경쟁사 추정 순이익, 강의 트렌드, 사업별 추정 순이익과 폐강 현황을 분석">
-      <rect x="30" y="30" width="620" height="378" rx="12" fill="none" stroke="#d9dce1" stroke-dasharray="6 5" />
-      <text x="46" y="56" class="glabel">PostgreSQL</text>
-      <rect x="730" y="16" width="250" height="392" rx="12" fill="none" stroke="#d9dce1" stroke-dasharray="6 5" />
-      <text x="746" y="40" class="glabel">분석</text>
-      <text x="136" y="190" class="note">Trigger 파싱</text>
-      {links.map((d) => <path d={d} fill="none" stroke="#a6abb3" stroke-width="1.5" marker-end="url(#fg-arrow)" />)}
-      {nodes.map((n) => (
+    <svg class="arch" viewBox="12 10 984 262" role="img" aria-label="데이터 모델: Raw에 원본을 보존하고 Trigger로 Course와 Company에 파싱한 뒤, 둘을 결합한 BI view로 경쟁사 사업성 추정, 강의 트렌드, 사업별 사업성 추정과 폐강 현황을 분석">
+      <rect x="18" y="16" width="672" height="250" rx="14" fill="var(--t-blue)" stroke="var(--c-blue)" stroke-opacity=".3" />
+      <text x="36" y="42" class="glabel" style="fill:var(--c-blue)">PostgreSQL</text>
+      <rect x="712" y="16" width="280" height="250" rx="14" fill="var(--t-amber)" stroke="var(--c-amber)" stroke-opacity=".3" />
+      <text x="730" y="42" class="glabel" style="fill:var(--c-amber)">분석</text>
+
+      <path d="M186 151 H256 M256 95 V207 M256 95 H292 M256 207 H292" class="ln" />
+      <path d="M286 90 l7 5 -7 5 M286 202 l7 5 -7 5" class="hd" />
+      <text x="221" y="142" text-anchor="middle" class="tg">Trigger</text>
+
+      <path d="M464 95 H492 V207 H464 M492 151 H516" class="ln" />
+      <path d="M510 146 l7 5 -7 5" class="hd" />
+      <path d="M670 151 H740 M740 80 V224 M740 80 H766 M740 152 H766 M740 224 H766" class="ln amb" />
+      <path d="M760 75 l7 5 -7 5 M760 147 l7 5 -7 5 M760 219 l7 5 -7 5" class="hd amb" />
+
+      {cards.map((c) => (
         <g>
-          <use href={`#${n.icon}`} x={n.x - S / 2} y={n.y - S / 2} width={S} height={S} style={`color:${n.color}`} />
-          <text x={n.x} y={n.y + 48} text-anchor="middle" class="nlabel">{n.label}</text>
-          {n.sub.map((s, i) => <text x={n.x} y={n.y + 70 + i * 18} text-anchor="middle" class="nsub">{s}</text>)}
+          <rect x={c.x} y={c.y} width={c.w} height={H} rx="10" fill="#fff" stroke="var(--c-blue)" stroke-width="1.4" stroke-dasharray={c.view ? '5 4' : undefined} />
+          <path d={`M${c.x} ${c.y + HEAD} V${c.y + 10} a10 10 0 0 1 10 -10 H${c.x + c.w - 10} a10 10 0 0 1 10 10 V${c.y + HEAD} Z`} fill={c.view ? '#dfe6f5' : 'var(--c-blue)'} />
+          <text x={c.x + 14} y={c.y + 22} class="hname" style={c.view ? 'fill:var(--c-blue)' : undefined}>{c.name}</text>
+          {c.lines.map((l, i) => <text x={c.x + 14} y={c.y + HEAD + 21 + i * 19} class="cl">{l}</text>)}
+        </g>
+      ))}
+
+      {outs.map((o) => (
+        <g>
+          <rect x={OX} y={o.y} width={OW} height={OH} rx="10" fill="#fff" stroke="var(--c-amber)" stroke-opacity=".55" />
+          <use href={`#${o.icon}`} x={OX + 12} y={o.y + 12} width="32" height="32" style="color:var(--c-amber)" />
+          <text x={OX + 54} y={o.y + 24} class="olabel">{o.label}</text>
+          <text x={OX + 54} y={o.y + 43} class="osub">{o.sub}</text>
         </g>
       ))}
     </svg>
   </div>
-  <figcaption><b>그림 4</b>원본(Raw)은 지우지 않고 쌓기만 한다. Trigger가 강좌(Course)와 기관(Company)으로 나눠 담고, 둘을 합친 BI view 위에서 분석한다.</figcaption>
+  <MobileFlow stages={[
+    { title: 'PostgreSQL', tone: 'blue', rows: [{ t: 'Raw', d: '수집 원본 그대로, 고쳐 쓰지 않음' }, { t: 'Course', d: '강좌 · 회차 · 모집 지표 (Trigger 파싱)' }, { t: 'Company', d: '사업자등록 기준 기관 · 회사 (Trigger 파싱)' }, { t: 'BI view', d: '강좌 × 기관 결합 view' }] },
+    { title: '분석', tone: 'amber', rows: [{ t: '경쟁사 사업성 추정', d: '매출 추정 − 마케팅 비용' }, { t: '강의 트렌드', d: '기간별 변화' }, { t: '사업별 사업성 추정', d: '폐강 현황 포함' }] },
+  ]} />
+  <figcaption><b>그림 3</b>원본은 Raw에 그대로 두고 Trigger로 Course · Company에 나눠 담는다. 분석은 BI view에서.</figcaption>
 </figure>
-
 <style>
   .scroll { overflow-x: auto; }
-  .arch { display: block; width: 100%; min-width: 720px; height: auto; font-family: var(--font-sans); }
-  .glabel { font-family: var(--font-mono); font-size: 14px; font-weight: 600; fill: var(--text-muted); letter-spacing: 0.03em; }
-  .note { font-family: var(--font-mono); font-size: 12.5px; fill: var(--text-muted); }
-  .nlabel { font-size: 16px; font-weight: 600; fill: var(--text); }
-  .nsub { font-size: 13.5px; fill: var(--text-muted); }
+  .arch { display: block; width: 100%; min-width: 760px; height: auto; font-family: var(--font-sans); }
+  .glabel { font-size: 15px; font-weight: 700; }
+  .ln { fill: none; stroke: #9aa3b5; stroke-width: 1.6; }
+  .ln.amb { stroke: var(--c-amber); stroke-opacity: .55; }
+  .hd { fill: none; stroke: #9aa3b5; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .hd.amb { stroke: var(--c-amber); stroke-opacity: .8; }
+  .tg { font-size: 12px; font-weight: 650; fill: var(--c-blue); }
+  .hname { font-size: 15px; font-weight: 700; fill: #fff; }
+  .cl { font-size: 13.5px; fill: var(--text-body); }
+  .olabel { font-size: 14.5px; font-weight: 700; fill: var(--text); }
+  .osub { font-size: 12.5px; fill: var(--text-muted); }
 </style>

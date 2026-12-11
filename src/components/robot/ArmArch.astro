@@ -1,0 +1,27 @@
+---
+// 그림 2. 로봇팔 제어 아키텍처: 동작 순서 → PD 제어(+ 중력 · 마찰 보상) → Isaac Sim UR10e → 관절 상태 피드백, 순기구학으로 손끝 위치 확인
+import ArchFigure from './ArchFigure.astro';
+---
+<ArchFigure num={2} w={1000} h={370}
+  aria="Pick & Place 동작 순서가 목표 관절 각도를 정하고, PD 제어(중력 · 마찰 보상 포함)가 관절 명령을 Isaac Sim의 UR10e에 보낸다. 관절 각도와 속도는 다시 PD 제어로 돌아오고, 순기구학 체인이 관절 각도로 손끝 위치를 계산해 확인한다."
+  caption="전체 아키텍처. PD 제어로 목표 관절 각도를 따라가고, 순기구학으로 손끝 위치를 확인한다."
+  groups={[{ x: 290, y: 20, w: 690, h: 260, label: '제어 루프 · 매 시뮬레이션 스텝', tone: 'blue' }]}
+  nodes={[
+    { x: 20, y: 86, w: 230, h: 120, label: 'Pick & Place 순서', sub: ['접근 → 집기 → 옮기기', '목표 관절 각도'], tone: 'amber', soft: true },
+    { x: 320, y: 76, w: 220, h: 140, label: 'PD 제어', sub: ['각도 오차 · 오차 변화율', '+ 중력 · 마찰 보상'], key: true, tone: 'blue' },
+    { x: 595, y: 86, w: 160, h: 120, label: 'Isaac Sim', sub: ['UR10e'], tone: 'teal' },
+    { x: 795, y: 86, w: 165, h: 120, label: '순기구학 체인', sub: ['관절 각도 →', '손끝 위치'], tone: 'violet' },
+  ]}
+  links={[
+    { d: 'M250 146 H318', accent: true },
+    { d: 'M540 146 H593' },
+    { d: 'M755 146 H793' },
+    { d: 'M675 206 V250 H430 V218' },
+    { d: 'M877 206 V330 H135 V208', dashed: true },
+  ]}
+  notes={[
+    { x: 566, y: 136, text: '명령' },
+    { x: 552, y: 270, text: '관절 각도 · 속도' },
+    { x: 505, y: 352, text: '손끝 위치로 동작 확인', strong: true },
+  ]}
+/>

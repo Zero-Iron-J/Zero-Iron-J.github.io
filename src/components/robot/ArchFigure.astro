@@ -1,0 +1,67 @@
+---
+// 상세 페이지 아키텍처 도식 공통 틀: 점선 그룹 + 상자 노드 + 연결선. 좌표는 viewBox 기준.
+import '../../styles/figure.css';
+import MobileFlow from '../MobileFlow.astro';
+type Node = { x: number; y: number; w: number; h: number; label: string; sub?: string[]; key?: boolean; soft?: boolean; tone?: string };
+type Link = { d: string; accent?: boolean; dashed?: boolean };
+type Note = { x: number; y: number; text: string; anchor?: 'start' | 'middle' | 'end'; strong?: boolean };
+type Group = { x: number; y: number; w: number; h: number; label: string; tone?: string };
+interface Props { num: number; caption: string; aria: string; w: number; h: number; minWidth?: number; groups?: Group[]; nodes: Node[]; links?: Link[]; notes?: Note[] }
+const { num, caption, aria, w, h, minWidth = 760, groups = [], nodes, links = [], notes = [] } = Astro.props;
+// 모바일 세로 배치: 노드를 순서대로, 그룹 안에 있으면 그 그룹 단계로 묶는다
+const inG = (n: Node) => groups.find((g) => n.x >= g.x && n.x + n.w <= g.x + g.w && n.y >= g.y && n.y + n.h <= g.y + g.h);
+const stages: { title: string; tone?: string; rows: { t: string; d?: string; tone?: string }[] }[] = [];
+for (const n of nodes) {
+  const g = inG(n);
+  const title = g ? g.label : n.label;
+  const last = stages[stages.length - 1];
+  const row = { t: g ? n.label : n.sub?.[0] ?? n.label, d: g ? n.sub?.join(' · ') : n.sub?.slice(1).join(' · ') || undefined, tone: g ? n.tone : undefined };
+  if (g && last && last.title === title) last.rows.push(row);
+  else stages.push({ title, tone: g ? g.tone : n.tone, rows: [g ? row : { t: n.sub?.join(' · ') ?? n.label }] });
+}
+const foot = notes.filter((t) => t.strong).map((t) => t.text);
+---
+<figure class="fg card has-m">
+  <div class="fg-body scroll">
+    <svg class="arch" viewBox={`10 10 ${w - 20} ${h - 14}`} role="img" aria-label={aria} style={`min-width:${minWidth}px`}>
+      <defs>
+        <marker id={`af-${num}`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#a6abb3" /></marker>
+        <marker id={`af-${num}-a`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1e3a8a" /></marker>
+      </defs>
+      {groups.map((g) => (
+        <g>
+          <rect x={g.x} y={g.y} width={g.w} height={g.h} rx="12" fill={g.tone ? `var(--t-${g.tone})` : 'none'} stroke={g.tone ? `var(--c-${g.tone})` : '#d9dce1'} stroke-opacity={g.tone ? 0.35 : 1} stroke-dasharray={g.tone ? undefined : '6 5'} />
+          <text x={g.x + 16} y={g.y + 28} class="glabel" style={g.tone ? `fill:var(--c-${g.tone})` : undefined}>{g.label}</text>
+        </g>
+      ))}
+      {links.map((l) => (
+        <path d={l.d} fill="none" stroke={l.accent ? '#1e3a8a' : '#a6abb3'} stroke-width={l.accent ? 2 : 1.6} stroke-dasharray={l.dashed ? '5 5' : undefined} marker-end={`url(#af-${num}${l.accent ? '-a' : ''})`} />
+      ))}
+      {nodes.map((n) => {
+        const lines = n.sub ?? [];
+        const total = 22 + lines.length * 21;
+        const top = n.y + (n.h - total) / 2 + 17;
+        return (
+          <g>
+            <rect x={n.x} y={n.y} width={n.w} height={n.h} rx="10" fill={n.soft && n.tone ? `var(--t-${n.tone})` : n.soft ? '#f8f9fa' : '#fff'} stroke={n.tone ? `var(--c-${n.tone})` : n.key ? '#1e3a8a' : '#c3c7ce'} stroke-width={n.key ? 2.2 : n.tone ? 1.5 : 1.2} />
+            <text x={n.x + n.w / 2} y={top} text-anchor="middle" class="nlabel" style={n.tone ? `fill:var(--c-${n.tone})` : undefined}>{n.label}</text>
+            {lines.map((s, i) => <text x={n.x + n.w / 2} y={top + 24 + i * 21} text-anchor="middle" class="nsub">{s}</text>)}
+          </g>
+        );
+      })}
+      {notes.map((t) => <text x={t.x} y={t.y} text-anchor={t.anchor ?? 'middle'} class:list={['note', { strong: t.strong }]}>{t.text}</text>)}
+    </svg>
+  </div>
+  <MobileFlow stages={stages} foot={foot} />
+  <figcaption><b>그림 {num}</b>{caption}</figcaption>
+</figure>
+
+<style>
+  .scroll { overflow-x: auto; }
+  .arch { display: block; width: 100%; height: auto; font-family: var(--font-sans); }
+  .glabel { font-size: 15px; font-weight: 700; fill: var(--text-muted); }
+  .nlabel { font-size: 17px; font-weight: 650; fill: var(--text); }
+  .nsub { font-size: 14px; fill: var(--text-muted); }
+  .note { font-size: 14.5px; fill: var(--text-muted); }
+  .note.strong { font-weight: 600; fill: var(--text); }
+</style>

@@ -2,6 +2,7 @@
 import { getEntry, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { projects, projectHref } from '../../lib/profile';
+import Outcome from '../../components/Outcome.astro';
 
 export function getStaticPaths() {
   return projects.map((p, i) => ({
@@ -15,31 +16,25 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const entry = await getEntry('projects', p.id);
 const Content = entry ? (await render(entry)).Content : null;
 const extra = entry?.data ?? { next: [], log: [], compact: false };
-const log = [...extra.log].reverse(); // 최신이 위로
+const log = extra.log; // 진행 순서대로
 const video = p.media?.demoVideo;
-const fmt = (m: any) => `${m.approximate ? '약 ' : ''}${m.value.toLocaleString('ko-KR')} ${m.unit}`;
-
-const columns = [
-  { label: '01 · 한 일', items: p.contributions ?? [] },
-  { label: '02 · 확인한 것', items: p.results ?? [] },
-].filter((c) => c.items.length > 0);
-const openItems = [p.limitations, ...extra.next].filter(Boolean);
+const period = p.periodText?.replace(/\s*[–-]\s*$/, '');
+const lead = p.cardSummary ?? p.summary;
 const repoLinks = Object.entries(p.links ?? {}).filter(([, v]) => v);
 const LINK_KO: Record<string, string> = { repository: '코드 저장소', report: '보고서', detail: '자세히' };
 ---
 <Base title={p.titleKo} description={p.summary} section="projects" projectId={p.id}>
   <section class="container intro">
-    <div class="meta">
-      <span>{p.categoryKo}</span>
-      {p.periodText && <span>{p.periodText}</span>}
+    <div class="intro-main">
+      <span class="cat">{p.categoryKo}</span>
+      <h1>{p.titleKo}</h1>
+      <p class="lead">{lead.split(/(?<=다\.)\s+/).map((l: string) => <span class="line">{l}</span>)}</p>
     </div>
-    <h1>{p.titleKo}</h1>
-    <span class="dim en">{p.title}</span>
-    <p class="lead">{p.summary}</p>
-    {p.objective && <p class="objective"><span class="accent">목표</span>{p.objective}</p>}
-    {repoLinks.length > 0 && (
-      <div class="links">{repoLinks.map(([k, v]) => <a class="underline" href={v as string}>{LINK_KO[k] ?? k} ↗</a>)}</div>
-    )}
+    <dl class="facts">
+      {period && <div><dt>기간</dt><dd class="mono">{period}</dd></div>}
+      {p.technologies?.length > 0 && <div><dt>기술</dt><dd>{p.technologies.map((t: string, i: number) => <>{i > 0 && ' · '}<span>{t}</span></>)}</dd></div>}
+      {repoLinks.length > 0 && <div><dt>링크</dt><dd>{repoLinks.map(([k, v]) => <a class="link" href={v as string}>{LINK_KO[k] ?? k} ↗</a>)}</dd></div>}
+    </dl>
   </section>
 
   {video && (
@@ -47,62 +42,29 @@ const LINK_KO: Record<string, string> = { repository: '코드 저장소', report
   )}
 
   {Content && (
-    <section class="container prose reveal"><Content /></section>
+    <section class="container prose"><Content /></section>
   )}
 
-  {!extra.compact && p.metrics.length > 0 && (
-    <section class="container block reveal">
-      <div class="metrics">
-        {p.metrics.map((m: any) => <div class="card metric"><div class="metric-value">{fmt(m)}</div><div class="dim">{m.label}</div></div>)}
-      </div>
-    </section>
-  )}
-
-  {!extra.compact && (columns.length > 0 || openItems.length > 0) && (
-    <section class="container block reveal">
-      <div class="cols">
-        {columns.map((c) => (
-          <div class="card col">
-            <span class="col-label dim">{c.label}</span>
-            {c.items.map((t: string) => <p>{t}</p>)}
-          </div>
-        ))}
-        {openItems.length > 0 && (
-          <div class="card col open">
-            <span class="col-label accent">{String(columns.length + 1).padStart(2, '0')} · 남은 과제</span>
-            {openItems.map((t: string) => <p>{t}</p>)}
-          </div>
-        )}
-      </div>
-    </section>
+  {!extra.compact && (
+    <section class="container block"><Outcome id={p.id} /></section>
   )}
 
   {log.length > 0 && (
-    <section class="container block split reveal">
-      <div class="split-title">
-        <h2>실험 기록</h2>
-        <p class="dim log-hint">실험할 때마다 한 줄씩 쌓입니다.</p>
-      </div>
-      <div class="split-body">
+    <section class="container block">
+      <h2 class="sec">진행 과정</h2>
+      <ol class="steps">
         {log.map((l, i) => (
-          <div class="row">
-            <span class:list={['row-date', { accent: i === 0 }]}>{l.date ?? (i === 0 ? '최근' : '')}</span>
-            <div class="row-body">
-              <span class="log-title">{l.title}</span>
-              {l.body && <span class="row-text">{l.body}</span>}
+          <li>
+            <span class="step-n mono">{l.date ?? String(i + 1).padStart(2, '0')}</span>
+            <div>
+              <span class="step-t">{l.title}</span>
+              {l.body && <span class="step-d">{l.body}</span>}
             </div>
-          </div>
+          </li>
         ))}
-      </div>
+      </ol>
     </section>
   )}
-
-  <section class="container block split reveal">
-    <h2 class="split-title">사용 기술</h2>
-    <div class="split-body stack-tags">
-      {p.technologies.map((t: string) => <span class="card">{t}</span>)}
-    </div>
-  </section>
 
   {next && next.id !== p.id && (
     <section class="container block">
@@ -115,42 +77,47 @@ const LINK_KO: Record<string, string> = { repository: '코드 저장소', report
 </Base>
 
 <style>
-  .intro { padding-block: 80px 48px; display: flex; flex-direction: column; gap: 18px; }
-  .meta { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 14px; color: var(--text-dim); }
-  .meta .accent { font-weight: 500; }
-  h1 { font-size: clamp(34px, 5vw, 56px); line-height: 1.25; }
-  .en { font-size: 16px; margin-top: -6px; }
-  .lead { margin-top: 6px; font-size: 17px; line-height: 1.85; color: var(--text-body); max-width: 720px; }
-  .objective { display: flex; gap: 14px; font-size: 15px; color: var(--text-body); }
-  .objective .accent { font-weight: 600; flex: none; }
-  .links { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; }
+  .intro { padding-block: 32px 20px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  @media (min-width: 1100px) { .intro { grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; align-items: end; } }
+  .intro-main { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .cat { font-size: 14px; font-weight: 600; color: var(--accent); }
+  h1 { font-size: clamp(28px, 3.2vw, 36px); line-height: 1.3; letter-spacing: -0.02em; font-weight: 700; }
+  .lead { font-size: 16px; line-height: 1.75; color: var(--text-body); max-width: 46em; }
+  .lead .line { display: block; text-wrap: pretty; }
+  .facts { margin: 0; display: flex; flex-direction: column; border-top: 1px solid var(--line-strong); }
+  .facts > div { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 14px; line-height: 1.6; }
+  .facts dt { color: var(--text-dim); font-weight: 500; }
+  .facts dd { margin: 0; color: var(--text-body); }
+  .facts dd.mono { font-size: 13px; padding-top: 1px; }
+  .facts dd span { white-space: nowrap; }
   .video { display: block; width: 100%; }
 
-  .prose { display: flex; flex-direction: column; gap: 18px; }
-  .prose :global(h2) { font-size: 26px; margin-top: 64px; }
+  .prose { display: flex; flex-direction: column; gap: 12px; }
+  .prose > :global(:first-child) { margin-top: 0; }
+  .prose :global(h2) { font-size: 21px; font-weight: 700; margin-top: 40px; }
+  .prose :global(li + li) { margin-top: 4px; }
+  .prose :global(li) { text-wrap: pretty; }
+  .prose :global(table) { border-collapse: collapse; width: 100%; font-size: 15px; line-height: 1.6; color: var(--text-body); border-top: 1px solid var(--line-strong); }
+  .prose :global(th), .prose :global(td) { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .prose :global(th) { font-size: 13px; font-weight: 650; color: var(--text-dim); }
+  .prose :global(td:first-child) { width: 9em; font-weight: 650; color: var(--text); white-space: nowrap; }
+  .prose :global(ul) { line-height: 1.7; }
   /* 본문 한 줄은 한국어 약 40~45자 */
   .prose :global(p) { font-size: 16px; line-height: 1.8; color: var(--text-body); max-width: 42em; }
   .prose :global(ul) { font-size: 16px; line-height: 1.8; color: var(--text-body); padding-left: 20px; margin: 0; max-width: 42em; }
   .prose :global(p a), .prose :global(li a) { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: rgba(30, 58, 138, 0.35); }
 
-  .block { padding-top: 80px; }
-  .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 16px; }
-  .metric { padding: 22px 24px; font-size: 13px; }
-  .metric-value { font-family: var(--font-head); font-weight: 600; font-size: 24px; margin-bottom: 4px; }
-  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 20px; }
-  .col { padding: 32px; display: flex; flex-direction: column; gap: 14px; }
-  .col p { font-size: 16px; line-height: 1.75; max-width: 42em; }
-  .col-label { font-size: 13px; font-weight: 600; }
-  .open { border-top: 3px solid var(--text); }
+  .block { padding-top: 40px; }
+  .sec { font-size: 24px; font-weight: 700; margin-bottom: 16px; }
+  .steps { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-strong); }
+  .steps li { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .step-n { font-size: 13px; color: var(--text-dim); padding-top: 2px; }
+  .steps li > div { display: flex; flex-direction: column; gap: 4px; }
+  .step-t { font-size: 16px; font-weight: 620; color: var(--text); }
+  .step-d { font-size: 15px; line-height: 1.7; color: var(--text-body); }
 
-  .split-title h2 { font-size: 26px; }
-  .log-hint { font-size: 14px; margin-top: 10px; }
-  .log-title { font-size: 16px; font-weight: 600; }
-  .stack-tags { display: flex; flex-wrap: wrap; gap: 8px; align-content: flex-start; font-family: var(--font-mono); font-size: 13px; color: var(--text-body); }
-  .stack-tags span { padding: 8px 14px; }
-
-  .next { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 16px; padding-block: 32px; border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line); }
+  .next { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 16px; padding-block: 22px; border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line); }
   .next span:first-child { font-size: 14px; }
-  .next-title { font-family: var(--font-head); font-weight: 600; font-size: 26px; color: var(--accent); text-underline-offset: 5px; text-decoration-thickness: 1px; }
+  .next-title { font-weight: 620; font-size: 22px; color: var(--accent); text-underline-offset: 5px; text-decoration-thickness: 1px; }
   .next:hover .next-title { text-decoration: underline; }
 </style>

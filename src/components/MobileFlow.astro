@@ -1,0 +1,39 @@
+---
+// 좁은 화면용 세로 도식: 단계(색 묶음)를 위에서 아래로 쌓는다. 가로 SVG 도식의 내용을 그대로 옮긴다.
+type Row = { t: string; d?: string; tone?: string };
+type Stage = { title: string; tone?: string; rows: Row[]; via?: string };
+interface Props { stages: Stage[]; foot?: string[] }
+const { stages, foot = [] } = Astro.props;
+---
+<div class="fg-m mf">
+  {stages.map((s, i) => (
+    <>
+      {i > 0 && <div class="mf-arrow">↓{s.via && <span>{s.via}</span>}</div>}
+      <section class="mf-stage" style={s.tone ? `--c:var(--c-${s.tone});--t:var(--t-${s.tone})` : undefined}>
+        <h4>{s.title}</h4>
+        <ul>
+          {s.rows.map((r) => (
+            <li style={r.tone ? `--rc:var(--c-${r.tone})` : undefined} class:list={{ toned: r.tone }}>
+              <b>{r.t}</b>{r.d && <span>{r.d}</span>}
+            </li>
+          ))}
+        </ul>
+      </section>
+    </>
+  ))}
+  {foot.map((f) => <p class="mf-foot">{f}</p>)}
+</div>
+<style>
+  .mf-stage { --c: var(--text-muted); --t: var(--surface-muted); background: var(--t); border: 1px solid color-mix(in srgb, var(--c) 35%, transparent); border-radius: 10px; padding: 12px 14px; }
+  h4 { margin: 0 0 8px; font-size: 14px; font-weight: 700; color: var(--c); }
+  .mf-stage ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; max-width: none; line-height: 1.5; }
+  .mf-stage li + li { margin-top: 0; }
+  li { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; }
+  li.toned { border-color: color-mix(in srgb, var(--rc) 45%, transparent); }
+  li.toned b { color: var(--rc); }
+  b { font-size: 14.5px; font-weight: 650; color: var(--text); }
+  li span { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+  .mf-arrow { text-align: center; color: var(--text-dim); font-size: 16px; line-height: 1; padding: 6px 0; }
+  .mf-arrow span { font-size: 12px; font-weight: 650; color: var(--c-blue); margin-left: 6px; }
+  .mf-foot { margin: 10px 0 0; font-size: 13px; color: var(--text-muted); text-align: center; }
+</style>

@@ -25,13 +25,14 @@
       <text x="920" y="356">시간 →</text>
     </g>
   </svg>
-  <figcaption>그림 1. 매 순간 앞으로 N 스텝을 예측·최적화하고, 첫 번째 입력만 적용한 뒤 다시 반복합니다.</figcaption>
+  <figcaption><b>그림 3</b>앞으로 N 스텝을 예측·최적화한 뒤 첫 입력만 적용하고, 다음 주기에 다시 푼다.</figcaption>
 </figure>
 
 <style>
   .fig { margin: 0; }
   svg { display: block; width: 100%; height: auto; }
-  figcaption { padding: 14px 24px; border-top: 1px solid var(--line); font-size: 13px; color: var(--text-dim); }
+  figcaption { padding: 10px 18px; border-top: 1px solid var(--line); font-size: 13px; line-height: 1.7; color: var(--text-dim); }
+  figcaption b { color: var(--text); font-weight: 600; margin-right: 6px; }
   @media (prefers-reduced-motion: no-preference) {
     .optimal { animation: flow 2s linear infinite; }
     @keyframes flow { to { stroke-dashoffset: -26; } }

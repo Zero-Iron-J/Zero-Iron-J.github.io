@@ -1,0 +1,38 @@
+---
+// 프로젝트 상세 상단: 한 일 / 확인한 것 (profile.json의 contributions · results)
+import { projects } from '../lib/profile';
+interface Props { id: string }
+const p: any = projects.find((x: any) => x.id === Astro.props.id);
+const cols = [
+  { label: '한 일', items: p?.contributions ?? [] },
+  { label: '확인한 것', items: p?.results ?? [] },
+].filter((c) => c.items.length > 0);
+---
+{cols.length > 0 && (
+  <section class:list={['oc', { one: cols.length === 1 }]} aria-label="한 일과 확인한 것">
+    {cols.map((c, ci) => (
+      <div class:list={['oc-col', { key: ci === 0 }]}>
+        <h3>{c.label}</h3>
+        <ol>{c.items.map((t: string, i: number) => <li><span class="n">{String(i + 1).padStart(2, '0')}</span><span>{t}</span></li>)}</ol>
+      </div>
+    ))}
+  </section>
+)}
+
+<style>
+  .oc { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 1px solid var(--line); border-top: 2px solid var(--accent); background: var(--surface); }
+  .oc.one { grid-template-columns: minmax(0, 1fr); }
+  .oc-col { padding: 18px 22px 20px; }
+  .oc-col + .oc-col { border-left: 1px solid var(--line); background: var(--t-green); }
+  .oc-col h3 { font-size: 14px; font-weight: 700; color: var(--text-muted); margin-bottom: 12px; }
+  .oc-col.key h3 { color: var(--accent); }
+  .oc-col:not(.key) h3, .oc-col:not(.key) .n { color: var(--c-green); }
+  .oc-col.key .n { color: var(--accent); }
+  ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  li { display: grid; grid-template-columns: 28px minmax(0, 1fr); font-size: 16px; line-height: 1.6; font-weight: 550; color: var(--text); }
+  .n { font-family: var(--font-mono); font-size: 13px; font-weight: 500; color: var(--text-dim); padding-top: 2px; }
+  @media (max-width: 720px) {
+    .oc { grid-template-columns: minmax(0, 1fr); }
+    .oc-col + .oc-col { border-left: 0; border-top: 1px solid var(--line); }
+  }
+</style>

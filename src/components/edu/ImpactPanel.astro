@@ -1,0 +1,77 @@
+---
+// 교육시장 플랫폼 상단 성과 패널 (2026-12-11 공개 승인 수치).
+// 공수: 담당자 3명이 각각 매달 약 1주(약 5일) → 1명당 약 3시간. 27명과 15명은 합산하지 않는다.
+const flow = [
+  { k: '이전', steps: ['담당자 3명이 각자', '고용24 직접 검색', 'Excel 정리'] },
+  { k: '이후', steps: ['자동 수집 · 정리', '팀별 리포트 · 탐색 서비스', '담당자는 결과 점검'] },
+];
+const kpis = [
+  { v: '약 5', u: '개월', d: '사람 손 없이 자동 운영' },
+  { v: '약 7만', u: '강좌', d: '국비 과정 누적 수집' },
+  { v: '약 350만', u: '행', d: '강좌별 세부 데이터' },
+  { v: '27', u: '명', d: '3개 팀 월간 리포트 수신' },
+  { v: '약 15', u: '명', d: '탐색 서비스 사용' },
+];
+---
+<section class="ip" aria-label="핵심 성과">
+  <div class="ip-top">
+    <div class="ip-main">
+      <span class="ip-label">담당자 1명당 월간 조사 시간</span>
+      <div class="ip-change">
+        <span class="from">약 1주</span>
+        <svg class="ip-arrow" viewBox="0 0 48 20" aria-hidden="true"><path d="M2 10 H42 M34 3 L43 10 L34 17" fill="none" stroke="currentColor" stroke-width="2.5" /></svg>
+        <span class="to">약 3시간</span>
+      </div>
+    </div>
+    <div class="ip-flow">
+      {flow.map((f, i) => (
+        <div class:list={['ip-row', { after: i === 1 }]}>
+          <span class="ip-k">{f.k}</span>
+          <span class="ip-steps">{f.steps.map((s, j) => <>{j > 0 && <span class="sep" aria-hidden="true">→</span>}<span>{s}</span></>)}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+  <div class="ip-kpis">
+    {kpis.map((k) => (
+      <div class="ip-kpi">
+        <div class="ip-v"><span>{k.v}</span><small>{k.u}</small></div>
+        <div class="ip-d">{k.d}</div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .ip { border: 1px solid var(--line); border-top: 2px solid var(--accent); background: var(--surface); }
+  .ip-top { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 20px 24px; }
+  @media (min-width: 900px) { .ip-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 40px; align-items: center; } }
+  .ip-main { display: flex; flex-direction: column; gap: 8px; }
+  .ip-label { font-size: 14px; font-weight: 600; color: var(--text-muted); }
+  .ip-change { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .from { font-size: 26px; font-weight: 600; color: #9aa0aa; text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: #c3c7ce; }
+  .ip-arrow { width: 40px; height: 18px; color: var(--accent); flex: none; }
+  .to { font-size: clamp(40px, 5vw, 54px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; color: var(--accent); }
+  .ip-flow { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+  .ip-row { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; line-height: 1.6; color: var(--text-dim); }
+  .ip-row.after { color: var(--text); font-weight: 600; }
+  .ip-k { font-size: 13px; font-weight: 600; color: var(--text-dim); padding-top: 1px; }
+  .ip-row.after .ip-k { color: var(--c-green); }
+  .ip-row:not(.after) .ip-k { color: var(--c-red); }
+  .ip-steps span { white-space: nowrap; }
+  .ip-steps .sep { margin: 0 8px; color: #a6abb3; font-weight: 400; }
+  .ip-kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--line); background: var(--surface-muted); }
+  .ip-kpi { padding: 12px 20px 14px; }
+  .ip-kpi + .ip-kpi { border-left: 1px solid var(--line); }
+  .ip-v { display: flex; align-items: baseline; gap: 3px; white-space: nowrap; color: var(--text); }
+  .ip-v span { font-size: 26px; font-weight: 750; letter-spacing: -0.02em; color: var(--accent); }
+  .ip-v small { font-size: 14px; font-weight: 600; color: var(--text-muted); }
+  .ip-d { margin-top: 2px; font-size: 13px; line-height: 1.5; color: var(--text-muted); }
+  @media (max-width: 900px) {
+    .ip-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ip-kpi + .ip-kpi { border-left: 0; }
+    .ip-kpi:nth-child(even) { border-left: 1px solid var(--line); }
+    .ip-kpi:nth-child(n + 3) { border-top: 1px solid var(--line); }
+    .ip-steps span { white-space: normal; }
+  }
+</style>

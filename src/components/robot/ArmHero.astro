@@ -1,0 +1,61 @@
+---
+// 그림 1. 로봇팔 Pick & Place 한눈에 보기 (개념도). 팔 자세는 2링크 역기구학으로 계산해 그린다(그림용).
+import '../../styles/figure.css';
+const L1 = 120, L2 = 110, L3 = 36;
+const pose = (x0: number, tx: number, ty: number) => {
+  const S = [x0 + 70, 230];
+  const W = [tx, ty - L3];
+  const dx = W[0] - S[0], dy = W[1] - S[1];
+  const d = Math.hypot(dx, dy);
+  const th = Math.atan2(dy, dx);
+  const al = Math.acos((L1 * L1 + d * d - L2 * L2) / (2 * L1 * d));
+  const e1 = [S[0] + L1 * Math.cos(th - al), S[1] + L1 * Math.sin(th - al)];
+  const e2 = [S[0] + L1 * Math.cos(th + al), S[1] + L1 * Math.sin(th + al)];
+  const E = e1[1] < e2[1] ? e1 : e2;
+  return { S, E, W, T: [tx, ty] };
+};
+const frames = [
+  { x0: 0, n: '1', t: '접근', tip: [190, 205], cube: [190, 266], hold: false },
+  { x0: 320, n: '2', t: '집기', tip: [510, 266], cube: [510, 266], hold: true },
+  { x0: 640, n: '3', t: '옮겨 놓기', tip: [915, 228], cube: [915, 228], hold: true },
+].map((f) => ({ ...f, p: pose(f.x0, f.tip[0], f.tip[1]) }));
+const r = (v: number) => Math.round(v * 10) / 10;
+---
+<figure class="fg card has-m">
+  <div class="fg-body scroll">
+    <svg class="hero" viewBox="2 6 956 348" role="img" aria-label="Isaac Sim의 UR10e 로봇팔이 물체에 접근하고, 집고, 옆 받침대로 옮겨 놓는 Pick & Place 세 단계.">
+      <g id="arm-hero">
+      {frames.map((f) => (
+        <g>
+          <rect x={f.x0 + 10} y="14" width="300" height="332" rx="14" fill={f.n === '3' ? 'var(--t-green)' : '#f8f9fa'} stroke={f.n === '3' ? 'var(--c-green)' : '#e3e5e9'} stroke-opacity={f.n === '3' ? 0.35 : 1} />
+          <text x={f.x0 + 30} y="48" class="step">{f.n}</text>
+          <text x={f.x0 + 50} y="48" class="lb">{f.t}</text>
+          <line x1={f.x0 + 24} y1="290" x2={f.x0 + 296} y2="290" stroke="#c3c7ce" stroke-width="2" />
+          <rect x={f.x0 + 255} y="252" width="40" height="38" fill="var(--t-green)" stroke="var(--c-green)" stroke-opacity=".6" />
+          {f.n === '3' && <rect x={f.x0 + 178} y="266" width="24" height="24" fill="none" stroke="#a6abb3" stroke-dasharray="3 3" />}
+          <rect x={f.cube[0] - 12} y={f.cube[1]} width="24" height="24" rx="2" fill="#b45309" />
+          <rect x={f.x0 + 50} y="262" width="40" height="28" rx="4" fill="#30353e" />
+          <polyline points={`${r(f.p.S[0])},${r(f.p.S[1])} ${r(f.p.E[0])},${r(f.p.E[1])} ${r(f.p.W[0])},${r(f.p.W[1])}`} fill="none" stroke="#30353e" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+          <line x1={r(f.p.S[0])} y1="262" x2={r(f.p.S[0])} y2={r(f.p.S[1])} stroke="#30353e" stroke-width="14" />
+          <line x1={r(f.p.W[0])} y1={r(f.p.W[1])} x2={r(f.p.W[0])} y2={r(f.p.T[1] - 6)} stroke="#30353e" stroke-width="6" />
+          <path d={`M${r(f.p.T[0] - 15)} ${r(f.p.T[1] + 8)} V${r(f.p.T[1] - 6)} H${r(f.p.T[0] + 15)} V${r(f.p.T[1] + 8)}`} fill="none" stroke="#30353e" stroke-width="4" />
+          {[f.p.S, f.p.E, f.p.W].map((j) => <circle cx={r(j[0])} cy={r(j[1])} r="7" fill="#fff" stroke="var(--c-blue)" stroke-width="3" />)}
+          {f.n === '1' && <path d={`M${f.tip[0] + 22} 214 v34`} stroke="#1e3a8a" stroke-width="2" marker-end="url(#ah)" />}
+        </g>
+      ))}
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1e3a8a" /></marker></defs>
+      </g>
+    </svg>
+  </div>
+  <div class="fg-m crops">
+    {frames.map((f) => <svg viewBox={`${f.x0 + 6} 8 308 342`} role="img" aria-label={`${f.n}. ${f.t}`}><use href="#arm-hero" /></svg>)}
+  </div>
+  <figcaption><b>그림 1</b>Isaac Sim UR10e로 접근 → 집기 → 옮겨 놓기 (Pick &amp; Place 실습, 개념도).</figcaption>
+</figure>
+
+<style>
+  .scroll { overflow-x: auto; }
+  .hero { display: block; width: 100%; min-width: 620px; height: auto; font-family: var(--font-sans); }
+  .step { font-family: var(--font-mono); font-size: 16px; font-weight: 700; fill: var(--c-blue); }
+  .lb { font-size: 17px; font-weight: 650; fill: var(--text); }
+</style>

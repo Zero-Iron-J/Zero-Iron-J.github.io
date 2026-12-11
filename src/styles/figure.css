@@ -1,7 +1,7 @@
 /* 프로젝트 상세의 도식 공통 스타일 (연구 발표형 그림). HTML 상자로 그려서 좁은 화면에서도 글자가 읽히게 한다. */
 .fg { margin: 8px 0 0; }
-.fg-body { padding: 32px 28px; }
-.fg figcaption { padding: 14px 24px; border-top: 1px solid var(--line); font-size: 13px; line-height: 1.7; color: var(--text-dim); }
+.fg-body { padding: 18px 20px; }
+.fg figcaption { padding: 10px 18px; border-top: 1px solid var(--line); font-size: 13px; line-height: 1.7; color: var(--text-dim); }
 .fg figcaption b { color: var(--text); font-weight: 600; margin-right: 6px; }
 
 /* 상자 */
@@ -26,3 +26,12 @@
 .fg-chip.gone { border-style: dashed; border-color: var(--accent); color: var(--text); background: transparent; }
 .fg-chip.new { border-color: var(--accent-2); color: var(--accent-2); }
 .fg-chip.ghost { border-color: var(--line); color: var(--text-dim); }
+
+/* 모바일(640px 이하): 가로 도식 대신 세로 배치(.fg-m)를 보인다 */
+.fg-m { display: none; }
+@media (max-width: 640px) {
+  .fg.has-m .fg-body { display: none; }
+  .fg.has-m .fg-m { display: block; padding: 14px; }
+  .fg-m.crops svg { display: block; width: 100%; height: auto; }
+  .fg-m.crops svg + svg { margin-top: 10px; }
+}
