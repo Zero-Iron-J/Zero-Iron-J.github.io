@@ -1,16 +1,31 @@
 ---
 import '../styles/global.css';
-import { profile, links, updatedAt } from '../lib/profile';
+import { profile, links, updatedAt, projects, projectHref } from '../lib/profile';
 
 interface Props {
   title?: string;
   description?: string;
-  /** 상세 페이지에서는 메뉴 대신 '전체 프로젝트' 링크 */
-  back?: boolean;
+  /** 사이드바에서 강조할 메뉴: 'home'(스크롤 위치로 자동) | 'projects' | 'evidence' */
+  section?: 'home' | 'projects' | 'evidence' | 'other';
+  /** 프로젝트 상세 페이지의 id (사이드바 하위 목록에서 강조) */
+  projectId?: string;
 }
-const { title, description = profile.summaryKo, back = false } = Astro.props;
+const { title, description = profile.summaryKo, section = 'home', projectId } = Astro.props;
 const pageTitle = title ? `${title} — ${profile.name}` : `${profile.name} · ${profile.headlineKo}`;
-const base = import.meta.env.BASE_URL;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const home = section === 'home';
+
+// 홈의 섹션 순서와 같게 유지하세요. id는 index.astro의 섹션 id와 같아야 합니다.
+const nav = [
+  { id: 'top', label: '소개' },
+  { id: 'path', label: '걸어온 길' },
+  { id: 'projects', label: '프로젝트' },
+  { id: 'experience', label: '경력' },
+  { id: 'teaching', label: '강의 · 발표' },
+  { id: 'skills', label: '기술' },
+  { id: 'education', label: '학력 · 자격증' },
+];
+const href = (id: string) => (home ? `#${id}` : `${base}/#${id}`);
 ---
 <!doctype html>
 <html lang="ko">
@@ -22,7 +37,7 @@ const base = import.meta.env.BASE_URL;
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+    <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -31,55 +46,171 @@ const base = import.meta.env.BASE_URL;
     />
   </head>
   <body>
-    <header class="site-header container">
-      <a href={base} class="brand">{profile.name}</a>
-      {back ? (
-        <a href={`${base}#projects`} class="muted">← 전체 프로젝트</a>
-      ) : (
-        <nav class="site-nav" aria-label="주요 메뉴">
-          <a href={`${base}#top`}>소개</a>
-          <a href={`${base}#projects`}>프로젝트</a>
-          <a href={`${base}#experience`}>경력</a>
-          <a href={`${base}#teaching`}>강의 · 발표</a>
-          <a href={`${base}evidence/`}>증빙</a>
+    <div class="shell">
+      <aside class="sidebar">
+        <a href={`${base}/`} class="brand">
+          <span class="brand-name">{profile.name}</span>
+          <span class="brand-role">{profile.headlineKo}</span>
+        </a>
+
+        <nav class="side-nav" aria-label="주요 메뉴">
+          <ol>
+            {nav.map((n, i) => (
+              <li>
+                <a
+                  href={href(n.id)}
+                  data-spy={home ? n.id : undefined}
+                  class:list={[{ active: !home && n.id === 'projects' && section === 'projects' }]}
+                  aria-current={!home && n.id === 'projects' && section === 'projects' ? 'page' : undefined}
+                >
+                  <span class="num mono">{String(i + 1).padStart(2, '0')}</span>{n.label}
+                </a>
+                {n.id === 'projects' && section === 'projects' && (
+                  <ul class="sub-nav">
+                    {projects.map((p) => (
+                      <li>
+                        <a href={base + projectHref(p.id)} class:list={[{ active: p.id === projectId }]} aria-current={p.id === projectId ? 'page' : undefined}>
+                          {p.titleKo}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            ))}
+            <li class="nav-sep">
+              <a href={`${base}/evidence/`} class:list={[{ active: section === 'evidence' }]} aria-current={section === 'evidence' ? 'page' : undefined}>
+                <span class="num mono">✓</span>증빙 자료
+              </a>
+            </li>
+          </ol>
         </nav>
-      )}
-    </header>
 
-    <main>
-      <slot />
-    </main>
+        <div class="side-foot">
+          {links.github && <a href={links.github}>GitHub ↗</a>}
+          {links.publicEmail && <a href={`mailto:${links.publicEmail}`}>{links.publicEmail}</a>}
+          {links.cv && <a href={links.cv}>이력서 PDF ↗</a>}
+          <span class="dim">업데이트 {updatedAt}</span>
+        </div>
+      </aside>
 
-    <footer class="site-footer container">
-      <span>최종 업데이트 {updatedAt}</span>
-      {links.github && <a href={links.github}>{links.github.replace('https://', '')} ↗</a>}
-    </footer>
+      <div class="content">
+        <main>
+          <slot />
+        </main>
+        <footer class="site-footer container">
+          <span>최종 업데이트 {updatedAt}</span>
+          {links.github && <a href={links.github}>{links.github.replace('https://', '')} ↗</a>}
+        </footer>
+      </div>
+    </div>
 
     <script>
+      // 스크롤 시 나타나기
       const els = document.querySelectorAll('.reveal');
       const io = new IntersectionObserver(
         (entries) => entries.forEach((e) => e.isIntersecting && (e.target.classList.add('is-visible'), io.unobserve(e.target))),
         { rootMargin: '0px 0px -8% 0px' },
       );
       els.forEach((el) => io.observe(el));
+
+      // 지금 보고 있는 섹션을 사이드바에 표시
+      const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-spy]')];
+      const targets = links.map((a) => document.getElementById(a.dataset.spy!)).filter(Boolean) as HTMLElement[];
+      if (targets.length) {
+        const setActive = () => {
+          const y = window.scrollY + window.innerHeight * 0.3;
+          let current = targets[0];
+          for (const t of targets) if (t.getBoundingClientRect().top + window.scrollY <= y) current = t;
+          if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) current = targets[targets.length - 1];
+          links.forEach((a) => {
+            const on = a.dataset.spy === current.id;
+            a.classList.toggle('active', on);
+            if (on) {
+              a.setAttribute('aria-current', 'location');
+              // 모바일 가로 메뉴에서 현재 항목이 보이도록
+              const nav = a.closest('.side-nav');
+              if (nav && nav.scrollWidth > nav.clientWidth) {
+                nav.scrollTo({ left: a.offsetLeft - 16, behavior: 'smooth' });
+              }
+            } else a.removeAttribute('aria-current');
+          });
+        };
+        let ticking = false;
+        window.addEventListener('scroll', () => {
+          if (!ticking) { ticking = true; requestAnimationFrame(() => { setActive(); ticking = false; }); }
+        }, { passive: true });
+        setActive();
+      }
     </script>
   </body>
 </html>
 
 <style>
-  .site-header {
-    display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center;
-    padding-block: 24px; border-bottom: 1px solid var(--line);
+  .shell { display: grid; grid-template-columns: var(--sidebar-w) minmax(0, 1fr); min-height: 100vh; }
+
+  /* ── 사이드바 (데스크톱) ── */
+  .sidebar {
+    position: sticky; top: 0; height: 100vh; overflow-y: auto;
+    display: flex; flex-direction: column; gap: 40px;
+    padding: 40px 28px 32px; border-right: 1px solid var(--line); background: var(--bg);
   }
-  .brand { font-family: var(--font-serif); font-weight: 600; font-size: 20px; }
-  .site-nav { display: flex; flex-wrap: wrap; gap: 28px; font-size: 15px; }
-  .site-nav a { color: var(--text-muted); }
-  .site-nav a:hover { color: var(--accent); }
+  .brand { display: flex; flex-direction: column; gap: 6px; }
+  .brand-name { font-family: var(--font-serif); font-weight: 600; font-size: 22px; letter-spacing: -0.02em; }
+  .brand-role { font-size: 12px; line-height: 1.6; color: var(--text-dim); }
+  .brand:hover .brand-name { color: var(--accent); }
+
+  .side-nav ol, .side-nav ul { list-style: none; margin: 0; padding: 0; }
+  .side-nav ol { display: flex; flex-direction: column; gap: 2px; }
+  .side-nav a {
+    position: relative; display: flex; align-items: baseline; gap: 12px;
+    padding: 7px 0 7px 14px; font-size: 14px; color: var(--text-muted);
+    transition: color 0.2s;
+  }
+  .side-nav a::before {
+    content: ''; position: absolute; left: 0; top: 50%; width: 2px; height: 0;
+    background: var(--accent); transform: translateY(-50%); transition: height 0.25s ease;
+  }
+  .side-nav a:hover { color: var(--text); }
+  .side-nav a.active { color: var(--text); font-weight: 600; }
+  .side-nav a.active::before { height: 16px; }
+  .num { font-size: 11px; color: var(--text-dim); width: 16px; flex: none; font-weight: 400; }
+  .side-nav a.active .num { color: var(--accent); }
+  .nav-sep { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .sub-nav { margin: 2px 0 8px 42px; display: flex; flex-direction: column; border-left: 1px solid var(--line); }
+  .sub-nav a { padding: 5px 0 5px 12px; font-size: 13px; line-height: 1.5; }
+  .sub-nav a::before { display: none; }
+  .sub-nav a.active { color: var(--accent); font-weight: 500; }
+
+  .side-foot { margin-top: auto; display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--text-muted); }
+  .side-foot .dim { font-size: 12px; }
+
   .site-footer {
     display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px;
     padding-block: 40px 56px; margin-top: 64px; border-top: 1px solid var(--line);
     font-size: 13px; color: var(--text-dim);
   }
   .site-footer a { color: var(--text-dim); }
-  @media (max-width: 640px) { .site-nav { gap: 18px; } }
+
+  /* ── 태블릿·모바일: 상단 바 + 가로 스크롤 메뉴 ── */
+  @media (max-width: 1023px) {
+    .shell { display: block; }
+    .sidebar {
+      position: sticky; top: 0; z-index: 10; height: auto; overflow: visible;
+      flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px 20px;
+      padding: 14px var(--gutter) 0; border-right: 0; border-bottom: 1px solid var(--line);
+      background: rgba(247, 245, 240, 0.92); backdrop-filter: blur(8px);
+    }
+    .brand-role, .side-foot, .sub-nav, .num { display: none; }
+    .brand-name { font-size: 18px; }
+    .side-nav { flex: 1 1 100%; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
+    .side-nav::-webkit-scrollbar { display: none; }
+    .side-nav ol { flex-direction: row; gap: 20px; width: max-content; }
+    .side-nav a { padding: 10px 0 12px; font-size: 14px; white-space: nowrap; }
+    .side-nav a::before { top: auto; bottom: 0; left: 0; width: 0; height: 2px; transform: none; transition: width 0.25s ease; }
+    .side-nav a.active::before { width: 100%; height: 2px; }
+    .nav-sep { margin: 0; padding: 0; border: 0; }
+    /* 고정 상단 바 높이만큼 앵커 위치 보정 */
+    :global(html) { scroll-padding-top: 96px; }
+  }
 </style>

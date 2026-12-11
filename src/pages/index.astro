@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import EvidenceLinks from '../components/EvidenceLinks.astro';
+import ProfilePhoto from '../components/ProfilePhoto.astro';
 import { talks, courses, bioListed, courseTotals, record, checkedAt } from '../lib/evidence';
 import {
   profile, links, projects, experience, training, teaching, education,
@@ -31,7 +32,7 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
     </svg>
 
     <div class="hero-main">
-      {profile.image && <img class="photo" src={profile.image} alt={`${profile.name} 프로필 사진`} width="220" height="275" />}
+      <ProfilePhoto class="hero-photo" />
       <div class="hero-text">
         <div class="name-line">
           <h1>{profile.name}</h1>
@@ -172,7 +173,7 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
 
     <!-- 교육 이수 -->
     {training.length > 0 && (
-      <div class="split reveal">
+      <div id="training" class="split reveal">
         <h2 class="split-title">교육 이수</h2>
         <div class="split-body">
           {training.map((t) => (
@@ -189,7 +190,7 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
     )}
 
     <!-- 기술 -->
-    <div class="split reveal">
+    <div id="skills" class="split reveal">
       <h2 class="split-title">기술</h2>
       <div class="split-body">
         <div class="legend dim">
@@ -205,7 +206,7 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
     </div>
 
     <!-- 학력 · 자격증 -->
-    <div class="split reveal">
+    <div id="education" class="split reveal">
       <h2 class="split-title">학력 · 자격증</h2>
       <div class="split-body">
         {education.map((ed) => (
@@ -252,7 +253,6 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
     @keyframes dash { to { stroke-dashoffset: -20; } }
   }
   .hero-main { position: relative; display: flex; flex-wrap: wrap; gap: 48px 64px; align-items: flex-start; }
-  .photo { flex: 0 0 220px; width: 220px; aspect-ratio: 4 / 5; object-fit: cover; border: 1px solid var(--line); }
   .hero-text { flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 22px; }
   .name-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; }
   h1 { font-size: 52px; line-height: 1.1; }
@@ -301,6 +301,6 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
     .hero { padding-block: 56px 48px; }
     h1 { font-size: 40px; }
     .tagline { font-size: 24px; }
-    .photo { flex-basis: 160px; width: 160px; }
+    .hero-main :global(.hero-photo) { --w: 150px !important; }
   }
 </style>

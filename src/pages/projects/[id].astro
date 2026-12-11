@@ -27,7 +27,7 @@ const openItems = [p.limitations, ...extra.next].filter(Boolean);
 const repoLinks = Object.entries(p.links ?? {}).filter(([, v]) => v);
 const LINK_KO: Record<string, string> = { repository: '코드 저장소', report: '보고서', detail: '자세히' };
 ---
-<Base title={p.titleKo} description={p.summary} back>
+<Base title={p.titleKo} description={p.summary} section="projects" projectId={p.id}>
   <section class="container intro">
     <div class="meta">
       <span>{p.categoryKo}</span>

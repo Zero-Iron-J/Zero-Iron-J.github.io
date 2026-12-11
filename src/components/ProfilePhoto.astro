@@ -1,0 +1,46 @@
+---
+// 프로필 사진. 사진이 없으면 같은 크기의 자리(스켈레톤)를 보여줍니다.
+// 사진 넣는 법: public/profile.jpg 에 파일을 두고 profile.json → profile.image 를 "/profile.jpg" 로.
+// 권장: 세로 4:5 비율, 800×1000px 이상, 밝은 배경.
+import { profile } from '../lib/profile';
+
+interface Props { size?: number; class?: string }
+const { size = 220, class: cls } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const src = profile.image ? (profile.image.startsWith('http') ? profile.image : base + profile.image) : null;
+const initial = (profile.name ?? '').slice(0, 1);
+---
+<figure class:list={['photo', cls]} style={`--w: ${size}px`}>
+  {src ? (
+    <img src={src} alt={`${profile.name} 프로필 사진`} width={size} height={Math.round(size * 1.25)} loading="eager" decoding="async" />
+  ) : (
+    <div class="placeholder" role="img" aria-label="프로필 사진 준비 중">
+      <svg class="trace" aria-hidden="true" viewBox="0 0 200 250" preserveAspectRatio="none">
+        <path d="M-10 210 C 50 200, 80 150, 120 140 S 180 100, 215 80" fill="none" stroke="#d9d3c8" />
+        <circle cx="120" cy="140" r="3" fill="var(--accent)" fill-opacity="0.5" />
+      </svg>
+      <span class="initial" aria-hidden="true">{initial}</span>
+    </div>
+  )}
+</figure>
+
+<style>
+  .photo { margin: 0; flex: 0 0 var(--w); width: var(--w); aspect-ratio: 4 / 5; position: relative; }
+  img, .placeholder { width: 100%; height: 100%; display: block; border: 1px solid var(--line); }
+  img { object-fit: cover; background: var(--surface-muted); }
+  .placeholder { position: relative; overflow: hidden; background: linear-gradient(160deg, #efebe4, #e7e2d9); }
+  .placeholder::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.45) 50%, transparent 70%);
+    transform: translateX(-100%);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .placeholder::after { animation: shimmer 2.8s ease-in-out infinite; }
+    @keyframes shimmer { to { transform: translateX(100%); } }
+  }
+  .trace { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .initial {
+    position: absolute; inset: 0; display: grid; place-items: center;
+    font-family: var(--font-serif); font-weight: 600; font-size: calc(var(--w) * 0.36); color: #cfc8bc;
+  }
+</style>

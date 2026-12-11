@@ -19,6 +19,7 @@
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 
   --container: 1120px;
+  --sidebar-w: 248px;
   --gutter: 40px;
   --section-gap: 64px;
 }
