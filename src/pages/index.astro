@@ -147,12 +147,14 @@ const path = [
     )}
 
     <!-- 강의 하이라이트: 두 번째 흐름의 표지. 굵직한 네 순간을 흐름대로 먼저 보여 주고, 전체 목록은 아래 강의 · 세미나에 -->
-    <section id="path" class="journey">
-      <header class="journey-head">
+    <!-- 2026-12-11: 회색 띠 패널 → 다른 섹션과 같은 2단(.split)으로. 홈의 리듬을 깨지 않게 -->
+    <section id="path" class="split journey">
+      <div class="split-title journey-head">
         <span class="eyebrow mono">가르친 기록 · 2020 – 2026</span>
         <h2>누군가의 시작이 된 수업</h2>
-        <p class="journey-lede">중학생과 국비과정 수강생에게 파이썬과 AI를 가르쳐 왔습니다.<br />원리를 이해하고 직접 써 볼 수 있게 하는 것이 목표입니다.</p>
-      </header>
+      </div>
+      <div class="split-body">
+      <p class="journey-lede">청소년부터 성인까지 다양한 학습자에게 파이썬과 AI를 가르쳐 왔습니다.<br />원리를 이해하고 직접 써 볼 수 있게 하는 것이 목표입니다.</p>
       <ol class="steps">
         {path.map((p, i) => (
           <li class="step">
@@ -163,6 +165,7 @@ const path = [
           </li>
         ))}
       </ol>
+      </div>
     </section>
 
     <!-- 강의 · 세미나 -->
@@ -230,33 +233,29 @@ const path = [
   .related-arrow { transition: transform 0.2s; }
   .related:hover .related-title { text-decoration-color: currentColor; }
   .related:hover .related-arrow { transform: translateX(3px); }
-  /* 강의 하이라이트: 두 번째 흐름의 표지 (베이지 띠 위에 전시 카드) */
-  .journey {
-    position: relative; margin-top: calc(var(--block-gap) * 0.4);
-    padding: 48px 40px 56px; background: var(--surface-muted); border-top: 1px solid var(--line-strong);
-  }
-  .journey-head { display: flex; flex-direction: column; gap: 12px; max-width: 760px; }
-  .journey-head h2 { margin-bottom: 4px; }
+  /* 강의 하이라이트: 다른 섹션과 같은 2단. 오른쪽에 도입 문장 + 타임라인 */
+  .journey-head { display: flex; flex-direction: column; gap: 10px; }
   .eyebrow { font-size: 13px; font-weight: 500; color: var(--text-muted); letter-spacing: 0.04em; }
-  .journey-head h2 { font-size: 30px; line-height: 1.35; }
-  .journey-lede { font-family: var(--font-head); font-size: 18px; line-height: 1.7; color: var(--text-body); }
+  .journey-head h2 { font-size: 26px; line-height: 1.35; }
+  .journey-lede { padding-top: 20px; border-top: 1px solid var(--line-strong); font-size: 16px; line-height: 1.8; color: var(--text-body); }
 
   /* 타임라인: 가로 한 줄 위에 단계마다 점 하나, 그 아래 번호 · 시기와 내용 */
-  .steps { --dot: 11px; position: relative; list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .steps::before { content: ''; position: absolute; left: 0; right: 0; top: calc(var(--dot) / 2); border-top: 1px solid #d9dce1; }
+  .steps { --dot: 11px; position: relative; list-style: none; margin: 36px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; }
+  /* 2×2: 줄마다 가로선 (선은 칸마다 그려 두 칸이 한 줄로 이어짐) */
+  .step::after { content: ''; position: absolute; left: 0; right: 0; top: calc(var(--dot) / 2); border-top: 1px solid #d9dce1; }
   .step { position: relative; display: flex; flex-direction: column; padding: calc(var(--dot) + 20px) 28px 0 0; }
   .step::before {
-    content: ''; position: absolute; left: 0; top: 0; width: var(--dot); height: var(--dot); border-radius: 50%;
-    background: var(--surface-muted); border: 1.5px solid var(--text); box-sizing: border-box;
+    content: ''; position: absolute; z-index: 1; left: 0; top: 0; width: var(--dot); height: var(--dot); border-radius: 50%;
+    background: var(--bg); border: 1.5px solid var(--text); box-sizing: border-box;
   }
   /* 번호 · 시기는 점 바로 옆, 선 위에 얹는다 (글자 뒤는 배경색으로 선을 가림) */
   .step-head {
-    position: absolute; left: calc(var(--dot) + 6px); top: calc(var(--dot) / 2); transform: translateY(-50%);
-    display: flex; align-items: baseline; gap: 10px; padding: 0 10px 0 4px; background: var(--surface-muted);
+    position: absolute; z-index: 1; left: calc(var(--dot) + 6px); top: calc(var(--dot) / 2); transform: translateY(-50%);
+    display: flex; align-items: baseline; gap: 10px; padding: 0 10px 0 4px; background: var(--bg);
     font-size: 12px; line-height: 1; color: var(--text-dim);
   }
   .step-no { color: var(--text); font-weight: 500; }
-  .step-big { font-family: var(--font-head); font-size: 40px; font-weight: 600; line-height: 1.15; letter-spacing: -0.02em; color: var(--text); margin: 0 0 12px; }
+  .step-big { font-family: var(--font-head); font-size: 26px; font-weight: 600; line-height: 1.15; letter-spacing: -0.02em; color: var(--text); margin: 0 0 12px; }
   .step-title { font-size: 16px; font-weight: 600; line-height: 1.5; color: var(--text); }
   .step-text { margin-top: 8px; font-size: 15px; line-height: 1.7; color: var(--text-muted); text-wrap: pretty; }
   /* 설명은 두 줄로 고정: 한 줄 = 한 의미 */
@@ -264,23 +263,19 @@ const path = [
   .fig { font-weight: 650; color: var(--text); }
 
 
-  /* 넓은 화면: 띠를 양옆 gutter만큼 넓혀 제목·카드의 왼쪽 끝이 다른 섹션 기준선과 같게 */
-  @media (min-width: 1240px) {
-    .journey { margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
-  }
   /* 좁은 화면: 세로 타임라인 (왼쪽 세로줄 위에 점) */
   @media (max-width: 1100px) {
     .steps { grid-template-columns: 1fr; row-gap: 32px; }
-    .steps::before { left: calc(var(--dot) / 2); right: auto; top: 6px; bottom: 6px; border-top: 0; border-left: 1px solid #d9dce1; }
+    .steps::before { content: ''; position: absolute; left: calc(var(--dot) / 2); top: 6px; bottom: 6px; border-left: 1px solid #d9dce1; }
+    .step::after { display: none; }
     .step { padding: 0 0 0 calc(var(--dot) + 22px); }
     .step::before { top: 3px; }
     .step-head { position: static; transform: none; padding: 0; background: none; line-height: 1.7; margin-bottom: 8px; }
   }
   @media (max-width: 640px) {
-    .journey { padding: 40px 22px 48px; margin-inline: calc(var(--gutter) * -1); }
-    .journey-head h2 { font-size: 26px; }
+    .journey-head h2 { font-size: 24px; }
     .steps { row-gap: 28px; }
-    .step-big { font-size: 34px; }
+    .step-big { font-size: 24px; }
   }
   /* 학력: 디자인은 그대로, 위아래 간격만 줄여 경력과 붙임 */
   .blocks > .compact:first-child { margin-top: calc(var(--block-gap) * -0.35); }
