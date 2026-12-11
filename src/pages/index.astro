@@ -252,8 +252,19 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
     .hero-predict { animation: dash 2.4s linear infinite; }
     @keyframes dash { to { stroke-dashoffset: -20; } }
   }
-  .hero-main { position: relative; display: flex; flex-wrap: wrap; gap: 48px 64px; align-items: flex-start; }
-  .hero-text { flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 22px; }
+  /* 좁은 화면: 사진 위, 글 아래 */
+  .hero-main { position: relative; display: flex; flex-direction: column; gap: 32px; }
+  .hero-main :global(.hero-photo) { --w: 180px !important; }
+  .hero-text { min-width: 0; display: flex; flex-direction: column; gap: 22px; }
+  /* 넓은 화면: 사진 높이를 글 블록의 위·아래 끝에 맞춤 */
+  @media (min-width: 1240px) {
+    .hero-main { display: grid; grid-template-columns: clamp(240px, 26%, 300px) minmax(0, 1fr); gap: 56px; align-items: stretch; }
+    .hero-main :global(.hero-photo) { width: 100% !important; height: 100%; aspect-ratio: auto; min-height: 300px; }
+  }
+  /* 이름 글자 윗선을 사진 윗선에 맞춤 (지원 브라우저) */
+  @supports (text-box: trim-start cap alphabetic) {
+    h1 { text-box: trim-start cap alphabetic; }
+  }
   .name-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; }
   h1 { font-size: 52px; line-height: 1.1; }
   .en-name { font-size: 17px; }
@@ -302,5 +313,6 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
     h1 { font-size: 40px; }
     .tagline { font-size: 24px; }
     .hero-main :global(.hero-photo) { --w: 150px !important; }
+    .hero-main { gap: 24px; }
   }
 </style>
