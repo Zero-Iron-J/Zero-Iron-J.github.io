@@ -1,0 +1,63 @@
+---
+// 그림 1. 한눈에 보기: 이 프로젝트가 바꾼 것 (이전 → 이후).
+// 공수: 사용자 승인 2026-12-11 (담당자 3명이 각각 매달 약 1주(약 5일) → 1명당 약 3시간). 27명·15명: 공개 승인 수치.
+import '../../styles/figure.css';
+const S = 56;
+const before = [
+  { icon: 'i-people', x: 0, label: '담당자 3명', sub: '팀마다 따로' },
+  { icon: 'i-web', x: 0, label: '고용24 검색', sub: '상세 페이지 하나씩' },
+  { icon: 'i-table', x: 0, label: 'Excel 정리', sub: '다음 달 처음부터' },
+];
+const after = [
+  { icon: 'i-db', x: 0, label: '자동 수집·정리', sub: '매달 새벽 실행', key: true },
+  { icon: 'i-mail', x: 0, label: '리포트 · 탐색', sub: '27명 수신 · 15명 조회' },
+  { icon: 'i-people', x: 0, label: '담당자', sub: '결과 점검만' },
+];
+---
+<figure class="fg card hero-fig">
+  <div class="fg-body hf" role="img" aria-label="이전: 담당자 3명이 각각 매달 약 1주씩 고용24를 직접 검색해 Excel로 정리했다. 이후: 시스템이 매달 자동으로 수집·정리하고 리포트(27명 수신)와 탐색 서비스(15명 조회)로 전달해, 담당자는 1명당 약 3시간 결과만 점검한다.">
+    {[{ k: 'before', tag: '이전', big: '매달 약 1주', cap: '담당자 1명당 조사 시간', items: before },
+      { k: 'after', tag: '이후', big: '약 3시간', cap: '1명당 점검 시간 · 약 5개월 무인 운영', items: after }].map((side, si) => (
+      <>
+        {si === 1 && <div class="hf-arrow" aria-hidden="true"><span>Python</span><svg viewBox="0 0 40 16"><path d="M2 8 H34 M28 3 L35 8 L28 13" fill="none" stroke="#1e3a8a" stroke-width="2.5" /></svg></div>}
+        <svg class={`hf-panel ${side.k}`} viewBox="0 0 434 308" aria-hidden="true">
+          <rect x="1" y="1" width="432" height="306" rx="14" fill={si ? '#fff' : '#f8f9fa'} stroke={si ? '#1e3a8a' : '#d9dce1'} stroke-width={si ? 1.5 : 1} />
+          <text x="24" y="38" class="tag">{side.tag}</text>
+          <text x="24" y="84" class={si ? 'big' : 'big dim'}>{side.big}</text>
+          <text x="24" y="110" class="cap">{side.cap}</text>
+          {side.items.map((n: any, i: number) => {
+            const x = 74 + i * 140;
+            return (
+              <g>
+                <use href={`#${n.icon}`} x={x - S / 2} y={192 - S / 2} width={S} height={S} style={`color:${n.key ? '#1e3a8a' : si ? '#30353e' : '#6f7581'}`} />
+                <text x={x} y="250" text-anchor="middle" class="nl">{n.label}</text>
+                <text x={x} y="274" text-anchor="middle" class="ns">{n.sub}</text>
+                {i < side.items.length - 1 && <path d={`M${x + 36} 192 H${x + 104}`} stroke={si ? '#1e3a8a' : '#a6abb3'} stroke-opacity={si ? 0.55 : 1} stroke-width="2" fill="none" marker-end="url(#fg-arrow)" />}
+              </g>
+            );
+          })}
+        </svg>
+      </>
+    ))}
+  </div>
+  <figcaption><b>그림 1</b>한눈에 보기. 담당자가 매달 직접 하던 조사를, 수집부터 리포트 발송까지 스스로 돌아가는 시스템으로 바꿨다.</figcaption>
+</figure>
+
+<style>
+  .hf { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; }
+  .hf-panel { display: block; width: 100%; height: auto; font-family: var(--font-sans); }
+  .hf-arrow { display: flex; flex-direction: column; align-items: center; gap: 4px; font-family: var(--font-mono); font-size: 13px; font-weight: 600; color: var(--text); }
+  .hf-arrow svg { width: 44px; height: 18px; }
+  @media (max-width: 760px) {
+    .hf { grid-template-columns: 1fr; }
+    .hf-arrow { flex-direction: row; justify-content: center; }
+    .hf-arrow svg { transform: rotate(90deg); }
+  }
+  .tag { font-family: var(--font-mono); font-size: 15px; font-weight: 600; letter-spacing: 0.06em; fill: var(--text-muted); }
+  .big { font-size: 38px; font-weight: 700; letter-spacing: -0.02em; fill: var(--text); }
+  .big.dim { fill: #6f7581; }
+  .cap { font-size: 15px; fill: var(--text-muted); }
+  .via { font-family: var(--font-mono); font-size: 14px; font-weight: 600; fill: var(--text); }
+  .nl { font-size: 17px; font-weight: 600; fill: var(--text); }
+  .ns { font-size: 14.5px; fill: var(--text-muted); }
+</style>

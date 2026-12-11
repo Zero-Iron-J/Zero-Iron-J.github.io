@@ -14,7 +14,7 @@ const { project: p, next } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const entry = await getEntry('projects', p.id);
 const Content = entry ? (await render(entry)).Content : null;
-const extra = entry?.data ?? { next: [], log: [] };
+const extra = entry?.data ?? { next: [], log: [], compact: false };
 const log = [...extra.log].reverse(); // 최신이 위로
 const video = p.media?.demoVideo;
 const fmt = (m: any) => `${m.approximate ? '약 ' : ''}${m.value.toLocaleString('ko-KR')} ${m.unit}`;
@@ -50,7 +50,7 @@ const LINK_KO: Record<string, string> = { repository: '코드 저장소', report
     <section class="container prose reveal"><Content /></section>
   )}
 
-  {p.metrics.length > 0 && (
+  {!extra.compact && p.metrics.length > 0 && (
     <section class="container block reveal">
       <div class="metrics">
         {p.metrics.map((m: any) => <div class="card metric"><div class="metric-value">{fmt(m)}</div><div class="dim">{m.label}</div></div>)}
@@ -58,7 +58,7 @@ const LINK_KO: Record<string, string> = { repository: '코드 저장소', report
     </section>
   )}
 
-  {(columns.length > 0 || openItems.length > 0) && (
+  {!extra.compact && (columns.length > 0 || openItems.length > 0) && (
     <section class="container block reveal">
       <div class="cols">
         {columns.map((c) => (
