@@ -150,6 +150,28 @@
     "engagements": [],
     "otherEngagementsPendingVerification": true
   },
+  "studies": [
+    {
+      "id": "jipjung-deep-learning-2021",
+      "title": "집중(執中) 딥러닝 스터디",
+      "role": "운영자 (카페 스터디 매니저)",
+      "startDate": "2021-04",
+      "durationText": "2주 · 평일 10일, 매일 23:00–24:30",
+      "members": 14,
+      "summary": "커뮤니티 회원과 2주간 평일 매일 진행, 입문서 「나의 첫 머신러닝/딥러닝」 완독 목표",
+      "contributions": [
+        "모집 공지 작성 및 참가자 모집",
+        "일정·참여 규칙 설계 (중도 하차 패널티, 다음 회차 우선권)",
+        "입문자 포함 무제한 정원 운영"
+      ],
+      "_unconfirmed": [
+        "커뮤니티 이름",
+        "완주 여부·인원",
+        "회차",
+        "공개 링크 여부"
+      ]
+    }
+  ],
   "languages": [],
   "certifications": [
     {
