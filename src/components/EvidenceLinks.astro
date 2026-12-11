@@ -1,10 +1,22 @@
 ---
 // 경력·강의 항목 옆에 붙는 증빙 링크 목록
 import type { Source } from '../lib/evidence';
-interface Props { sources: Source[]; compact?: boolean }
-const { sources, compact = false } = Astro.props;
+// inline: 이력서처럼 한 줄에 '기관명 ↗'만 나열 (제목과 확인 범위는 마우스를 올리면 보임)
+interface Props { sources: Source[]; compact?: boolean; inline?: boolean }
+const { sources, compact = false, inline = false } = Astro.props;
+// 같은 기관 자료가 여러 개면 첫 번째만 (inline)
+const shown = inline ? sources.filter((s, i) => sources.findIndex((o) => o.publisher === s.publisher) === i) : sources;
+const hasDirect = sources.some((s) => s.level === 'direct');
 ---
-{sources.length > 0 && (
+{inline && shown.length > 0 && (
+  <p class="inline-ev">
+    <span class:list={['badge', hasDirect ? 'direct' : 'context']}>{hasDirect ? '실명 확인' : '과정 자료'}</span>
+    {shown.map((s, i) => (
+      <>{i > 0 && <span class="sep" aria-hidden="true">·</span>}<a href={s.url} target="_blank" rel="noopener noreferrer" title={`${s.title} — ${s.scope}`}>{s.publisher}<span aria-hidden="true"> ↗</span></a></>
+    ))}
+  </p>
+)}
+{!inline && sources.length > 0 && (
   <ul class:list={['evidence', { compact }]} aria-label="증빙 자료">
     {sources.map((s) => (
       <li>
@@ -29,5 +41,10 @@ const { sources, compact = false } = Astro.props;
   .badge.context { color: var(--text-dim); }
   .arrow { font-size: 12px; }
   .src { min-width: 0; }
+  .inline-ev { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; font-size: 13px; line-height: 1.6; color: var(--text-muted); }
+  .inline-ev a { color: var(--text-muted); }
+  .inline-ev a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  .inline-ev .sep { color: var(--text-dim); }
+  .inline-ev .badge { margin-right: 2px; }
   .compact .src { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 </style>

@@ -23,6 +23,9 @@
   /* 넓은 화면의 2단 기준선: 왼쪽 칸(사진·섹션 제목) 폭과 칸 사이 간격. 소개와 모든 섹션이 함께 씀 */
   --lead-col: clamp(240px, 26%, 300px);
   --lead-gap: 56px;
+  /* 섹션 사이 간격 (모든 섹션 공통) / 소개 아래 첫 섹션까지 */
+  --block-gap: 84px;
+  --block-top: 72px;
   --gutter: 40px;
   --section-gap: 64px;
 }
@@ -67,10 +70,11 @@ p { margin: 0; }
 }
 
 /* 날짜 + 내용 한 줄 */
-.row { display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 24px 0; border-top: 1px solid var(--line); }
-.row:first-child, .sub + .row { border-top-color: var(--line-strong); }
+.row { display: flex; flex-wrap: wrap; gap: 6px 32px; padding: 20px 0; border-top: 1px solid var(--line); }
+.row:first-child { border-top-color: var(--line-strong); }
 .row-date { flex: 0 0 160px; font-family: var(--font-mono); font-size: 13px; color: var(--text-dim); padding-top: 3px; }
-.row-body { flex: 1 1 340px; display: flex; flex-direction: column; gap: 8px; }
+.row-body { flex: 1 1 340px; display: flex; flex-direction: column; gap: 6px; }
+.row-meta { font-size: 14px; line-height: 1.7; color: var(--text-muted); }
 .row-title { font-size: 18px; font-weight: 600; }
 .row-title small { color: var(--text-muted); font-weight: 400; font-size: 15px; margin-left: 6px; }
 .row-text { font-size: 15px; line-height: 1.8; color: var(--text-body); }
@@ -88,7 +92,7 @@ p { margin: 0; }
 }
 
 @media (max-width: 640px) {
-  :root { --gutter: 22px; --section-gap: 48px; }
+  :root { --gutter: 22px; --section-gap: 48px; --block-gap: 64px; --block-top: 52px; }
   .row-date { flex-basis: 100%; }
 }
 

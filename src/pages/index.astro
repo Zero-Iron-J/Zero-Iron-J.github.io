@@ -1,9 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
-import ProjectCard from '../components/ProjectCard.astro';
+import ProjectSlider from '../components/ProjectSlider.astro';
 import EvidenceLinks from '../components/EvidenceLinks.astro';
 import ProfilePhoto from '../components/ProfilePhoto.astro';
-import { talks, courses, bioListed, courseTotals, record, checkedAt } from '../lib/evidence';
+import { talks, courses, bioListed, courseTotals, checkedAt } from '../lib/evidence';
 import {
   profile, links, projects, experience, training, teaching, education,
   certifications, awards, skills, notes, ym, period, projectHref,
@@ -12,13 +12,12 @@ import {
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const featured = projects.filter((p) => p.featured);
 const dots = (n: number) => ({ on: '●'.repeat(n), off: '●'.repeat(3 - n) });
-const r = (id: string) => record(id);
 const path = [
-  { year: '2020', title: 'AI 교육과 발표', text: 'ETRI 오픈 API 세미나 발표, 서초구청 AI 코딩 캠프 교육 참여', href: '#teaching', sources: [...(r('etri-talk')?.sourceList.slice(0, 1) ?? []), ...(r('seocho-camp')?.sourceList ?? [])] },
-  { year: '2022', title: '하드웨어 × AI 교육', text: '라즈베리파이 AI 자율주행 자동차 과정 공동 강사진 (센서·모터·OpenCV·CNN)', href: '#teaching', sources: r('autocar-course')?.sourceList.slice(0, 1) ?? [] },
-  { year: '', title: '온라인 강좌 제작', text: `FastAPI·Python 강좌 담당 강사 (${courseTotals.lessons}강 · 영상 약 ${courseTotals.videoHours}시간)`, href: '#teaching', sources: [r('fastapi-course')?.sourceList[0], r('python-course')?.sourceList[0]].filter(Boolean) },
-  { year: '2025–26', title: '데이터 사이언티스트', text: '교육시장 데이터 인텔리전스 시스템 설계·운영 (유비온)', href: '#experience', sources: [] },
-  { year: '2026', title: '로보틱스 · Physical AI', text: 'NVIDIA 로보틱스 과정, MPC·ROS 2·로봇팔 제어 실험', href: '#projects', sources: [], now: true },
+  { year: '2020', title: 'AI 교육과 발표', text: 'ETRI 오픈 API 세미나 발표, 서초구청 AI 코딩 캠프 교육 참여', href: '#teaching' },
+  { year: '2022', title: '하드웨어 × AI 교육', text: '라즈베리파이 AI 자율주행 자동차 과정 공동 강사진 (센서·모터·OpenCV·CNN)', href: '#teaching' },
+  { year: '', title: '온라인 강좌 제작', text: `FastAPI·Python 강좌 담당 강사 (${courseTotals.lessons}강 · 영상 약 ${courseTotals.videoHours}시간)`, href: '#teaching' },
+  { year: '2025–26', title: '데이터 사이언티스트', text: '교육시장 데이터 인텔리전스 시스템 설계·운영 (유비온)', href: '#experience' },
+  { year: '2026', title: '로보틱스 · Physical AI', text: 'NVIDIA 로보틱스 과정, MPC·ROS 2·로봇팔 제어 실험', href: '#projects', now: true },
 ];
 const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실습 경험', 1: '학습 중' }[n] }));
 ---
@@ -51,9 +50,9 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
     </div>
   </section>
 
-  <section id="career" class="container section">
+  <div class="container blocks">
     <!-- 경력 -->
-    <div id="experience" class="split reveal">
+    <section id="experience" class="split reveal">
       <h2 class="split-title">경력</h2>
       <div class="split-body">
         {experience.map((e) => (
@@ -71,115 +70,106 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
           </div>
         ))}
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- 프로젝트 -->
-  <section id="projects" class="container section">
-    <div class="section-head">
-      <h2>대표 프로젝트</h2>
-      <span class="dim">{featured.length}개 · 카드를 누르면 상세 내용</span>
-    </div>
-    <div class="project-grid">
-      {featured.map((p) => <ProjectCard project={p} />)}
-    </div>
-  </section>
-
-  <section id="cv" class="container section stack">
-    <!-- 강의 · 발표 -->
-    <div id="teaching" class="split reveal">
+    <!-- 대표 프로젝트 -->
+    <section id="projects" class="split reveal">
       <div class="split-title">
-        <h2>강의 · 발표</h2>
-        <p class="dim side-note">모든 항목에 공식 자료 링크를 붙였습니다.<br />확인일 {checkedAt}</p>
+        <h2>대표 프로젝트</h2>
+        <p class="dim side-note">{featured.length}개 · 옆으로 넘겨 보기</p>
       </div>
       <div class="split-body">
-        <h3 class="sub">온라인 강좌</h3>
+        <ProjectSlider projects={featured} />
+      </div>
+    </section>
+
+    <!-- 강의 · 발표 -->
+    <section id="teaching" class="split reveal">
+      <div class="split-title">
+        <h2>강의 · 발표</h2>
+        <p class="dim side-note">공식 자료 링크 · 확인일 {checkedAt}</p>
+      </div>
+      <div class="split-body">
         {courses.map((c) => (
           <div class="row">
-            <span class="row-date">{c.year ?? ""}</span>
+            <span class="row-date">{c.year ?? '온라인 강좌'}</span>
             <div class="row-body">
               <div class="row-title">{c.title}<small>{c.role}</small></div>
-              <p class="row-text">{c.subtitle}</p>
-              <p class="row-meta dim">{c.organization}{c.facts?.length ? ' · ' + c.facts.join(' · ') : ''}</p>
-              {c.tags?.length > 2 && <div class="tags">{c.tags.map((t: string) => <span>{t}</span>)}</div>}
-              <p class="claim">{c.claim}</p>
-              <EvidenceLinks sources={c.sourceList} />
+              <p class="row-meta">{c.organization}{c.facts?.length ? ' · ' + c.facts.join(' · ') : ''}</p>
+              <EvidenceLinks sources={c.sourceList} inline />
             </div>
           </div>
         ))}
-
-        <h3 class="sub">발표 · 교육 행사</h3>
         {talks.map((t) => (
           <div class="row">
             <span class="row-date">{t.date ? t.date.replaceAll('-', '.') : t.year}</span>
             <div class="row-body">
               <div class="row-title">{t.title}<small>{t.role}</small></div>
-              <p class="row-text">{t.subtitle}</p>
-              <p class="row-meta dim">{t.organization}{t.facts?.length ? ' · ' + t.facts.join(' · ') : ''}</p>
-              <p class="claim">{t.claim}</p>
-              <EvidenceLinks sources={t.sourceList} />
+              <p class="row-meta">{t.organization}{t.facts?.length ? ' · ' + t.facts.join(' · ') : ''}</p>
+              <EvidenceLinks sources={t.sourceList} inline />
             </div>
           </div>
         ))}
-
-        <h3 class="sub">강사 약력에 기재된 강의 이력</h3>
         <div class="row">
-          <span class="row-date">약력</span>
+          <span class="row-date">강사 약력</span>
           <div class="row-body">
-            <ul class="row-list">{bioListed.items.map((i: string) => <li>{i}</li>)}</ul>
-            <p class="claim">{bioListed.note}</p>
-            <EvidenceLinks sources={bioListed.sourceList} />
+            <div class="row-title">강사 약력에 기재된 강의 이력</div>
+            <p class="row-meta">{bioListed.items.join(' · ')}</p>
+            <EvidenceLinks sources={bioListed.sourceList} inline />
           </div>
         </div>
-
         {teaching?.engagements?.map((g: any) => (
           <div class="row">
             <span class="row-date">{g.period ?? '멘토링'}</span>
             <div class="row-body">
-              <div class="row-title">{g.organization} {g.role}</div>
-              <p class="row-text">{g.description}</p>
+              <div class="row-title">{g.organization}<small>{g.role}</small></div>
+              <p class="row-meta">{g.description}</p>
             </div>
           </div>
         ))}
       </div>
-    </div>
+    </section>
 
     <!-- 교육 이수 -->
     {training.length > 0 && (
-      <div id="training" class="split reveal">
+      <section id="training" class="split reveal">
         <h2 class="split-title">교육 이수</h2>
         <div class="split-body">
           {training.map((t) => (
             <div class="row">
               <span class="row-date">{t.status === 'in_progress' ? <span class="accent">진행 중</span> : period(t.startDate, t.endDate)}</span>
               <div class="row-body">
-                <div class="row-title">{t.title}<small>운영 {t.provider.replace(' (교육 운영)', '')}</small></div>
-                <p class="row-text">{t.topics.join(', ')} 교육과 팀 프로젝트.</p>
+                <div class="row-title">{t.title}<small>{t.provider.replace(' (교육 운영)', '')}</small></div>
+                <p class="row-meta">{t.topics.join(' · ')}</p>
               </div>
             </div>
           ))}
         </div>
-      </div>
+      </section>
     )}
 
     <!-- 기술 -->
-    <div id="skills" class="split reveal">
-      <h2 class="split-title">기술</h2>
-      <div class="split-body">
-        <div class="legend dim">
+    <section id="skills" class="split reveal">
+      <div class="split-title">
+        <h2>기술</h2>
+        <p class="dim side-note legend">
           {levels.map((l) => <span><span class="accent">{dots(l.n).on}</span><span class="dot-off">{dots(l.n).off}</span> {l.label}</span>)}
-        </div>
+        </p>
+      </div>
+      <div class="split-body">
         {skills.map((s) => (
-          <div class="skill-row">
-            <span class="skill-cat"><span class="accent">{dots(s.level.dots).on}</span><span class="dot-off">{dots(s.level.dots).off}</span> {s.categoryKo}</span>
-            <span class="skill-items">{s.items.join(' · ')}</span>
+          <div class="row">
+            <span class="row-date skill-cat"><span class="accent">{dots(s.level.dots).on}</span><span class="dot-off">{dots(s.level.dots).off}</span> {s.categoryKo}</span>
+            <div class="row-body">
+              <p class="row-text">{s.items.join(' · ')}</p>
+            </div>
           </div>
         ))}
       </div>
-    </div>
+    </section>
 
     <!-- 학력 · 자격증 -->
-    <div id="education" class="split reveal">
+    <section id="education" class="split reveal">
       <h2 class="split-title">학력 · 자격증</h2>
       <div class="split-body">
         {education.map((ed) => (
@@ -190,55 +180,56 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
             </div>
           </div>
         ))}
-        <div class="certs">
-          {certifications.map((c) => (
-            <div class="cert"><span>{c.name}</span><span class="mono dim">{ym(c.issuedAt)}</span></div>
-          ))}
-        </div>
+        {certifications.map((c) => (
+          <div class="row">
+            <span class="row-date">{ym(c.issuedAt)}</span>
+            <div class="row-body"><div class="row-title">{c.name}{c.issuer && <small>{c.issuer}</small>}</div></div>
+          </div>
+        ))}
       </div>
-    </div>
+    </section>
 
     {awards.length > 0 && (
-      <div class="split reveal">
+      <section class="split reveal">
         <h2 class="split-title">수상</h2>
         <div class="split-body">
           {awards.map((a: any) => <div class="row"><span class="row-date">{ym(a.date)}</span><div class="row-body"><div class="row-title">{a.name}</div></div></div>)}
         </div>
-      </div>
+      </section>
     )}
 
     {notes.length > 0 && (
-      <div class="split reveal">
+      <section class="split reveal">
         <h2 class="split-title">기술 노트</h2>
         <div class="split-body">
           {notes.map((n: any) => <div class="row"><span class="row-date">{n.category}</span><div class="row-body"><a class="row-title" href={n.url}>{n.title}</a></div></div>)}
         </div>
-      </div>
+      </section>
     )}
-  </section>
 
-  <!-- 걸어온 길 -->
-  <section id="path" class="container section path-section">
-    <div class="section-head">
-      <h2>걸어온 길</h2>
-      <span class="dim">가르치며 쌓은 AI·하드웨어 경험에서 데이터, 로보틱스로</span>
-    </div>
-    <ol class="path">
-      {path.map((p) => (
-        <li class:list={['path-step', 'reveal', { 'is-now': p.now }]}>
-          <span class="path-dot" aria-hidden="true"></span>
-          <span class="path-year mono">{p.year || '\u00a0'}</span>
-          <a class="path-title" href={p.href}>{p.title}</a>
-          <p class="path-text">{p.text}</p>
-          <EvidenceLinks sources={p.sources} compact />
-        </li>
-      ))}
-    </ol>
-  </section>
+    <!-- 걸어온 길 -->
+    <section id="path" class="split reveal">
+      <div class="split-title">
+        <h2>걸어온 길</h2>
+        <p class="dim side-note">가르치며 쌓은 AI·하드웨어 경험에서<br />데이터, 로보틱스로</p>
+      </div>
+      <div class="split-body">
+        {path.map((p) => (
+          <div class:list={['row', { 'is-now': p.now }]}>
+            <span class="row-date">{p.year || '\u00a0'}</span>
+            <div class="row-body">
+              <a class="row-title" href={p.href}>{p.title}</a>
+              <p class="row-meta">{p.text}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  </div>
 </Base>
 
 <style>
-  .hero { position: relative; padding-block: 88px 8px; overflow: hidden; }
+  .hero { position: relative; padding-block: 88px 0; overflow: hidden; }
   .hero-line { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
   @media (prefers-reduced-motion: no-preference) {
     .hero-predict { animation: dash 2.4s linear infinite; }
@@ -269,41 +260,17 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
   .tagline { text-wrap: balance; }
   .m-br { display: none; }
 
-  .section { padding-block: var(--section-gap); }
-  .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 32px; }
-  .section-head h2 { font-size: 32px; }
-  .section-head span { font-size: 14px; }
-  .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); gap: 20px; }
-
-  .path { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 28px 24px; }
-  .path-step { position: relative; display: flex; flex-direction: column; gap: 8px; padding-top: 22px; border-top: 1px solid var(--line-strong); }
-  .path-dot { position: absolute; top: -5px; left: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--text); }
-  .path-step.is-now .path-dot { background: var(--accent); box-shadow: 0 0 0 4px rgba(158, 79, 30, 0.15); }
-  .path-step.is-now { border-top-color: var(--accent); }
-  .path-year { font-size: 13px; color: var(--text-dim); }
-  .path-step.is-now .path-year { color: var(--accent); }
-  .path-title { font-family: var(--font-serif); font-weight: 600; font-size: 19px; line-height: 1.4; }
-  .path-text { font-size: 14px; line-height: 1.7; color: var(--text-body); }
-  .path-section { padding-top: 24px; }
-  .side-note { font-size: 13px; line-height: 1.7; margin-top: 12px; }
-  .sub { font-family: var(--font-sans); font-size: 13px; font-weight: 600; color: var(--text-dim); letter-spacing: 0.02em; margin: 36px 0 12px; }
-  .sub:first-child { margin-top: 0; }
-  .row-meta { font-size: 13px; line-height: 1.7; }
-  .claim { font-size: 13px; color: var(--text-muted); }
-  .claim::before { content: '확인 범위 — '; color: var(--text-dim); }
-  .stack { display: flex; flex-direction: column; gap: var(--section-gap); }
-  .legend { display: flex; flex-wrap: wrap; gap: 16px 24px; padding-bottom: 16px; font-size: 13px; }
+  /* 모든 섹션 사이 간격을 하나로 (소개→경력 간격과 같음) */
+  .blocks { display: flex; flex-direction: column; gap: var(--block-gap); padding-block: var(--block-top) var(--block-gap); }
+  .side-note { font-size: 13px; line-height: 1.7; margin-top: 10px; }
+  .legend { display: flex; flex-direction: column; gap: 2px; }
   .dot-off { color: #d6d1c7; }
-  .skill-row { display: flex; flex-wrap: wrap; gap: 6px 32px; padding: 16px 0; border-top: 1px solid var(--line); }
-  .skill-row:nth-child(2) { border-top-color: var(--line-strong); }
-  .skill-cat { flex: 0 0 220px; font-size: 14px; font-weight: 500; }
-  .skill-items { flex: 1 1 300px; font-size: 15px; line-height: 1.75; color: var(--text-body); }
-  .certs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 0 40px; border-top: 1px solid var(--line); padding-block: 8px; }
-  .cert { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; font-size: 15px; }
-  .cert .mono { font-size: 13px; }
+  .skill-cat { font-family: var(--font-sans); font-size: 14px; font-weight: 500; color: var(--text); padding-top: 1px; }
+  .skill-cat .accent, .skill-cat .dot-off, .legend .accent, .legend .dot-off { font-size: 9px; letter-spacing: 1px; vertical-align: 2px; }
+  .row.is-now .row-date, .row.is-now .row-title { color: var(--accent); }
 
   @media (max-width: 640px) {
-    .hero { padding-block: 56px 8px; }
+    .hero { padding-block: 56px 0; }
     h1 { font-size: 40px; }
     .tagline { font-size: 24px; }
     .m-br { display: inline; }
