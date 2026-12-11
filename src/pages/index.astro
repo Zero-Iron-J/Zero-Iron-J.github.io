@@ -143,9 +143,9 @@ const path = [
     <!-- 강의 하이라이트: 두 번째 흐름의 표지. 굵직한 네 순간을 흐름대로 먼저 보여 주고, 전체 목록은 아래 강의 · 세미나에 -->
     <section id="path" class="journey">
       <header class="journey-head">
-        <span class="eyebrow mono">강의 하이라이트</span>
-        <h2>기술이, 누군가의 시작으로</h2>
-        <p class="journey-lede">기술을 본질부터 이해하는 데서 시작해, 직접 활용할 수 있을 때까지 가르쳐 왔습니다.</p>
+        <span class="eyebrow mono">가르친 기록 · 2020 – 2026</span>
+        <h2>누군가의 시작이 된 수업</h2>
+        <p class="journey-lede">중학생과 국비과정 수강생에게 파이썬과 AI를 가르쳐 왔습니다.<br />원리를 이해하고 직접 써 볼 수 있게 하는 것이 목표입니다.</p>
       </header>
       <ol class="steps">
         {path.map((p, i) => (
@@ -240,24 +240,25 @@ const path = [
   /* 강의 하이라이트: 두 번째 흐름의 표지 (베이지 띠 위에 전시 카드) */
   .journey {
     position: relative; margin-top: calc(var(--block-gap) * 0.4);
-    padding: 56px 40px 44px; background: var(--surface-muted); border-top: 1px solid var(--line-strong);
+    padding: 64px 40px; background: var(--surface-muted); border-top: 1px solid var(--line-strong);
   }
-  .journey-head { display: flex; flex-direction: column; gap: 10px; max-width: 760px; }
+  .journey-head { display: flex; flex-direction: column; gap: 12px; max-width: 760px; }
+  .journey-head h2 { margin-bottom: 4px; }
   .eyebrow { font-size: 12px; color: var(--accent); letter-spacing: 0.04em; }
   .journey-head h2 { font-size: 30px; line-height: 1.35; }
   .journey-lede { font-family: var(--font-serif); font-size: 18px; line-height: 1.7; color: var(--text-body); }
 
   /* 타임라인: 가로 한 줄 위에 단계마다 점 하나, 그 아래 번호 · 시기와 내용 */
-  .steps { --dot: 11px; position: relative; list-style: none; margin: 44px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .steps { --dot: 11px; position: relative; list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .steps::before { content: ''; position: absolute; left: 0; right: 0; top: calc(var(--dot) / 2); border-top: 1px solid #b9b0a3; }
-  .step { position: relative; display: flex; flex-direction: column; gap: 6px; padding: calc(var(--dot) + 18px) 28px 0 0; }
+  .step { position: relative; display: flex; flex-direction: column; gap: 4px; padding: calc(var(--dot) + 18px) 28px 0 0; }
   .step::before {
     content: ''; position: absolute; left: 0; top: 0; width: var(--dot); height: var(--dot); border-radius: 50%;
     background: var(--surface-muted); border: 1.5px solid var(--text); box-sizing: border-box;
   }
   .step-head { display: flex; align-items: baseline; gap: 10px; font-size: 12px; color: var(--text-dim); }
   .step-no { color: var(--text); font-weight: 500; }
-  .step-big { font-family: var(--font-serif); font-size: 40px; font-weight: 600; line-height: 1.15; letter-spacing: -0.02em; color: var(--text); margin: 14px 0 6px; }
+  .step-big { font-family: var(--font-serif); font-size: 40px; font-weight: 600; line-height: 1.15; letter-spacing: -0.02em; color: var(--text); margin: 16px 0 8px; }
   .step-title { font-size: 16px; font-weight: 600; line-height: 1.5; color: var(--text); }
   .step-text { font-size: 14px; line-height: 1.7; color: var(--text-muted); text-wrap: pretty; }
   /* 설명은 두 줄로 고정: 한 줄 = 한 의미 */
@@ -276,7 +277,7 @@ const path = [
     .step::before { top: 3px; }
   }
   @media (max-width: 640px) {
-    .journey { padding: 40px 22px; margin-inline: calc(var(--gutter) * -1); }
+    .journey { padding: 48px 22px; margin-inline: calc(var(--gutter) * -1); }
     .journey-head h2 { font-size: 26px; }
     .steps { row-gap: 28px; }
     .step-big { font-size: 34px; }
