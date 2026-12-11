@@ -6,11 +6,9 @@ interface Props { sources: Source[]; compact?: boolean; inline?: boolean }
 const { sources, compact = false, inline = false } = Astro.props;
 // 같은 기관 자료가 여러 개면 첫 번째만 (inline)
 const shown = inline ? sources.filter((s, i) => sources.findIndex((o) => o.publisher === s.publisher) === i) : sources;
-const hasDirect = sources.some((s) => s.level === 'direct');
 ---
 {inline && shown.length > 0 && (
   <p class="inline-ev">
-    <span class:list={['badge', hasDirect ? 'direct' : 'context']}>{hasDirect ? '실명 확인' : '과정 자료'}</span>
     {shown.map((s, i) => (
       <>{i > 0 && <span class="sep" aria-hidden="true">·</span>}<a href={s.url} target="_blank" rel="noopener noreferrer" title={`${s.title} — ${s.scope}`}>{s.publisher}<span aria-hidden="true"> ↗</span></a></>
     ))}
@@ -45,6 +43,5 @@ const hasDirect = sources.some((s) => s.level === 'direct');
   .inline-ev a { color: var(--text-muted); }
   .inline-ev a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
   .inline-ev .sep { color: var(--text-dim); }
-  .inline-ev .badge { margin-right: 2px; }
   .compact .src { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 </style>
