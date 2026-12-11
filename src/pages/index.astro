@@ -106,7 +106,7 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
           {certifications.map((c) => (
             <div class="row">
               <span class="row-date">{ym(c.issuedAt)}</span>
-              <div class="row-body"><div class="row-title">{c.name}{c.issuer && <small>{c.issuer}</small>}</div></div>
+              <div class="row-body"><div class="row-title">{c.name}{(c.type || c.issuer) && <small class="nowrap">{[c.type, c.issuer].filter(Boolean).join(' · ')}</small>}</div></div>
             </div>
           ))}
         </div>
@@ -289,6 +289,7 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
   .skill-cat .accent, .skill-cat .dot-off, .legend .accent, .legend .dot-off { font-size: 9px; letter-spacing: 1px; vertical-align: 2px; }
   .row-text .line { display: block; }
   .tech span { white-space: nowrap; }
+  @media (min-width: 641px) { .nowrap { white-space: nowrap; } }
   /* 경력 → 관련 프로젝트 링크 */
   .related { align-self: flex-start; display: inline-flex; align-items: baseline; gap: 10px; margin-top: 4px; font-size: 14px; color: var(--accent); }
   .related-label { font-size: 12px; font-weight: 600; color: var(--text-dim); }
