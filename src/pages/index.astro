@@ -277,9 +277,10 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
   .skill-cat { font-family: var(--font-sans); font-size: 14px; font-weight: 500; color: var(--text); padding-top: 1px; }
   .skill-cat .accent, .skill-cat .dot-off, .legend .accent, .legend .dot-off { font-size: 9px; letter-spacing: 1px; vertical-align: 2px; }
   .row.is-now .row-date, .row.is-now .row-title { color: var(--accent); }
-  /* 학력: 한 줄로 짧게, 다음 섹션(경력)과 가깝게 */
-  .compact .row { padding-block: 10px; }
-  .compact + section { margin-top: calc(var(--block-gap) * -0.5); }
+  /* 학력: 디자인은 그대로, 위아래 간격만 줄여 경력과 붙임 */
+  .blocks > .compact:first-child { margin-top: calc(var(--block-gap) * -0.35); }
+  .compact + section { margin-top: calc(var(--block-gap) * -0.6); }
+  .compact .row { padding-block: 8px; }
 
   @media (max-width: 640px) {
     .hero { padding-block: 56px 0; }
