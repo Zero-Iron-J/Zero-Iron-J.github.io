@@ -72,6 +72,36 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
       </div>
     </section>
 
+    <!-- 학력 -->
+    <section id="education" class="split reveal">
+      <h2 class="split-title">학력</h2>
+      <div class="split-body">
+        {education.map((ed) => (
+          <div class="row">
+            <span class="row-date">{period(ed.startDate, ed.endDate)}</span>
+            <div class="row-body">
+              <div class="row-title">{ed.institution}<small>{ed.major} {ed.degree}</small></div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- 자격증 -->
+    {certifications.length > 0 && (
+      <section id="certifications" class="split reveal">
+        <h2 class="split-title">자격증</h2>
+        <div class="split-body">
+          {certifications.map((c) => (
+            <div class="row">
+              <span class="row-date">{ym(c.issuedAt)}</span>
+              <div class="row-body"><div class="row-title">{c.name}{c.issuer && <small>{c.issuer}</small>}</div></div>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
     <!-- 대표 프로젝트 -->
     <section id="projects" class="split reveal">
       <div class="split-title">
@@ -163,27 +193,6 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
             <div class="row-body">
               <p class="row-text">{s.items.join(' · ')}</p>
             </div>
-          </div>
-        ))}
-      </div>
-    </section>
-
-    <!-- 학력 · 자격증 -->
-    <section id="education" class="split reveal">
-      <h2 class="split-title">학력 · 자격증</h2>
-      <div class="split-body">
-        {education.map((ed) => (
-          <div class="row">
-            <span class="row-date">{period(ed.startDate, ed.endDate)}</span>
-            <div class="row-body">
-              <div class="row-title">{ed.institution}<small>{ed.major} {ed.degree}</small></div>
-            </div>
-          </div>
-        ))}
-        {certifications.map((c) => (
-          <div class="row">
-            <span class="row-date">{ym(c.issuedAt)}</span>
-            <div class="row-body"><div class="row-title">{c.name}{c.issuer && <small>{c.issuer}</small>}</div></div>
           </div>
         ))}
       </div>
