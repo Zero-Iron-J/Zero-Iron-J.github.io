@@ -32,7 +32,6 @@ const LINK_KO: Record<string, string> = { repository: '코드 저장소', report
     <div class="meta">
       <span>{p.categoryKo}</span>
       {p.periodText && <span>{p.periodText}</span>}
-      <span class:list={[{ accent: p.status.live }]}>● {p.status.label}</span>
     </div>
     <h1>{p.titleKo}</h1>
     <span class="dim en">{p.title}</span>
@@ -129,18 +128,20 @@ const LINK_KO: Record<string, string> = { repository: '코드 저장소', report
 
   .prose { display: flex; flex-direction: column; gap: 18px; }
   .prose :global(h2) { font-size: 26px; margin-top: 64px; }
-  .prose :global(p) { font-size: 15px; line-height: 1.85; color: var(--text-body); max-width: 760px; }
-  .prose :global(ul) { font-size: 15px; line-height: 1.85; color: var(--text-body); padding-left: 20px; margin: 0; }
+  /* 본문 한 줄은 한국어 약 40~45자 */
+  .prose :global(p) { font-size: 16px; line-height: 1.8; color: var(--text-body); max-width: 42em; }
+  .prose :global(ul) { font-size: 16px; line-height: 1.8; color: var(--text-body); padding-left: 20px; margin: 0; max-width: 42em; }
+  .prose :global(p a), .prose :global(li a) { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: rgba(30, 58, 138, 0.35); }
 
   .block { padding-top: 80px; }
   .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 16px; }
   .metric { padding: 22px 24px; font-size: 13px; }
-  .metric-value { font-family: var(--font-serif); font-weight: 600; font-size: 24px; margin-bottom: 4px; }
+  .metric-value { font-family: var(--font-head); font-weight: 600; font-size: 24px; margin-bottom: 4px; }
   .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 20px; }
   .col { padding: 32px; display: flex; flex-direction: column; gap: 14px; }
-  .col p { font-size: 15px; line-height: 1.75; }
+  .col p { font-size: 16px; line-height: 1.75; max-width: 42em; }
   .col-label { font-size: 13px; font-weight: 600; }
-  .open { border-top: 3px solid var(--accent); }
+  .open { border-top: 3px solid var(--text); }
 
   .split-title h2 { font-size: 26px; }
   .log-hint { font-size: 14px; margin-top: 10px; }
@@ -150,5 +151,6 @@ const LINK_KO: Record<string, string> = { repository: '코드 저장소', report
 
   .next { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 16px; padding-block: 32px; border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line); }
   .next span:first-child { font-size: 14px; }
-  .next-title { font-family: var(--font-serif); font-weight: 600; font-size: 26px; }
+  .next-title { font-family: var(--font-head); font-weight: 600; font-size: 26px; color: var(--accent); text-underline-offset: 5px; text-decoration-thickness: 1px; }
+  .next:hover .next-title { text-decoration: underline; }
 </style>

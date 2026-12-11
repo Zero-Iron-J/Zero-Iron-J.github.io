@@ -1,0 +1,35 @@
+---
+// 한눈에 보기: 첫 화면에서 프로젝트를 바로 이해하도록 배경 · 진행 · 성과 · 기여를 짧게 요약
+const blocks = [
+  { k: '배경', items: ['담당자 3명이 각각 매달 약 5일씩 고용24를 직접 조사해 Excel로 정리', '팀마다 조사 기준이 다르고 과거 데이터가 남지 않음', '폐강된 과정은 고용24에서 조회되지 않음'] },
+  { k: '진행', items: ['고용24 국비 과정 전체 수집 (Selenium → 조회 API 전환)', 'PostgreSQL Raw · Course · Company · BI 스키마', '월별 기록 비교로 폐강 회차 판정', '본사 NAS 없이 Google Sheets를 거친 탐색 서비스', 'GPT 코멘트를 붙인 팀별 월간 리포트 자동 발송'] },
+  { k: '성과', items: ['매달 하던 조사가 결과를 점검하는 일로 바뀜', '국비 과정 전체와 폐강 이력이 한 DB에 쌓임', 'DB 권한 없이 각 팀이 직접 조회', '시장 분석과 사업 회의 자료에 활용'] },
+  { k: '기여', items: ['반복 업무를 발견해 시스템화를 제안', '수집 · DB · 자동화 · LLM 리포트 설계와 구현', '탐색 서비스 구축 (프론트 디자인 일부 협업)', '운영과 인수인계 문서화'] },
+];
+---
+<div class="glance">
+  {blocks.map((b) => (
+    <section>
+      <h3>{b.k}</h3>
+      <ul>{b.items.map((t) => <li>{t}</li>)}</ul>
+    </section>
+  ))}
+</div>
+
+<style>
+  .glance { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 36px; }
+  section { padding: 0 20px 0 0; }
+  section + section { padding-left: 20px; border-left: 1px solid var(--line); }
+  h3 { margin: 0 0 12px; font-family: var(--font-mono); font-size: 13px; font-weight: 600; letter-spacing: 0.04em; color: var(--text); }
+  ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  li { font-size: 15px; line-height: 1.65; color: var(--text-body, var(--text)); padding-left: 12px; position: relative; }
+  li::before { content: ''; position: absolute; left: 0; top: 0.75em; width: 4px; height: 4px; background: var(--text-dim); }
+  @media (max-width: 1100px) {
+    .glance { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; }
+    section:nth-child(3) { padding-left: 0; border-left: 0; }
+  }
+  @media (max-width: 640px) {
+    .glance { grid-template-columns: 1fr; row-gap: 24px; }
+    section + section { padding-left: 0; border-left: 0; }
+  }
+</style>

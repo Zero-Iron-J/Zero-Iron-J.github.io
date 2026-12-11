@@ -3,6 +3,7 @@
 // 대표 이미지: public/projects/<id>.jpg 를 두고 profile.json → projects[].media.thumbnail 에 "/projects/<id>.jpg".
 // 권장: 가로 4:3, 1200×900px 이상. 없으면 같은 크기의 자리 표시가 나옵니다.
 import { projectHref } from '../lib/profile';
+import ProjectArt from './ProjectArt.astro';
 
 interface Props { projects: any[] }
 const { projects } = Astro.props;
@@ -17,20 +18,20 @@ const img = (src: string | null | undefined) => (src ? (src.startsWith('http') ?
       <article class="proj">
         <div class="side">
           <span class="meta">
-            <span class:list={['status', { live: p.status.live }]}>{p.status.label}</span>
             <span class="dim">{p.categoryKo}</span>
           </span>
           <h3><a href={href}>{p.titleKo}</a></h3>
-          {p.periodText && <span class="period mono">{p.periodText}</span>}
+          {p.periodText && <span class="period mono">{p.periodText.replace(/\s*[–-]\s*$/, '')}</span>}
           <a class="thumb" href={href} tabindex="-1" aria-hidden="true">
             {src ? (
               <img src={src} alt="" loading="lazy" decoding="async" />
             ) : (
               <div class="ph">
-                <span class="ph-label mono">이미지 준비 중</span>
+                <ProjectArt id={p.id} />
               </div>
             )}
           </a>
+          {!src && <span class="ph-label">개념도</span>}
         </div>
         <div class="body">
           <p class="summary">{p.cardSummary ?? p.summary}</p>
@@ -59,24 +60,24 @@ const img = (src: string | null | undefined) => (src ? (src.startsWith('http') ?
   }
 
   .side { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-  .meta { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 12px; }
-  .status { font-weight: 600; color: var(--text-muted); }
-  .status.live { color: var(--accent); }
+  .meta { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 13px; }
+  .meta { color: var(--text-dim); font-weight: 500; }
   h3 { font-size: 18px; line-height: 1.45; font-weight: 600; }
   h3 a { color: var(--text); transition: color 0.2s; }
-  h3 a:hover, .proj:has(.thumb:hover) h3 a { color: var(--accent); }
-  .period { font-size: 12px; color: var(--text-dim); }
+  h3 a:hover, .proj:has(.thumb:hover) h3 a { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  .period { font-size: 13px; color: var(--text-dim); }
 
   .thumb { display: block; margin-top: 10px; aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid var(--line); background: var(--surface-muted); }
   .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s ease; }
-  .ph { position: relative; width: 100%; height: 100%; background: linear-gradient(160deg, #f0ece5, #e8e2d8); transition: transform 0.5s ease; }
-  .ph-label { position: absolute; left: 12px; bottom: 10px; font-size: 11px; color: #a69d90; }
+  .ph { position: relative; width: 100%; height: 100%; background: #fff; transition: transform 0.5s ease; }
+  .ph-label { font-size: 13px; color: var(--text-dim); }
   .thumb:hover img, .thumb:hover .ph { transform: scale(1.03); }
 
   .body { display: flex; flex-direction: column; gap: 10px; min-width: 0; padding-top: 1px; }
-  .summary { font-size: 15px; line-height: 1.8; color: var(--text-body); }
+  .summary { font-size: 16px; line-height: 1.8; color: var(--text-body); }
   .tech span { white-space: nowrap; }
   .more { align-self: flex-start; margin-top: 2px; font-size: 14px; font-weight: 500; color: var(--accent); }
   .more span { display: inline-block; transition: transform 0.2s; }
+  .more:hover { text-decoration: underline; text-underline-offset: 3px; }
   .more:hover span { transform: translateX(3px); }
 </style>

@@ -1,0 +1,28 @@
+/* 프로젝트 상세의 도식 공통 스타일 (연구 발표형 그림). HTML 상자로 그려서 좁은 화면에서도 글자가 읽히게 한다. */
+.fg { margin: 8px 0 0; }
+.fg-body { padding: 32px 28px; }
+.fg figcaption { padding: 14px 24px; border-top: 1px solid var(--line); font-size: 13px; line-height: 1.7; color: var(--text-dim); }
+.fg figcaption b { color: var(--text); font-weight: 600; margin-right: 6px; }
+
+/* 상자 */
+.fg-node { border: 1px solid var(--line-strong); background: var(--surface); padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.fg-node.soft { border-color: var(--line); background: var(--surface-muted); }
+.fg-node.key { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+.fg-k { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.04em; color: var(--text-dim); }
+.fg-t { font-size: 15px; font-weight: 600; line-height: 1.45; color: var(--text); }
+.fg-d { font-size: 13px; line-height: 1.6; color: var(--text-muted); }
+
+/* 단계 라벨 (수집 · 저장 · 활용 등) */
+.fg-stage { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); letter-spacing: 0.04em; margin-bottom: 10px; }
+
+/* 화살표 */
+.fg-arrow { display: flex; align-items: center; justify-content: center; color: var(--text-dim); font-size: 18px; line-height: 1; }
+.fg-arrow::before { content: '→'; }
+.fg-arrow.down::before { content: '↓'; }
+
+/* 칩 (과정 · 뷰 이름) */
+.fg-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.fg-chip { font-family: var(--font-mono); font-size: 12px; padding: 4px 10px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--text); }
+.fg-chip.gone { border-style: dashed; border-color: var(--accent); color: var(--text); background: transparent; }
+.fg-chip.new { border-color: var(--accent-2); color: var(--accent-2); }
+.fg-chip.ghost { border-color: var(--line); color: var(--text-dim); }

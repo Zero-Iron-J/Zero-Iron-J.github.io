@@ -1,15 +1,16 @@
 ---
-// 외부 링크 태그 (GitHub, 이메일, LinkedIn, YouTube, 이력서). profile.json의 값이 있는 것만 표시합니다.
+// 연락처·외부 링크 태그 (이메일, 전화, GitHub, LinkedIn, YouTube, 이력서). 이메일·전화는 주소 자체를 글자로 보여 준다. profile.json의 값이 있는 것만 표시합니다.
 import { links } from '../lib/profile';
 
 interface Props { iconOnly?: boolean; class?: string }
 const { iconOnly = false, class: cls } = Astro.props;
 
 const items = [
+  links.publicEmail && { key: 'mail', label: links.publicEmail, href: `mailto:${links.publicEmail}`, external: false },
+  links.phone && { key: 'phone', label: links.phone, href: `tel:${links.phone.replace(/-/g, '')}`, external: false },
   links.github && { key: 'github', label: 'GitHub', href: links.github, external: true },
   links.linkedin && { key: 'linkedin', label: 'LinkedIn', href: links.linkedin, external: true },
   links.youtube && { key: 'youtube', label: 'YouTube', href: links.youtube, external: true },
-  links.publicEmail && { key: 'mail', label: '이메일', href: `mailto:${links.publicEmail}`, external: false },
   links.cv && { key: 'cv', label: '이력서 PDF', href: links.cv, external: true },
 ].filter(Boolean) as { key: string; label: string; href: string; external: boolean }[];
 ---
@@ -35,6 +36,9 @@ const items = [
           )}
           {it.key === 'mail' && (
             <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.3" d="M1.5 3.5h13v9h-13zM1.8 3.8 8 8.6l6.2-4.8"/></svg>
+          )}
+          {it.key === 'phone' && (
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" d="M3.2 1.5h2.6l1.3 3.4-1.7 1.1a8.5 8.5 0 0 0 4.6 4.6l1.1-1.7 3.4 1.3v2.6a1.7 1.7 0 0 1-1.8 1.7A12.6 12.6 0 0 1 1.5 3.3a1.7 1.7 0 0 1 1.7-1.8z"/></svg>
           )}
           {it.key === 'cv' && (
             <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.3" d="M3.5 1.5h6l3 3v10h-9zM9.5 1.5v3h3M5.5 8.5h5M5.5 11h5"/></svg>

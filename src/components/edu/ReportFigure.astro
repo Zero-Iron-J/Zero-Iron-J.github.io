@@ -1,0 +1,52 @@
+---
+// 그림 5. 월간 리포트: 계산은 SQL, 설명은 LLM으로 나눈다
+import '../../styles/figure.css';
+const S = 48;
+---
+<figure class="fg card">
+  <div class="fg-body scroll">
+    <svg class="arch" viewBox="0 0 1000 300" role="img" aria-label="월간 리포트: BI view에서 팀별 관심 사업 지표를 추출하고, 수치는 SQL로 계산해 그대로 넣고, OpenAI API는 그 수치에 대한 설명만 JSON으로 받아, HTML 템플릿에서 합친 뒤 SMTP로 3개 팀 27명에게 보낸다.">
+      <use href="#i-db" x={70 - S / 2} y={150 - S / 2} width={S} height={S} style="color:#474d58" />
+      <text x="70" y="196" text-anchor="middle" class="nlabel">BI view</text>
+      <path d="M98 150 H168" stroke="#a6abb3" stroke-width="1.5" fill="none" marker-end="url(#fg-arrow)" />
+      <use href="#i-bars" x={200 - S / 2} y={150 - S / 2} width={S} height={S} style="color:#30353e" />
+      <text x="200" y="196" text-anchor="middle" class="nlabel">팀별 추출</text>
+      <text x="200" y="217" text-anchor="middle" class="nsub">관심 사업 · 범위</text>
+
+      <path d="M228 150 H280 V80 H330" stroke="#a6abb3" stroke-width="1.5" fill="none" marker-end="url(#fg-arrow)" />
+      <path d="M280 150 V220 H330" stroke="#a6abb3" stroke-width="1.5" fill="none" marker-end="url(#fg-arrow)" />
+
+      <rect x="330" y="40" width="300" height="86" rx="12" fill="none" stroke="#474d58" stroke-opacity=".5" stroke-dasharray="6 5" />
+      <text x="346" y="62" class="glabel blue">계산 · SQL</text>
+      <text x="346" y="88" class="body">모집 · 정원 · 수료 등 수치와 비교 지표</text>
+      <text x="346" y="110" class="nsub">숫자는 DB에서 계산한 값 그대로</text>
+
+      <rect x="330" y="180" width="300" height="86" rx="12" fill="none" stroke="#1e3a8a" stroke-opacity=".6" stroke-dasharray="6 5" />
+      <use href="#i-spark" x="346" y="196" width="22" height="22" style="color:#1e3a8a" />
+      <text x="376" y="212" class="glabel">설명 · OpenAI API</text>
+      <text x="346" y="236" class="body">변화 · 특이 동향 코멘트 (JSON 형식)</text>
+      <text x="346" y="256" class="nsub">주어진 수치 범위 안에서만 설명</text>
+
+      <path d="M630 80 H690 V150 H728" stroke="#a6abb3" stroke-width="1.5" fill="none" marker-end="url(#fg-arrow)" />
+      <path d="M630 220 H690 V150" stroke="#a6abb3" stroke-width="1.5" fill="none" marker-end="url(#fg-arrow)" />
+      <use href="#i-doc" x={760 - S / 2} y={150 - S / 2} width={S} height={S} style="color:#30353e" />
+      <text x="760" y="196" text-anchor="middle" class="nlabel">HTML 템플릿</text>
+      <text x="760" y="217" text-anchor="middle" class="nsub">표 · 원문 링크 · 코멘트</text>
+      <path d="M788 150 H858" stroke="#a6abb3" stroke-width="1.5" fill="none" marker-end="url(#fg-arrow)" />
+      <use href="#i-mail" x={890 - S / 2} y={150 - S / 2} width={S} height={S} style="color:#6f7581" />
+      <text x="890" y="196" text-anchor="middle" class="nlabel">SMTP</text>
+      <text x="890" y="217" text-anchor="middle" class="nsub">3개 팀 27명</text>
+    </svg>
+  </div>
+  <figcaption><b>그림 5</b>LLM에게 숫자를 만들게 하지 않는다. 수치는 SQL로 계산하고, LLM은 그 수치에 대한 설명만 정해진 형식(JSON)으로 돌려준다.</figcaption>
+</figure>
+
+<style>
+  .scroll { overflow-x: auto; }
+  .arch { display: block; width: 100%; min-width: 760px; height: auto; font-family: var(--font-sans); }
+  .glabel { font-family: var(--font-mono); font-size: 14px; font-weight: 600; fill: var(--text-muted); letter-spacing: 0.03em; }
+  .glabel.blue { fill: var(--text-muted); }
+  .body { font-size: 14px; fill: var(--text); }
+  .nlabel { font-size: 15px; font-weight: 600; fill: var(--text); }
+  .nsub { font-size: 13px; fill: var(--text-muted); }
+</style>

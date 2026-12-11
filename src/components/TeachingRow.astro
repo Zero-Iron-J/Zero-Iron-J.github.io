@@ -1,0 +1,37 @@
+---
+// 강의 · 세미나 한 줄 (홈, 접이식). 접힌 상태: 날짜 · 제목 · 역할만. 펼치면 기관·수치·출처.
+// 설명 줄 속 성과 숫자(535명, 30강, 15시간, 4.4/5)만 진하게. 날짜·연도는 단위가 없어 건드리지 않는다.
+import EvidenceLinks from './EvidenceLinks.astro';
+interface Props { t: any }
+const { t } = Astro.props;
+const NUM = /((?<![\d.,])\d[\d,]*(?:\.\d+)?\s*(?:\/\s*5|명|강|시간))/;
+const meta = ((t.organization ?? '') + (t.facts?.length ? ' · ' + t.facts.join(' · ') : '')).split(NUM);
+---
+<details class="acc">
+  <summary>
+    <span class="row-date">{t.date ? t.date.replaceAll('-', '.') : t.year ?? '연도 확인 중'}</span>
+    <span class="acc-title row-title">{t.title}<small>{t.role}</small></span>
+    <span class="acc-mark" aria-hidden="true"></span>
+  </summary>
+  <div class="acc-body">
+    <p class="row-meta">{meta.map((x: string, i: number) => i % 2 ? <b class="fig">{x}</b> : x)}</p>
+    {(t.sourceList?.length > 0 || t.proof) && <EvidenceLinks sources={t.sourceList ?? []} proof={t.proof} inline />}
+  </div>
+</details>
+
+<style>
+  .acc { border-top: 1px solid var(--line); }
+  .acc:first-child { border-top-color: var(--line-strong); }
+  summary { list-style: none; cursor: pointer; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 32px; padding: 18px 36px 18px 0; position: relative; }
+  summary::-webkit-details-marker { display: none; }
+  .acc-title { flex: 1 1 340px; transition: color 0.15s; }
+  summary:hover .acc-title { color: var(--accent); }
+  /* + / − 표시 */
+  .acc-mark { position: absolute; right: 4px; top: 50%; width: 12px; height: 12px; transform: translateY(-50%); }
+  .acc-mark::before, .acc-mark::after { content: ''; position: absolute; left: 0; top: 5px; width: 12px; height: 1.5px; background: var(--text-muted); transition: transform 0.2s; }
+  .acc-mark::after { transform: rotate(90deg); }
+  .acc[open] .acc-mark::after { transform: rotate(0deg); }
+  .acc-body { display: flex; flex-direction: column; gap: 6px; padding: 0 36px 20px 192px; }
+  @media (max-width: 640px) { .acc-body { padding-left: 0; } }
+  .fig { font-weight: 650; color: var(--text); }
+</style>

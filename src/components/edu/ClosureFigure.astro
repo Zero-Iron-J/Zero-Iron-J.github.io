@@ -1,0 +1,61 @@
+---
+// 그림 4. 핵심 아이디어: 폐강된 회차는 고용24에서 조회되지 않는다. 쌓아 둔 기록과 비교해 두 단계로 판정한다(사용자 확인 2026-12-11).
+//   ① 모집 기간(연장 시 연장 기간)이 지나도 조회되지 않으면 폐강으로 본다.
+//   ② 같은 과정의 다음 회차가 올라오면 확정 폐강 (폐강된 회차는 다시 모집할 수 없으므로).
+import '../../styles/figure.css';
+const S = 56;
+type Row = { name: string; db: boolean; web: boolean; verdict: string; kind?: 'gone' | 'confirm' | 'born' };
+const rows: Row[] = [
+  { name: '과정 A · 3회차', db: true, web: true, verdict: '운영 중' },
+  { name: '과정 B · 5회차', db: true, web: true, verdict: '운영 중' },
+  { name: '과정 C · 2회차', db: true, web: false, verdict: '① 모집 기간 지나도 미조회 → 폐강', kind: 'gone' },
+  { name: '과정 C · 3회차', db: false, web: true, verdict: '② 다음 회차 등장 → 2회차 확정 폐강', kind: 'confirm' },
+  { name: '과정 D · 1회차', db: false, web: true, verdict: '신규 개설', kind: 'born' },
+];
+const y0 = 104, gap = 44;
+const DB = 250, WEB = 470;
+---
+<figure class="fg card">
+  <div class="fg-body scroll">
+    <svg class="arch" viewBox="0 0 1040 360" role="img" aria-label="폐강 판정: 지난달 DB에 있던 과정 C 2회차가 모집 기간이 지나도 이번 달 조회되지 않으면 폐강으로 보고, 이후 과정 C 3회차가 올라오면 2회차를 확정 폐강으로 판정한다. 조회에만 있는 과정 D 1회차는 신규 개설.">
+      <use href="#i-db" x={DB - S / 2} y="8" width={S} height={S} style="color:#474d58" />
+      <text x={DB} y="84" text-anchor="middle" class="nlabel">지난달까지 쌓아 둔 DB</text>
+      <use href="#i-web" x={WEB - S / 2} y="8" width={S} height={S} style="color:#6f7581" />
+      <text x={WEB} y="84" text-anchor="middle" class="nlabel">이번 달 고용24 조회</text>
+      <text x="790" y="84" text-anchor="middle" class="nlabel">판정</text>
+
+      {rows.map((r, i) => {
+        const y = y0 + i * gap;
+        return (
+          <g>
+            <line x1="40" y1={y + 36} x2="1010" y2={y + 36} stroke="#f4f5f7" />
+            <text x="40" y={y + 22} class="row">{r.name}</text>
+            {r.db
+              ? <rect x={DB - 40} y={y + 6} width="80" height="22" rx="11" fill="#474d58" />
+              : <rect x={DB - 40} y={y + 6} width="80" height="22" rx="11" fill="none" stroke="#d9dce1" stroke-dasharray="4 4" />}
+            {r.web
+              ? <rect x={WEB - 40} y={y + 6} width="80" height="22" rx="11" fill="#6f7581" />
+              : <rect x={WEB - 40} y={y + 6} width="80" height="22" rx="11" fill="none" stroke="#1e3a8a" stroke-dasharray="4 4" />}
+            {r.kind && (
+              <path d={`M${WEB + 54} ${y + 17} H${600}`} stroke={r.kind === 'born' ? '#474d58' : '#1e3a8a'} stroke-width="1.6" fill="none"
+                marker-end={r.kind === 'born' ? 'url(#fg-arrow)' : 'url(#fg-arrow-accent)'} />
+            )}
+            <text x="616" y={y + 22} class:list={['verdict', r.kind]}>{r.verdict}</text>
+          </g>
+        );
+      })}
+    </svg>
+  </div>
+  <figcaption><b>그림 4</b>폐강된 회차는 고용24에서 조회되지 않는다. 모집 기간(연장됐다면 연장 기간)이 지나도 조회되지 않으면 폐강으로 보고, 같은 과정의 다음 회차가 올라오면 확정한다. 폐강된 회차는 다시 모집할 수 없기 때문이다.</figcaption>
+</figure>
+
+<style>
+  .scroll { overflow-x: auto; }
+  .arch { display: block; width: 100%; min-width: 780px; height: auto; font-family: var(--font-sans); }
+  .nlabel { font-size: 16px; font-weight: 600; fill: var(--text); }
+  .row { font-family: var(--font-mono); font-size: 14px; fill: var(--text); }
+  .verdict { font-size: 14.5px; fill: var(--text-dim); }
+  .verdict.gone { fill: var(--text); }
+  .verdict.confirm { fill: var(--text); font-weight: 700; }
+  .verdict.born { fill: var(--text); font-weight: 600; }
+</style>

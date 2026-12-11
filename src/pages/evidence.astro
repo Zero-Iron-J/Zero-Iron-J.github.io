@@ -34,7 +34,7 @@ const groups = [...records, { id: 'bio', title: '강사 약력', claim: bioListe
                 <span class:list={['badge', s.level]}>{s.levelLabel}</span>
                 <span class="dim">{s.publisher}{s.date && ` · ${s.date.replaceAll('-', '.')}`}</span>
               </div>
-              <a class="src-title" href={s.url} target="_blank" rel="noopener noreferrer">{s.title} ↗</a>
+              <a class="src-title link" href={s.url} target="_blank" rel="noopener noreferrer">{s.title} ↗</a>
               <p class="dim scope">{s.scope}</p>
             </li>
           ))}
@@ -54,22 +54,22 @@ const groups = [...records, { id: 'bio', title: '강사 약력', claim: bioListe
   .lead { font-size: 17px; line-height: 1.85; color: var(--text-body); max-width: 720px; }
   .stats { display: flex; flex-wrap: wrap; gap: 16px 48px; padding: 20px 0; border-block: 1px solid var(--line); }
   .stats div { display: flex; flex-direction: column; gap: 2px; }
-  .num { font-family: var(--font-serif); font-weight: 600; font-size: 28px; }
+  .num { font-family: var(--font-head); font-weight: 600; font-size: 28px; }
   .stats .dim { font-size: 13px; }
   .legend { margin: 0; display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
   .legend div { display: flex; gap: 12px; align-items: baseline; }
   .legend dd { margin: 0; color: var(--text-body); }
   .badge { flex: none; font-size: 11px; font-weight: 600; padding: 1px 7px; border: 1px solid currentColor; }
-  .badge.direct { color: var(--accent-2); }
+  .badge.direct { color: var(--text-body); }
   .badge.context { color: var(--text-dim); }
 
   .list { display: flex; flex-direction: column; gap: 48px; padding-top: 24px; }
   .group h2 { font-size: 22px; line-height: 1.4; }
-  .claim { font-size: 14px; color: var(--text-muted); margin-top: 6px; }
+  .claim { font-size: 14px; color: var(--text-muted); margin-top: 6px; max-width: 44em; }
   .group ul { list-style: none; padding: 0; margin: 16px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 12px; }
   .src { padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; }
   .src-top { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; font-size: 13px; }
   .src-title { font-weight: 600; font-size: 15px; line-height: 1.5; }
   .scope { font-size: 13px; line-height: 1.65; }
-  .note { padding-top: 56px; font-size: 14px; }
+  .note { padding-top: 56px; font-size: 14px; max-width: 44em; }
 </style>

@@ -1,7 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import ProjectList from '../components/ProjectList.astro';
-import EvidenceLinks from '../components/EvidenceLinks.astro';
+import TeachingRow from '../components/TeachingRow.astro';
+import SocialLinks from '../components/SocialLinks.astro';
 import ProfilePhoto from '../components/ProfilePhoto.astro';
 import { talks, courses, courseTotals, checkedAt } from '../lib/evidence';
 import {
@@ -10,6 +11,10 @@ import {
 } from '../lib/profile';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+// 설명 줄 속 성과 숫자(535명, 30강, 15시간, 4.4/5)만 진하게. 날짜·연도는 단위가 없어 건드리지 않는다.
+const NUM = /((?<![\d.,])\d[\d,]*(?:\.\d+)?\s*(?:\/\s*5|명|강|시간))/;
+const parts = (s: string) => s.split(NUM).map((x, i) => ({ text: x, num: i % 2 === 1 }));
 const featured = projects.filter((p) => p.featured);
 // 강의 · 세미나: 강좌와 세미나를 한 목록으로, 확인된 날짜(date, 없으면 year) 기준 최신순. 날짜가 없는 항목은 맨 아래
 const teachingList = [...courses, ...talks].sort((a, b) => (b.date ?? b.year ?? '').localeCompare(a.date ?? a.year ?? ''));
@@ -42,6 +47,7 @@ const path = [
         <p class="summary">
           {(profile.summaryLinesKo ?? [profile.summaryKo]).map((line: string) => <span class="line">{line}</span>)}
         </p>
+        <SocialLinks class="hero-contact" />
       </div>
     </div>
   </section>
@@ -153,7 +159,7 @@ const path = [
             <span class="step-head mono"><span class="step-no">{String(i + 1).padStart(2, '0')}</span>{p.year}</span>
             <strong class="step-big">{p.big}</strong>
             <span class="step-title">{p.title}</span>
-            <p class="step-text">{p.lines.map((l) => <span>{l}</span>)}</p>
+            <p class="step-text">{p.lines.map((l) => <span>{parts(l).map((x) => x.num ? <b class="fig">{x.text}</b> : x.text)}</span>)}</p>
           </li>
         ))}
       </ol>
@@ -166,25 +172,10 @@ const path = [
         <p class="dim side-note">공식 자료 링크 · 확인일 {checkedAt}</p>
       </div>
       <div class="split-body">
-        {teachingList.map((t) => (
-          <div class="row">
-            <span class="row-date">{t.date ? t.date.replaceAll('-', '.') : t.year ?? '연도 확인 중'}</span>
-            <div class="row-body">
-              <div class="row-title">{t.title}<small>{t.role}</small></div>
-              <p class="row-meta">{t.organization}{t.facts?.length ? ' · ' + t.facts.join(' · ') : ''}</p>
-              <EvidenceLinks sources={t.sourceList} proof={t.proof} inline />
-            </div>
-          </div>
-        ))}
-        {teaching?.engagements?.map((g: any) => (
-          <div class="row">
-            <span class="row-date">{g.period ?? '멘토링'}</span>
-            <div class="row-body">
-              <div class="row-title">{g.organization}<small>{g.role}</small></div>
-              <p class="row-meta">{g.description}</p>
-            </div>
-          </div>
-        ))}
+        <div class="acc-list">
+          {teachingList.map((t) => <TeachingRow t={t} />)}
+          {teaching?.engagements?.map((g: any) => <TeachingRow t={{ year: g.period ?? '멘토링', title: g.organization, role: g.role, organization: g.description }} />)}
+        </div>
       </div>
     </section>
 
@@ -216,53 +207,61 @@ const path = [
   h1 { font-size: 52px; line-height: 1.1; }
   .en-name { font-size: 17px; }
   .headline { font-weight: 500; }
-  .tagline { font-family: var(--font-serif); font-size: 30px; line-height: 1.45; font-weight: 500; letter-spacing: -0.02em; }
+  .tagline { font-family: var(--font-head); font-size: 30px; line-height: 1.45; font-weight: 700; letter-spacing: -0.02em; }
   /* 한 문장 = 한 줄. 줄 끝에 한 글자만 남지 않게 */
   .summary { line-height: 1.85; color: var(--text-body); max-width: 680px; display: flex; flex-direction: column; gap: 4px; }
   .summary .line { display: block; text-wrap: pretty; }
   .tagline { text-wrap: balance; }
   .m-br { display: none; }
 
+
+
   /* 모든 섹션 사이 간격을 하나로 (소개→경력 간격과 같음) */
   .blocks { display: flex; flex-direction: column; gap: var(--block-gap); padding-block: var(--block-top) var(--block-gap); }
   .side-note { font-size: 13px; line-height: 1.7; margin-top: 10px; }
   .row-text .line { display: block; }
   .tech span { white-space: nowrap; }
-  .score { font-family: var(--font-mono); font-size: 16px; font-weight: 500; color: var(--accent); }
+  .score { font-family: var(--font-mono); font-size: 16px; font-weight: 500; color: var(--text); }
   @media (min-width: 641px) { .nowrap { white-space: nowrap; } }
   /* 경력 → 관련 프로젝트 링크 */
   .related { align-self: flex-start; display: inline-flex; align-items: baseline; gap: 10px; margin-top: 4px; font-size: 14px; color: var(--accent); }
-  .related-label { font-size: 12px; font-weight: 600; color: var(--text-dim); }
-  .related-title { font-weight: 500; border-bottom: 1px solid transparent; transition: border-color 0.2s; }
+  .related-label { font-size: 13px; font-weight: 600; color: var(--text-dim); }
+  .related-title { font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: rgba(30, 58, 138, 0.35); transition: text-decoration-color 0.2s; }
   .related-arrow { transition: transform 0.2s; }
-  .related:hover .related-title { border-color: currentColor; }
+  .related:hover .related-title { text-decoration-color: currentColor; }
   .related:hover .related-arrow { transform: translateX(3px); }
   /* 강의 하이라이트: 두 번째 흐름의 표지 (베이지 띠 위에 전시 카드) */
   .journey {
     position: relative; margin-top: calc(var(--block-gap) * 0.4);
-    padding: 64px 40px; background: var(--surface-muted); border-top: 1px solid var(--line-strong);
+    padding: 48px 40px 56px; background: var(--surface-muted); border-top: 1px solid var(--line-strong);
   }
   .journey-head { display: flex; flex-direction: column; gap: 12px; max-width: 760px; }
   .journey-head h2 { margin-bottom: 4px; }
-  .eyebrow { font-size: 12px; color: var(--accent); letter-spacing: 0.04em; }
+  .eyebrow { font-size: 13px; font-weight: 500; color: var(--text-muted); letter-spacing: 0.04em; }
   .journey-head h2 { font-size: 30px; line-height: 1.35; }
-  .journey-lede { font-family: var(--font-serif); font-size: 18px; line-height: 1.7; color: var(--text-body); }
+  .journey-lede { font-family: var(--font-head); font-size: 18px; line-height: 1.7; color: var(--text-body); }
 
   /* 타임라인: 가로 한 줄 위에 단계마다 점 하나, 그 아래 번호 · 시기와 내용 */
   .steps { --dot: 11px; position: relative; list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .steps::before { content: ''; position: absolute; left: 0; right: 0; top: calc(var(--dot) / 2); border-top: 1px solid #b9b0a3; }
-  .step { position: relative; display: flex; flex-direction: column; gap: 4px; padding: calc(var(--dot) + 18px) 28px 0 0; }
+  .steps::before { content: ''; position: absolute; left: 0; right: 0; top: calc(var(--dot) / 2); border-top: 1px solid #d9dce1; }
+  .step { position: relative; display: flex; flex-direction: column; padding: calc(var(--dot) + 20px) 28px 0 0; }
   .step::before {
     content: ''; position: absolute; left: 0; top: 0; width: var(--dot); height: var(--dot); border-radius: 50%;
     background: var(--surface-muted); border: 1.5px solid var(--text); box-sizing: border-box;
   }
-  .step-head { display: flex; align-items: baseline; gap: 10px; font-size: 12px; color: var(--text-dim); }
+  /* 번호 · 시기는 점 바로 옆, 선 위에 얹는다 (글자 뒤는 배경색으로 선을 가림) */
+  .step-head {
+    position: absolute; left: calc(var(--dot) + 6px); top: calc(var(--dot) / 2); transform: translateY(-50%);
+    display: flex; align-items: baseline; gap: 10px; padding: 0 10px 0 4px; background: var(--surface-muted);
+    font-size: 12px; line-height: 1; color: var(--text-dim);
+  }
   .step-no { color: var(--text); font-weight: 500; }
-  .step-big { font-family: var(--font-serif); font-size: 40px; font-weight: 600; line-height: 1.15; letter-spacing: -0.02em; color: var(--text); margin: 16px 0 8px; }
+  .step-big { font-family: var(--font-head); font-size: 40px; font-weight: 600; line-height: 1.15; letter-spacing: -0.02em; color: var(--text); margin: 0 0 12px; }
   .step-title { font-size: 16px; font-weight: 600; line-height: 1.5; color: var(--text); }
-  .step-text { font-size: 14px; line-height: 1.7; color: var(--text-muted); text-wrap: pretty; }
+  .step-text { margin-top: 8px; font-size: 15px; line-height: 1.7; color: var(--text-muted); text-wrap: pretty; }
   /* 설명은 두 줄로 고정: 한 줄 = 한 의미 */
   .step-text span { display: block; }
+  .fig { font-weight: 650; color: var(--text); }
 
 
   /* 넓은 화면: 띠를 양옆 gutter만큼 넓혀 제목·카드의 왼쪽 끝이 다른 섹션 기준선과 같게 */
@@ -272,12 +271,13 @@ const path = [
   /* 좁은 화면: 세로 타임라인 (왼쪽 세로줄 위에 점) */
   @media (max-width: 1100px) {
     .steps { grid-template-columns: 1fr; row-gap: 32px; }
-    .steps::before { left: calc(var(--dot) / 2); right: auto; top: 6px; bottom: 6px; border-top: 0; border-left: 1px solid #b9b0a3; }
+    .steps::before { left: calc(var(--dot) / 2); right: auto; top: 6px; bottom: 6px; border-top: 0; border-left: 1px solid #d9dce1; }
     .step { padding: 0 0 0 calc(var(--dot) + 22px); }
     .step::before { top: 3px; }
+    .step-head { position: static; transform: none; padding: 0; background: none; line-height: 1.7; margin-bottom: 8px; }
   }
   @media (max-width: 640px) {
-    .journey { padding: 48px 22px; margin-inline: calc(var(--gutter) * -1); }
+    .journey { padding: 40px 22px 48px; margin-inline: calc(var(--gutter) * -1); }
     .journey-head h2 { font-size: 26px; }
     .steps { row-gap: 28px; }
     .step-big { font-size: 34px; }

@@ -1,0 +1,102 @@
+---
+// 대표 이미지가 아직 없는 프로젝트의 개념도 (실험 결과가 아니라 무엇을 다루는지 보여 주는 그림).
+// 실제 캡처가 생기면 profile.json의 media.thumbnail을 채우면 이 그림 대신 이미지가 나온다.
+interface Props { id: string }
+const { id } = Astro.props;
+const N = '#1e3a8a';   // 핵심 선 (네이비)
+const G = '#a6abb3';   // 보조 선
+const T = '#5a606b';   // 글자
+---
+<svg class="art" viewBox="0 0 400 300" role="img" aria-label="프로젝트 개념도">
+  <defs>
+    <pattern id={`grid-${id}`} width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M20 0H0V20" fill="none" stroke="#f0f2f5" stroke-width="1.5" />
+    </pattern>
+    <marker id={`ah-${id}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill={N} />
+    </marker>
+    <marker id={`ag-${id}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill={G} />
+    </marker>
+  </defs>
+  <rect width="400" height="300" fill="#fff" />
+  <rect width="400" height="300" fill={`url(#grid-${id})`} />
+
+  {id === 'multi-robot-mpc' && (
+    <g>
+      <rect x="28" y="28" width="344" height="244" rx="8" fill="none" stroke={G} stroke-width="2" stroke-dasharray="6 7" />
+      <path d="M80 220 C 150 210, 190 165, 230 130 S 300 88, 326 80" fill="none" stroke={N} stroke-width="3" stroke-dasharray="8 9" />
+      <g fill={N}>{[[130,211],[172,190],[206,156],[242,121],[282,96]].map(([x,y]) => <circle cx={x} cy={y} r="5" />)}</g>
+      <circle cx="80" cy="220" r="20" fill="#fff" stroke={N} stroke-width="3.5" />
+      <path d="M80 220 L100 214" stroke={N} stroke-width="3.5" />
+      <path d="M316 66 l20 20 M336 66 l-20 20" stroke={N} stroke-width="3.5" />
+      <path d="M90 84 C 160 96, 200 148, 250 180 S 300 214, 322 222" fill="none" stroke={G} stroke-width="3" stroke-dasharray="8 9" />
+      <g fill={G}>{[[138,98],[180,124],[216,158],[256,184],[292,206]].map(([x,y]) => <circle cx={x} cy={y} r="5" />)}</g>
+      <circle cx="90" cy="84" r="20" fill="#fff" stroke={T} stroke-width="3.5" />
+      <path d="M90 84 L110 88" stroke={T} stroke-width="3.5" />
+      <path d="M312 212 l20 20 M332 212 l-20 20" stroke={T} stroke-width="3.5" />
+      <circle cx="224" cy="146" r="34" fill={N} fill-opacity="0.06" stroke={N} stroke-opacity="0.5" stroke-width="2" stroke-dasharray="5 6" />
+    </g>
+  )}
+
+  {id === 'ros2-engineering' && (
+    <g>
+      {[
+        { x: 24, y: 50, label: 'Isaac Sim', key: true },
+        { x: 224, y: 50, label: 'TF · URDF' },
+        { x: 24, y: 196, label: 'Nav2' },
+        { x: 224, y: 196, label: 'RViz2' },
+      ].map((n) => (
+        <g>
+          <rect x={n.x} y={n.y} width="152" height="56" rx="28" fill="#fff" stroke={n.key ? N : '#30353e'} stroke-width="3" />
+          <text x={n.x + 76} y={n.y + 36} class="n" text-anchor="middle">{n.label}</text>
+        </g>
+      ))}
+      <path d="M180 78 H216" stroke={N} stroke-width="3" marker-end={`url(#ah-${id})`} />
+      <path d="M300 110 V188" stroke={N} stroke-width="3" marker-end={`url(#ah-${id})`} />
+      <path d="M100 110 V188" stroke={N} stroke-width="3" marker-end={`url(#ah-${id})`} />
+      <path d="M180 224 H216" stroke={G} stroke-width="3" marker-end={`url(#ag-${id})`} />
+      <text x="200" y="158" class="t" text-anchor="middle">topics</text>
+    </g>
+  )}
+
+  {id === 'education-market-intelligence' && (
+    <g>
+      <!-- 수집 → 4개 스키마 DB → 리포트·탐색 서비스 -->
+      <rect x="22" y="104" width="76" height="92" rx="8" fill="#fff" stroke="#30353e" stroke-width="3" />
+      <path d="M22 126 H98" stroke="#30353e" stroke-width="3" />
+      <g stroke={G} stroke-width="4" stroke-linecap="round"><path d="M36 146 H84" /><path d="M36 162 H76" /><path d="M36 178 H82" /></g>
+      <path d="M104 150 H146" stroke={N} stroke-width="3" marker-end={`url(#ah-${id})`} />
+      <g fill="#fff" stroke={N} stroke-width="3.5">
+        <path d="M156 112 v76 a44 14 0 0 0 88 0 v-76" />
+        <ellipse cx="200" cy="112" rx="44" ry="14" />
+        <path d="M156 138 a44 14 0 0 0 88 0 M156 164 a44 14 0 0 0 88 0" fill="none" />
+      </g>
+      <path d="M250 124 L290 92" stroke={N} stroke-width="3" marker-end={`url(#ah-${id})`} />
+      <path d="M250 176 L290 208" stroke={N} stroke-width="3" marker-end={`url(#ah-${id})`} />
+      <rect x="298" y="44" width="82" height="72" rx="6" fill="#fff" stroke="#30353e" stroke-width="3" />
+      <g fill={N}><rect x="312" y="88" width="12" height="18" /><rect x="331" y="74" width="12" height="32" /><rect x="350" y="62" width="12" height="44" /></g>
+      <rect x="298" y="184" width="82" height="58" rx="6" fill="#fff" stroke="#30353e" stroke-width="3" />
+      <path d="M298 190 L339 220 L380 190" fill="none" stroke="#30353e" stroke-width="3" stroke-linejoin="round" />
+    </g>
+  )}
+
+  {id === 'robot-manipulation' && (
+    <g>
+      <path d="M24 256 H376" stroke={G} stroke-width="3" />
+      <rect x="62" y="230" width="72" height="26" rx="4" fill="#fff" stroke="#30353e" stroke-width="3" />
+      <path d="M98 230 L98 178 L186 92 L270 128 L270 168" fill="none" stroke="#30353e" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" />
+      {[[98,178],[186,92],[270,128]].map(([x,y]) => <circle cx={x} cy={y} r="13" fill="#fff" stroke={N} stroke-width="3.5" />)}
+      <path d="M252 172 H288 M252 172 V196 M288 172 V196" stroke="#30353e" stroke-width="5" fill="none" stroke-linecap="round" />
+      <rect x="254" y="220" width="32" height="32" fill={N} fill-opacity="0.15" stroke={N} stroke-width="3" />
+      <rect x="326" y="220" width="32" height="32" fill="none" stroke={G} stroke-width="3" stroke-dasharray="5 5" />
+      <path d="M282 150 C 300 70, 342 80, 342 204" fill="none" stroke={N} stroke-width="3" stroke-dasharray="8 8" marker-end={`url(#ah-${id})`} />
+    </g>
+  )}
+</svg>
+
+<style>
+  .art { display: block; width: 100%; height: 100%; }
+  .t { font-family: var(--font-mono); font-size: 18px; fill: #5a606b; }
+  .n { font-family: var(--font-sans); font-size: 24px; font-weight: 600; fill: #1f232b; }
+</style>

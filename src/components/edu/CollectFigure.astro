@@ -1,0 +1,78 @@
+---
+// 그림 2. 수집: 화면(DOM) 파싱에서 조회 요청 응답 파싱으로 전환, 실패 격리 흐름
+import '../../styles/figure.css';
+const S = 48;
+---
+<figure class="fg card">
+  <div class="fg-body scroll">
+    <svg class="arch" viewBox="0 0 1000 360" role="img" aria-label="수집 방식: 처음에는 Selenium으로 화면을 파싱했으나 화면 구조 변경과 팝업에 영향을 받아, 조회 요청 구조를 분석해 응답을 직접 파싱하도록 바꿨다. 수집 대상마다 실패하면 로그를 남기고 최대 5회 재시도하며, 계속 실패하면 그 항목만 건너뛰고 다음으로 넘어간다.">
+      <!-- 왼쪽: 방식 전환 -->
+      <rect x="20" y="20" width="440" height="320" rx="12" fill="none" stroke="#d9dce1" stroke-dasharray="6 5" />
+      <text x="36" y="46" class="glabel">수집 방식 전환</text>
+
+      <text x="40" y="92" class="tag dim">초기</text>
+      <use href="#i-bot" x={130 - S / 2} y={100 - S / 2} width={S} height={S} style="color:#6f7581" />
+      <text x="130" y="144" text-anchor="middle" class="nsub">Selenium</text>
+      <path d="M160 100 H238" stroke="#a6abb3" stroke-width="1.5" fill="none" marker-end="url(#fg-arrow)" />
+      <use href="#i-web" x={270 - S / 2} y={100 - S / 2} width={S} height={S} style="color:#6f7581" />
+      <text x="270" y="144" text-anchor="middle" class="nsub">화면(DOM) 파싱</text>
+      <text x="340" y="96" class="warn">화면 구조 변경</text>
+      <text x="340" y="116" class="warn">팝업에 깨짐</text>
+
+      <path d="M240 168 V208" stroke="#1e3a8a" stroke-width="1.6" fill="none" marker-end="url(#fg-arrow-accent)" />
+      <text x="252" y="194" class="note">네트워크 요청 · 파라미터 분석</text>
+
+      <text x="40" y="252" class="tag">개선</text>
+      <use href="#i-bot" x={130 - S / 2} y={260 - S / 2} width={S} height={S} style="color:#30353e" />
+      <text x="130" y="304" text-anchor="middle" class="nsub">Python 요청</text>
+      <path d="M160 260 H238" stroke="#a6abb3" stroke-width="1.5" fill="none" marker-end="url(#fg-arrow)" />
+      <use href="#i-doc" x={270 - S / 2} y={260 - S / 2} width={S} height={S} style="color:#30353e" />
+      <text x="270" y="304" text-anchor="middle" class="nsub">조회 응답 파싱</text>
+      <text x="340" y="256" class="ok">화면 구조에</text>
+      <text x="340" y="276" class="ok">덜 의존</text>
+
+      <!-- 오른쪽: 실패 격리 -->
+      <rect x="500" y="20" width="480" height="320" rx="12" fill="none" stroke="#d9dce1" stroke-dasharray="6 5" />
+      <text x="516" y="46" class="glabel">실패 격리</text>
+
+      <rect x="540" y="80" width="130" height="40" rx="20" class="pill" />
+      <text x="605" y="105" text-anchor="middle" class="ptxt">수집 대상 처리</text>
+      <path d="M670 100 H728" stroke="#a6abb3" stroke-width="1.5" fill="none" marker-end="url(#fg-arrow)" />
+      <polygon points="780,72 830,100 780,128 730,100" class="dia" />
+      <text x="780" y="105" text-anchor="middle" class="ptxt">성공?</text>
+      <path d="M830 100 H868" stroke="#a6abb3" stroke-width="1.5" fill="none" marker-end="url(#fg-arrow)" />
+      <text x="836" y="90" class="yn">예</text>
+      <rect x="870" y="80" width="90" height="40" rx="20" class="pill" />
+      <text x="915" y="105" text-anchor="middle" class="ptxt">DB 적재</text>
+
+      <path d="M780 128 V178" stroke="#a6abb3" stroke-width="1.5" fill="none" marker-end="url(#fg-arrow)" />
+      <text x="788" y="158" class="yn">아니오</text>
+      <rect x="715" y="180" width="130" height="40" rx="20" class="pill" />
+      <text x="780" y="205" text-anchor="middle" class="ptxt">오류 로그 남김</text>
+      <path d="M715 200 H605 V122" stroke="#a6abb3" stroke-width="1.5" fill="none" marker-end="url(#fg-arrow)" />
+      <text x="613" y="168" class="note">최대 5회 재시도</text>
+      <path d="M780 220 V268" stroke="#1e3a8a" stroke-width="1.5" fill="none" marker-end="url(#fg-arrow-accent)" />
+      <text x="788" y="250" class="note">계속 실패</text>
+      <rect x="690" y="270" width="180" height="40" rx="20" class="pill accent" />
+      <text x="780" y="295" text-anchor="middle" class="ptxt">그 항목만 건너뛰고 다음</text>
+    </svg>
+  </div>
+  <figcaption><b>그림 2</b>왼쪽: 화면 구조가 바뀌어 파싱이 깨지자, 조회 요청을 분석해 응답을 직접 파싱하도록 바꿨다. 오른쪽: 한 대상의 실패가 월간 배치 전체를 멈추지 않도록 실패 항목만 격리한다.</figcaption>
+</figure>
+
+<style>
+  .scroll { overflow-x: auto; }
+  .arch { display: block; width: 100%; min-width: 760px; height: auto; font-family: var(--font-sans); }
+  .glabel { font-family: var(--font-mono); font-size: 14px; font-weight: 600; fill: var(--text-muted); letter-spacing: 0.03em; }
+  .tag { font-family: var(--font-mono); font-size: 13px; font-weight: 600; fill: var(--text); }
+  .tag.dim { fill: var(--text-dim); }
+  .nsub { font-size: 13.5px; fill: var(--text-muted); }
+  .note { font-family: var(--font-mono); font-size: 12.5px; fill: var(--text-muted); }
+  .warn { font-size: 13px; fill: var(--text-dim); }
+  .ok { font-size: 13px; fill: var(--text); font-weight: 600; }
+  .yn { font-size: 12px; fill: var(--text-dim); }
+  .pill { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.2; }
+  .pill.accent { stroke: var(--accent); }
+  .dia { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.2; }
+  .ptxt { font-size: 13.5px; fill: var(--text); }
+</style>

@@ -1,0 +1,53 @@
+---
+// 그림 3. 데이터 모델: Raw에 원본을 보존하고 Trigger로 Course · Company에 파싱, 둘을 합쳐 BI view로 분석
+import '../../styles/figure.css';
+const C = { ink: '#30353e', db: '#474d58', accent: '#1e3a8a' };
+const S = 52;
+const nodes = [
+  { icon: 'i-db', x: 100, y: 200, color: C.accent, label: 'Raw', sub: ['수집 원본 보존', '고쳐 쓰지 않음'] },
+  { icon: 'i-db', x: 340, y: 110, color: C.db, label: 'Course', sub: ['강좌 · 회차 · 모집 지표'] },
+  { icon: 'i-db', x: 340, y: 290, color: C.db, label: 'Company', sub: ['사업자등록 기준 기관'] },
+  { icon: 'i-db', x: 560, y: 200, color: C.db, label: 'BI', sub: ['강좌 × 기관 결합 view'] },
+  { icon: 'i-bars', x: 820, y: 80, color: C.ink, label: '경쟁사 추정 순이익', sub: ['매출 추정 − 마케팅 예산'] },
+  { icon: 'i-trend', x: 820, y: 200, color: C.ink, label: '강의 트렌드', sub: ['기간별 변화'] },
+  { icon: 'i-table', x: 820, y: 320, color: C.accent, label: '사업별 추정 순이익', sub: ['폐강 현황 포함'] },
+];
+const links = [
+  'M128 200 H220 V110 H310',
+  'M220 200 V290 H310',
+  'M368 110 H450 V200 H528',
+  'M368 290 H450 V200',
+  'M588 200 H690 V80 H790',
+  'M690 200 H790',
+  'M690 200 V320 H790',
+];
+---
+<figure class="fg card">
+  <div class="fg-body scroll">
+    <svg class="arch" viewBox="0 0 1000 420" role="img" aria-label="데이터 모델: Raw에 원본을 보존하고 Trigger로 Course와 Company에 파싱한 뒤, 둘을 결합한 BI view로 경쟁사 추정 순이익, 강의 트렌드, 사업별 추정 순이익과 폐강 현황을 분석">
+      <rect x="30" y="30" width="620" height="378" rx="12" fill="none" stroke="#d9dce1" stroke-dasharray="6 5" />
+      <text x="46" y="56" class="glabel">PostgreSQL</text>
+      <rect x="730" y="16" width="250" height="392" rx="12" fill="none" stroke="#d9dce1" stroke-dasharray="6 5" />
+      <text x="746" y="40" class="glabel">분석</text>
+      <text x="136" y="190" class="note">Trigger 파싱</text>
+      {links.map((d) => <path d={d} fill="none" stroke="#a6abb3" stroke-width="1.5" marker-end="url(#fg-arrow)" />)}
+      {nodes.map((n) => (
+        <g>
+          <use href={`#${n.icon}`} x={n.x - S / 2} y={n.y - S / 2} width={S} height={S} style={`color:${n.color}`} />
+          <text x={n.x} y={n.y + 48} text-anchor="middle" class="nlabel">{n.label}</text>
+          {n.sub.map((s, i) => <text x={n.x} y={n.y + 70 + i * 18} text-anchor="middle" class="nsub">{s}</text>)}
+        </g>
+      ))}
+    </svg>
+  </div>
+  <figcaption><b>그림 3</b>원본(Raw)은 지우지 않고 쌓기만 한다. Trigger가 강좌(Course)와 기관(Company)으로 나눠 담고, 둘을 합친 BI view 위에서 분석한다.</figcaption>
+</figure>
+
+<style>
+  .scroll { overflow-x: auto; }
+  .arch { display: block; width: 100%; min-width: 720px; height: auto; font-family: var(--font-sans); }
+  .glabel { font-family: var(--font-mono); font-size: 14px; font-weight: 600; fill: var(--text-muted); letter-spacing: 0.03em; }
+  .note { font-family: var(--font-mono); font-size: 12.5px; fill: var(--text-muted); }
+  .nlabel { font-size: 16px; font-weight: 600; fill: var(--text); }
+  .nsub { font-size: 13.5px; fill: var(--text-muted); }
+</style>

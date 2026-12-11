@@ -6,7 +6,7 @@
     "nameEn": "Jeon Young Cheol",
     "headline": "Data Scientist | Robotics & Physical AI",
     "tagline": "From Data to Physical Intelligence",
-    "summary": "컴퓨터공학을 전공하고 데이터 사이언티스트로서 데이터 수집·모델링·자동화, 머신러닝 및 데이터 기반 의사결정 지원 업무를 수행했습니다. 현재는 이러한 실무 역량을 로보틱스로 확장하며 로봇 제어, 최적화, ROS 2 기반 시스템 및 물리 시뮬레이션을 학습하고 구현하고 있습니다. 기술을 이해하고 구현하며 정량적으로 검증하는 과정에 관심이 있습니다.",
+    "summary": "컴퓨터공학을 전공하고 데이터 사이언티스트로서 데이터 수집·모델링·자동화, 머신러닝 및 데이터 기반 의사결정 지원 업무를 수행했습니다. 이후 이러한 실무 역량을 로보틱스로 확장해 로봇 제어, 최적화, ROS 2 기반 시스템 및 물리 시뮬레이션을 학습하고 구현했습니다. 기술을 이해하고 구현하며 정량적으로 검증하는 과정에 관심이 있습니다.",
     "summaryEn": "With a background in computer engineering and professional experience in data science, I have designed and operated data pipelines, analytics systems, and internal data products. I am now extending this experience into robotics through hands-on work in robot control, optimization, ROS 2, and physics simulation.",
     "experienceSummary": "총 경력 1년 7개월 (기존 이력서 기준)",
     "interests": [
@@ -23,17 +23,17 @@
     "links": {
       "github": "https://github.com/Zero-Iron-J",
       "website": null,
-      "linkedin": null,
+      "linkedin": "https://www.linkedin.com/in/%EC%98%81%EC%B2%A0-%EC%A0%84-b323a43b6/",
       "youtube": null,
-      "publicEmail": null,
+      "publicEmail": "jyc1355@naver.com",
       "cv": null
     },
     "taglineKo": "데이터로 시작해, 움직이는 지능으로.",
     "headlineKo": "데이터 사이언티스트 · 로보틱스 & Physical AI",
-    "summaryKo": "데이터 사이언티스트로 일하며 데이터 수집·모델링·자동화로 의사결정을 지원해 왔습니다. 지금은 그 경험을 로보틱스로 넓혀 로봇 제어, 최적화, ROS 2, 물리 시뮬레이션을 직접 구현하고 있습니다. 기술을 원리부터 이해하고 그 기술이 사람의 삶에 닿는 방식을 고민합니다.",
+    "summaryKo": "데이터 사이언티스트로 일하며 데이터 수집·모델링·자동화로 의사결정을 지원해 왔습니다. 이후 그 경험을 로보틱스로 넓혀 로봇 제어, 최적화, ROS 2, 물리 시뮬레이션을 직접 구현했습니다. 기술을 원리부터 이해하고 그 기술이 사람의 삶에 닿는 방식을 고민합니다.",
     "summaryLinesKo": [
       "데이터 사이언티스트로 일하며 데이터 수집·모델링·자동화로 의사결정을 지원해 왔습니다.",
-      "지금은 그 경험을 로보틱스로 넓혀 로봇 제어, 최적화, ROS 2, 물리 시뮬레이션을 직접 구현하고 있습니다.",
+      "이후 그 경험을 로보틱스로 넓혀 로봇 제어, 최적화, ROS 2, 물리 시뮬레이션을 직접 구현했습니다.",
       "기술을 원리부터 이해하고 그 기술이 사람의 삶에 닿는 방식을 고민합니다."
     ]
   },
@@ -300,7 +300,7 @@
         "report": null
       },
       "titleKo": "다중 로봇 모델 예측 제어",
-      "cardSummary": "공유 작업 공간에서 여러 로봇이 서로 부딪히지 않고 목표를 따라가도록, GPU 기반 MPC 구조를 실험하고 있습니다.",
+      "cardSummary": "공유 작업 공간에서 여러 로봇이 서로 부딪히지 않고 목표를 따라가도록, GPU 기반 MPC 구조를 실험했습니다.",
       "order": 1
     },
     {
@@ -340,7 +340,7 @@
         "report": null
       },
       "titleKo": "ROS 2 엔지니어링 실습",
-      "cardSummary": "ROS 2 기반 로봇 소프트웨어 구조를 익히고 Isaac Sim 시뮬레이션과 연동하고 있습니다.",
+      "cardSummary": "ROS 2 기반 로봇 소프트웨어 구조를 익히고 Isaac Sim 시뮬레이션과 연동했습니다.",
       "order": 2
     },
     {
@@ -372,33 +372,36 @@
         "report": null
       },
       "titleKo": "로봇팔 기구학과 제어",
-      "cardSummary": "로봇팔 기구학과 제어를 학습하고 물리 시뮬레이션에서 물체를 집어 옮기는(Pick & Place) 실험을 하고 있습니다.",
+      "cardSummary": "로봇팔 기구학과 제어를 학습하고 물리 시뮬레이션에서 물체를 집어 옮기는(Pick & Place) 실험을 했습니다.",
       "order": 3
     },
     {
       "id": "education-market-intelligence",
       "title": "Education Market Data Intelligence Platform",
       "category": "Data Science & Engineering",
-      "featured": false,
+      "featured": true,
       "status": "professional_completed",
       "period": {
         "start": "2025-04",
         "end": "2026-05"
       },
-      "summary": "데이터 수집부터 분석, BI 리포팅, 내부 탐색 서비스까지 연결한 교육시장 데이터 인텔리전스 시스템.",
+      "summary": "고용24 국비 과정 데이터를 매달 수집해 분석, BI 리포팅, 내부 탐색 서비스까지 연결했습니다.",
       "contributions": [
-        "데이터 파이프라인 설계 및 PostgreSQL 데이터 모델링",
-        "장애 대응 및 원본 보존 구조 구축",
-        "시장 분석 및 자동 리포팅",
-        "내부 사용자용 데이터 탐색 서비스 개발"
+        "고용24 수집 파이프라인 설계 (Selenium → 조회 API 전환, 재시도 · 실패 격리)",
+        "PostgreSQL 4개 스키마(Raw · Course · Company · BI)와 Trigger · View 설계",
+        "본사 NAS 없이 만든 데이터 탐색 서비스 (Google Sheets → Next.js · Vercel)",
+        "GPT 코멘트를 붙인 팀별 월간 리포트 자동 발송 (HTML · SMTP)"
       ],
       "technologies": [
         "Python",
+        "Selenium",
         "PostgreSQL",
         "SQL",
+        "Google Sheets",
         "Next.js",
         "Vercel",
-        "OpenAI API"
+        "OpenAI API",
+        "SMTP"
       ],
       "media": {
         "thumbnail": null,
@@ -413,7 +416,7 @@
       "titleKo": "교육시장 데이터 인텔리전스 플랫폼",
       "cardSummary": "데이터 수집부터 분석, BI 리포팅, 내부 탐색 서비스까지 하나로 연결한 시스템을 설계하고 운영했습니다.",
       "order": 4,
-      "publicationApproved": false
+      "publicationApproved": true
     },
     {
       "id": "nlp-ai-service",

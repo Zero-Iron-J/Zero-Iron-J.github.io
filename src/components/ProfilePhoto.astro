@@ -16,7 +16,7 @@ const initial = (profile.name ?? '').slice(0, 1);
   ) : (
     <div class="placeholder" role="img" aria-label="프로필 사진 준비 중">
       <svg class="trace" aria-hidden="true" viewBox="0 0 200 250" preserveAspectRatio="none">
-        <path d="M-10 210 C 50 200, 80 150, 120 140 S 180 100, 215 80" fill="none" stroke="#d9d3c8" />
+        <path d="M-10 210 C 50 200, 80 150, 120 140 S 180 100, 215 80" fill="none" stroke="#eaecef" />
         <circle cx="120" cy="140" r="3" fill="var(--accent)" fill-opacity="0.5" />
       </svg>
       <span class="initial" aria-hidden="true">{initial}</span>
@@ -28,10 +28,10 @@ const initial = (profile.name ?? '').slice(0, 1);
   .photo { margin: 0; flex: 0 0 var(--w); width: var(--w); aspect-ratio: 4 / 5; position: relative; }
   img, .placeholder { width: 100%; height: 100%; display: block; border: 1px solid var(--line); }
   img { object-fit: cover; object-position: center 20%; background: var(--surface-muted); }
-  .placeholder { position: relative; overflow: hidden; background: linear-gradient(160deg, #efebe4, #e7e2d9); }
+  .placeholder { position: relative; overflow: hidden; background: linear-gradient(160deg, #f8f9fa, #f4f5f7); }
   .trace { position: absolute; inset: 0; width: 100%; height: 100%; }
   .initial {
     position: absolute; inset: 0; display: grid; place-items: center;
-    font-family: var(--font-serif); font-weight: 600; font-size: calc(var(--w) * 0.36); color: #cfc8bc;
+    font-family: var(--font-head); font-weight: 600; font-size: calc(var(--w) * 0.36); color: #d9dce1;
   }
 </style>

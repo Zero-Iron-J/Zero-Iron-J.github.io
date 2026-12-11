@@ -39,10 +39,11 @@ const href = (id: string) => (home ? `#${id}` : `${base}/#${id}`);
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@300;400;500;600&family=Noto+Serif+KR:wght@500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
   </head>
@@ -55,6 +56,9 @@ const href = (id: string) => (home ? `#${id}` : `${base}/#${id}`);
         </a>
         <SocialLinks iconOnly class="top-social" />
 
+        {section === 'projects' ? (
+          <a href={`${base}/#projects`} class="back go" data-back>← 뒤로가기</a>
+        ) : (
         <nav class="side-nav" aria-label="주요 메뉴">
           <ol>
             {nav.map((n, i) => (
@@ -65,7 +69,7 @@ const href = (id: string) => (home ? `#${id}` : `${base}/#${id}`);
                   class:list={[{ active: !home && n.id === 'projects' && section === 'projects' }]}
                   aria-current={!home && n.id === 'projects' && section === 'projects' ? 'page' : undefined}
                 >
-                  <span class="num mono">{String(i + 1).padStart(2, '0')}</span>{n.label}
+                  {n.label}
                 </a>
                 {n.id === 'projects' && section === 'projects' && (
                   <ul class="sub-nav">
@@ -82,11 +86,14 @@ const href = (id: string) => (home ? `#${id}` : `${base}/#${id}`);
             ))}
           </ol>
         </nav>
+        )}
 
-        <div class="side-foot">
-          <SocialLinks />
-          <span class="dim">업데이트 {updatedAt}</span>
-        </div>
+        {section !== 'projects' && (
+          <div class="side-foot">
+            <SocialLinks />
+            <span class="dim">업데이트 {updatedAt}</span>
+          </div>
+        )}
       </aside>
 
       <div class="content">
@@ -99,6 +106,16 @@ const href = (id: string) => (home ? `#${id}` : `${base}/#${id}`);
         </footer>
       </div>
     </div>
+
+    <script>
+      // 상세 페이지의 뒤로가기: 사이트 안에서 왔으면 이전 화면(스크롤 위치 포함)으로, 아니면 프로젝트 목록으로
+      document.querySelector<HTMLAnchorElement>('[data-back]')?.addEventListener('click', (e) => {
+        if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) {
+          e.preventDefault();
+          history.back();
+        }
+      });
+    </script>
 
     <script>
       // 지금 보고 있는 섹션을 사이드바에 표시
@@ -158,8 +175,8 @@ const href = (id: string) => (home ? `#${id}` : `${base}/#${id}`);
     padding: 40px 28px 32px; border-right: 1px solid var(--line); background: var(--bg);
   }
   .brand { display: flex; flex-direction: column; gap: 6px; }
-  .brand-name { font-family: var(--font-serif); font-weight: 600; font-size: 22px; letter-spacing: -0.02em; }
-  .brand-role { font-size: 12px; line-height: 1.6; color: var(--text-dim); }
+  .brand-name { font-family: var(--font-head); font-weight: 600; font-size: 22px; letter-spacing: -0.02em; }
+  .brand-role { font-size: 13px; line-height: 1.6; color: var(--text-dim); }
   .brand:hover .brand-name { color: var(--accent); }
 
   .side-nav ol, .side-nav ul { list-style: none; margin: 0; padding: 0; }
@@ -176,24 +193,24 @@ const href = (id: string) => (home ? `#${id}` : `${base}/#${id}`);
   .side-nav a:hover { color: var(--text); }
   .side-nav a.active { color: var(--text); font-weight: 600; }
   .side-nav a.active::before { height: 16px; }
-  .num { font-size: 11px; color: var(--text-dim); width: 16px; flex: none; font-weight: 400; }
-  .side-nav a.active .num { color: var(--accent); }
   .nav-sep { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
-  .sub-nav { margin: 2px 0 8px 42px; display: flex; flex-direction: column; border-left: 1px solid var(--line); }
+  .sub-nav { margin: 2px 0 8px 14px; display: flex; flex-direction: column; border-left: 1px solid var(--line); }
   .sub-nav a { padding: 5px 0 5px 12px; font-size: 13px; line-height: 1.5; }
   .sub-nav a::before { display: none; }
   .sub-nav a.active { color: var(--accent); font-weight: 500; }
 
   .sidebar :global(.top-social) { display: none; }
+  .back { font-size: 14px; }
   .side-foot { margin-top: auto; display: flex; flex-direction: column; gap: 12px; font-size: 13px; color: var(--text-muted); }
-  .side-foot .dim { font-size: 12px; }
+  .side-foot .dim { font-size: 13px; }
 
   .site-footer {
     display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px;
     padding-block: 40px 56px; margin-top: 64px; border-top: 1px solid var(--line);
     font-size: 13px; color: var(--text-dim);
   }
-  .site-footer a { color: var(--text-dim); }
+  .site-footer a { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: rgba(30, 58, 138, 0.35); }
+  .site-footer a:hover { text-decoration-color: var(--accent); }
 
   /* ── 태블릿·모바일: 상단 바 + 가로 스크롤 메뉴 ── */
   @media (max-width: 1023px) {
@@ -202,12 +219,13 @@ const href = (id: string) => (home ? `#${id}` : `${base}/#${id}`);
       position: sticky; top: 0; z-index: 10; height: auto; overflow: visible;
       flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px 20px;
       padding: 14px var(--gutter) 0; border-right: 0; border-bottom: 1px solid var(--line);
-      background: rgba(247, 245, 240, 0.92); backdrop-filter: blur(8px);
+      background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(8px);
     }
-    .brand-role, .side-foot, .sub-nav, .num { display: none; }
+    .brand-role, .side-foot, .sub-nav { display: none; }
     .sidebar { justify-content: space-between; }
     .sidebar :global(.top-social) { display: flex; margin-right: -12px; }
     .brand-name { font-size: 18px; }
+    .back { flex: 1 1 100%; padding: 8px 0 12px; }
     .side-nav { flex: 1 1 100%; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
     .side-nav::-webkit-scrollbar { display: none; }
     .side-nav ol { flex-direction: row; gap: 20px; width: max-content; }
