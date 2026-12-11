@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { profile, links, updatedAt, projects, projectHref } from '../lib/profile';
+import SocialLinks from '../components/SocialLinks.astro';
 
 interface Props {
   title?: string;
@@ -52,6 +53,7 @@ const href = (id: string) => (home ? `#${id}` : `${base}/#${id}`);
           <span class="brand-name">{profile.name}</span>
           <span class="brand-role">{profile.headlineKo}</span>
         </a>
+        <SocialLinks iconOnly class="top-social" />
 
         <nav class="side-nav" aria-label="주요 메뉴">
           <ol>
@@ -87,9 +89,7 @@ const href = (id: string) => (home ? `#${id}` : `${base}/#${id}`);
         </nav>
 
         <div class="side-foot">
-          {links.github && <a href={links.github}>GitHub ↗</a>}
-          {links.publicEmail && <a href={`mailto:${links.publicEmail}`}>{links.publicEmail}</a>}
-          {links.cv && <a href={links.cv}>이력서 PDF ↗</a>}
+          <SocialLinks />
           <span class="dim">업데이트 {updatedAt}</span>
         </div>
       </aside>
@@ -182,7 +182,8 @@ const href = (id: string) => (home ? `#${id}` : `${base}/#${id}`);
   .sub-nav a::before { display: none; }
   .sub-nav a.active { color: var(--accent); font-weight: 500; }
 
-  .side-foot { margin-top: auto; display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--text-muted); }
+  .sidebar :global(.top-social) { display: none; }
+  .side-foot { margin-top: auto; display: flex; flex-direction: column; gap: 12px; font-size: 13px; color: var(--text-muted); }
   .side-foot .dim { font-size: 12px; }
 
   .site-footer {
@@ -202,6 +203,8 @@ const href = (id: string) => (home ? `#${id}` : `${base}/#${id}`);
       background: rgba(247, 245, 240, 0.92); backdrop-filter: blur(8px);
     }
     .brand-role, .side-foot, .sub-nav, .num { display: none; }
+    .sidebar { justify-content: space-between; }
+    .sidebar :global(.top-social) { display: flex; margin-right: -12px; }
     .brand-name { font-size: 18px; }
     .side-nav { flex: 1 1 100%; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
     .side-nav::-webkit-scrollbar { display: none; }

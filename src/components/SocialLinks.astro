@@ -1,0 +1,61 @@
+---
+// 외부 링크 태그 (GitHub, 이메일, LinkedIn, YouTube, 이력서). profile.json의 값이 있는 것만 표시합니다.
+import { links } from '../lib/profile';
+
+interface Props { iconOnly?: boolean; class?: string }
+const { iconOnly = false, class: cls } = Astro.props;
+
+const items = [
+  links.github && { key: 'github', label: 'GitHub', href: links.github, external: true },
+  links.linkedin && { key: 'linkedin', label: 'LinkedIn', href: links.linkedin, external: true },
+  links.youtube && { key: 'youtube', label: 'YouTube', href: links.youtube, external: true },
+  links.publicEmail && { key: 'mail', label: '이메일', href: `mailto:${links.publicEmail}`, external: false },
+  links.cv && { key: 'cv', label: '이력서 PDF', href: links.cv, external: true },
+].filter(Boolean) as { key: string; label: string; href: string; external: boolean }[];
+---
+{items.length > 0 && (
+  <ul class:list={['social', { 'icon-only': iconOnly }, cls]}>
+    {items.map((it) => (
+      <li>
+        <a
+          href={it.href}
+          target={it.external ? '_blank' : undefined}
+          rel={it.external ? 'noopener noreferrer' : undefined}
+          aria-label={iconOnly ? it.label : undefined}
+          title={iconOnly ? it.label : undefined}
+        >
+          {it.key === 'github' && (
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          )}
+          {it.key === 'linkedin' && (
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M0 1.15C0 .52.52 0 1.17 0h13.66C15.48 0 16 .52 16 1.15v13.7c0 .63-.52 1.15-1.17 1.15H1.17C.52 16 0 15.48 0 14.85V1.15zm4.94 12.24V6.17H2.54v7.22h2.4zM3.74 5.18c.84 0 1.36-.55 1.36-1.25-.01-.71-.52-1.25-1.34-1.25-.82 0-1.36.54-1.36 1.25 0 .7.52 1.25 1.33 1.25h.01zm4.91 8.21V9.36c0-.22.02-.43.08-.59.17-.43.57-.88 1.23-.88.87 0 1.21.66 1.21 1.63v3.87h2.4V9.25c0-2.22-1.18-3.25-2.76-3.25-1.27 0-1.84.7-2.16 1.19v.02h-.02l.02-.02V6.17h-2.4c.03.68 0 7.22 0 7.22h2.4z"/></svg>
+          )}
+          {it.key === 'youtube' && (
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M15.67 4.13a2 2 0 00-1.41-1.42C13.02 2.4 8 2.4 8 2.4s-5.02 0-6.26.31A2 2 0 00.33 4.13 21 21 0 000 8c0 1.3.11 2.6.33 3.87a2 2 0 001.41 1.42c1.24.31 6.26.31 6.26.31s5.02 0 6.26-.31a2 2 0 001.41-1.42c.22-1.27.33-2.57.33-3.87 0-1.3-.11-2.6-.33-3.87zM6.4 10.4V5.6L10.56 8 6.4 10.4z"/></svg>
+          )}
+          {it.key === 'mail' && (
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.3" d="M1.5 3.5h13v9h-13zM1.8 3.8 8 8.6l6.2-4.8"/></svg>
+          )}
+          {it.key === 'cv' && (
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.3" d="M3.5 1.5h6l3 3v10h-9zM9.5 1.5v3h3M5.5 8.5h5M5.5 11h5"/></svg>
+          )}
+          {!iconOnly && <span>{it.label}</span>}
+        </a>
+      </li>
+    ))}
+  </ul>
+)}
+
+<style>
+  .social { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .social a {
+    display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 12px 0 10px;
+    border: 1px solid var(--line); background: var(--surface); font-size: 13px; font-weight: 500; color: var(--text-body);
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .social a:hover { color: var(--accent); border-color: currentColor; }
+  .social svg { width: 15px; height: 15px; flex: none; }
+  .icon-only { gap: 4px; }
+  .icon-only a { width: 44px; height: 44px; padding: 0; justify-content: center; border: 0; background: transparent; }
+  .icon-only svg { width: 19px; height: 19px; }
+</style>

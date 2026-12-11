@@ -41,13 +41,6 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
         <p class="headline accent">{profile.headlineKo}</p>
         <p class="tagline">{profile.taglineKo}</p>
         <p class="summary">{profile.summaryKo}</p>
-        <div class="links">
-          {links.github && <a class="underline" href={links.github}>GitHub</a>}
-          {links.publicEmail && <a class="underline" href={`mailto:${links.publicEmail}`}>{links.publicEmail}</a>}
-          {links.linkedin && <a class="underline" href={links.linkedin}>LinkedIn</a>}
-          {links.youtube && <a class="underline" href={links.youtube}>YouTube</a>}
-          {links.cv && <a class="underline" href={links.cv}>이력서 PDF</a>}
-        </div>
       </div>
     </div>
 
@@ -261,9 +254,10 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
     .hero-main { display: grid; grid-template-columns: clamp(240px, 26%, 300px) minmax(0, 1fr); gap: 56px; align-items: stretch; }
     .hero-main :global(.hero-photo) { width: 100% !important; height: 100%; aspect-ratio: auto; min-height: 300px; }
   }
-  /* 이름 글자 윗선을 사진 윗선에 맞춤 (지원 브라우저) */
+  /* 이름 글자 윗선·마지막 줄 글자 아랫선을 사진 위·아래에 맞춤 (지원 브라우저) */
   @supports (text-box: trim-start cap alphabetic) {
     h1 { text-box: trim-start cap alphabetic; }
+    .hero-text > :last-child { text-box: trim-end cap alphabetic; }
   }
   .name-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; }
   h1 { font-size: 52px; line-height: 1.1; }
@@ -271,7 +265,6 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
   .headline { font-weight: 500; }
   .tagline { font-family: var(--font-serif); font-size: 30px; line-height: 1.45; font-weight: 500; letter-spacing: -0.02em; }
   .summary { line-height: 1.85; color: var(--text-body); max-width: 640px; }
-  .links { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; }
   .now { position: relative; margin-top: 56px; display: flex; flex-wrap: wrap; gap: 10px 32px; align-items: baseline; padding: 20px 24px; font-size: 15px; color: var(--text-body); }
   .now-label { font-size: 13px; font-weight: 600; }
 
