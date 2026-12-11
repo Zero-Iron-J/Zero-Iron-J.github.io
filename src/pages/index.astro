@@ -194,23 +194,24 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
       </div>
     </section>
 
-    <!-- 걸어온 길 -->
-    <section id="path" class="split reveal">
-      <div class="split-title">
+    <!-- 걸어온 길: 이력서 본문과 분리된 덧붙임 (조금 더 알고 싶은 분을 위해) -->
+    <section id="path" class="journey reveal">
+      <header class="journey-head">
+        <span class="eyebrow mono">덧붙여, 조금 더</span>
         <h2>걸어온 길</h2>
-        <p class="dim side-note">가르치며 쌓은 AI·하드웨어 경험에서<br />데이터, 로보틱스로</p>
-      </div>
-      <div class="split-body">
+        <p class="dim">가르치며 쌓은 AI·하드웨어 경험에서 데이터, 로보틱스로</p>
+      </header>
+      <ol class="journey-line">
         {path.map((p) => (
-          <div class:list={['row', { 'is-now': p.now }]}>
-            <span class="row-date">{p.year || '\u00a0'}</span>
-            <div class="row-body">
-              <a class="row-title" href={p.href}>{p.title}</a>
-              <p class="row-meta">{p.text}</p>
-            </div>
-          </div>
+          <li class:list={['step', { 'is-now': p.now }]}>
+            <span class="step-dot" aria-hidden="true"></span>
+            <span class="step-year mono">{p.year || '\u00a0'}</span>
+            <a class="step-title" href={p.href}>{p.title}</a>
+            <p class="step-text">{p.text}</p>
+            {p.now && <span class="step-now mono">지금</span>}
+          </li>
         ))}
-      </div>
+      </ol>
     </section>
   </div>
 </Base>
@@ -261,7 +262,30 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
   .related-arrow { transition: transform 0.2s; }
   .related:hover .related-title { border-color: currentColor; }
   .related:hover .related-arrow { transform: translateX(3px); }
-  .row.is-now .row-date, .row.is-now .row-title { color: var(--accent); }
+  /* 걸어온 길: 본문과 분리된 덧붙임 영역 */
+  .journey { margin-top: calc(var(--block-gap) * 0.4); padding: 48px 44px 44px; background: var(--surface-muted); border-top: 1px solid var(--line-strong); }
+  .journey-head { display: flex; flex-direction: column; gap: 6px; margin-bottom: 40px; }
+  .eyebrow { font-size: 12px; color: var(--accent); letter-spacing: 0.02em; }
+  .journey-head h2 { font-size: 26px; }
+  .journey-head .dim { font-size: 14px; }
+  .journey-line { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px; position: relative; }
+  .journey-line::before { content: ''; position: absolute; left: 0; right: 0; top: 5px; height: 1px; background: #cfc8bc; }
+  .step { position: relative; display: flex; flex-direction: column; gap: 6px; padding-top: 28px; }
+  .step-dot { position: absolute; top: 0; left: 0; width: 11px; height: 11px; border-radius: 50%; background: var(--bg); border: 1px solid #a69d90; }
+  .step-year { font-size: 13px; color: var(--text-dim); }
+  .step-title { font-size: 16px; font-weight: 600; line-height: 1.5; color: var(--text); }
+  .step-title:hover { color: var(--accent); }
+  .step-text { font-size: 14px; line-height: 1.7; color: var(--text-muted); text-wrap: pretty; }
+  .step.is-now .step-dot { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 4px rgba(158, 79, 30, 0.15); }
+  .step.is-now .step-year, .step.is-now .step-title { color: var(--accent); }
+  .step-now { align-self: flex-start; margin-top: 4px; font-size: 11px; color: var(--accent); border: 1px solid currentColor; padding: 1px 8px; }
+  @media (max-width: 1100px) {
+    .journey { padding: 36px 28px; }
+    .journey-line { grid-template-columns: 1fr; gap: 24px; }
+    .journey-line::before { left: 5px; right: auto; top: 6px; bottom: 6px; width: 1px; height: auto; }
+    .step { padding-top: 0; padding-left: 32px; }
+  }
+  @media (max-width: 640px) { .journey { padding: 32px 22px; margin-inline: calc(var(--gutter) * -1); } }
   /* 학력: 디자인은 그대로, 위아래 간격만 줄여 경력과 붙임 */
   .blocks > .compact:first-child { margin-top: calc(var(--block-gap) * -0.35); }
   /* 줄 안쪽 여백은 다른 섹션과 같게 두어 제목·항목 정렬을 맞추고, 바깥 간격만 줄임 */
