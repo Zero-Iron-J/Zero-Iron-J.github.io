@@ -1,0 +1,33 @@
+---
+// 경력·강의 항목 옆에 붙는 증빙 링크 목록
+import type { Source } from '../lib/evidence';
+interface Props { sources: Source[]; compact?: boolean }
+const { sources, compact = false } = Astro.props;
+---
+{sources.length > 0 && (
+  <ul class:list={['evidence', { compact }]} aria-label="증빙 자료">
+    {sources.map((s) => (
+      <li>
+        <a href={s.url} target="_blank" rel="noopener noreferrer" title={s.scope}>
+          <span class:list={['badge', s.level]}>{s.levelLabel}</span>
+          <span class="src">{s.publisher} · {s.title}</span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+)}
+
+<style>
+  .evidence { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .evidence li { min-width: 0; }
+  .evidence a { display: inline-flex; max-width: 100%; align-items: baseline; gap: 8px; font-size: 13px; line-height: 1.5; color: var(--text-muted); }
+  .evidence a:hover { color: var(--accent); }
+  .evidence a:hover .src { text-decoration: underline; text-underline-offset: 3px; }
+  .badge { flex: none; font-size: 11px; font-weight: 600; padding: 1px 7px; border: 1px solid currentColor; letter-spacing: 0.02em; }
+  .badge.direct { color: var(--accent-2); }
+  .badge.context { color: var(--text-dim); }
+  .arrow { font-size: 12px; }
+  .src { min-width: 0; }
+  .compact .src { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+</style>

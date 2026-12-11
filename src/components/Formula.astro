@@ -1,0 +1,14 @@
+---
+// MPC 비용함수와 제약식
+---
+<div class="formula card" role="math" aria-label="J를 최소화: 목표 오차와 입력 크기의 가중합, 제약: 선형 상태 방정식과 로봇 간 최소 거리">
+  <div>min<sub>u</sub>&nbsp; J = Σ<sub>k=0..N−1</sub> ( ‖x<sub>k</sub> − x<sub>ref</sub>‖²<sub>Q</sub> + ‖u<sub>k</sub>‖²<sub>R</sub> ) + ‖x<sub>N</sub> − x<sub>ref</sub>‖²<sub>P</sub></div>
+  <div class="st">제약&nbsp; x<sub>k+1</sub> = A x<sub>k</sub> + B u<sub>k</sub>, &nbsp; ‖p<sub>i</sub> − p<sub>j</sub>‖ ≥ d<sub>safe</sub></div>
+</div>
+
+<style>
+  .formula { overflow-x: auto; padding: 24px 28px; font-family: var(--font-serif); font-size: 21px; line-height: 2; white-space: nowrap; }
+  sub { font-size: 0.6em; }
+  .st { color: var(--text-muted); font-size: 19px; }
+  @media (max-width: 640px) { .formula { font-size: 17px; padding: 18px; } .st { font-size: 15px; } }
+</style>

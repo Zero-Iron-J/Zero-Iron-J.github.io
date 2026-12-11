@@ -1,0 +1,154 @@
+---
+import { getEntry, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { projects, projectHref } from '../../lib/profile';
+
+export function getStaticPaths() {
+  return projects.map((p, i) => ({
+    params: { id: p.id },
+    props: { project: p, next: projects[(i + 1) % projects.length] },
+  }));
+}
+
+const { project: p, next } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const entry = await getEntry('projects', p.id);
+const Content = entry ? (await render(entry)).Content : null;
+const extra = entry?.data ?? { next: [], log: [] };
+const log = [...extra.log].reverse(); // 최신이 위로
+const video = p.media?.demoVideo;
+const fmt = (m: any) => `${m.approximate ? '약 ' : ''}${m.value.toLocaleString('ko-KR')} ${m.unit}`;
+
+const columns = [
+  { label: '01 · 한 일', items: p.contributions ?? [] },
+  { label: '02 · 확인한 것', items: p.results ?? [] },
+].filter((c) => c.items.length > 0);
+const openItems = [p.limitations, ...extra.next].filter(Boolean);
+const repoLinks = Object.entries(p.links ?? {}).filter(([, v]) => v);
+const LINK_KO: Record<string, string> = { repository: '코드 저장소', report: '보고서', detail: '자세히' };
+---
+<Base title={p.titleKo} description={p.summary} back>
+  <section class="container intro">
+    <div class="meta">
+      <span>{p.categoryKo}</span>
+      {p.periodText && <span>{p.periodText}</span>}
+      <span class:list={[{ accent: p.status.live }]}>● {p.status.label}</span>
+    </div>
+    <h1>{p.titleKo}</h1>
+    <span class="dim en">{p.title}</span>
+    <p class="lead">{p.summary}</p>
+    {p.objective && <p class="objective"><span class="accent">목표</span>{p.objective}</p>}
+    {repoLinks.length > 0 && (
+      <div class="links">{repoLinks.map(([k, v]) => <a class="underline" href={v as string}>{LINK_KO[k] ?? k} ↗</a>)}</div>
+    )}
+  </section>
+
+  {video && (
+    <section class="container"><video class="card video" src={video} controls muted playsinline poster={p.media?.thumbnail ?? undefined}></video></section>
+  )}
+
+  {Content && (
+    <section class="container prose reveal"><Content /></section>
+  )}
+
+  {p.metrics.length > 0 && (
+    <section class="container block reveal">
+      <div class="metrics">
+        {p.metrics.map((m: any) => <div class="card metric"><div class="metric-value">{fmt(m)}</div><div class="dim">{m.label}</div></div>)}
+      </div>
+    </section>
+  )}
+
+  {(columns.length > 0 || openItems.length > 0) && (
+    <section class="container block reveal">
+      <div class="cols">
+        {columns.map((c) => (
+          <div class="card col">
+            <span class="col-label dim">{c.label}</span>
+            {c.items.map((t: string) => <p>{t}</p>)}
+          </div>
+        ))}
+        {openItems.length > 0 && (
+          <div class="card col open">
+            <span class="col-label accent">{String(columns.length + 1).padStart(2, '0')} · 남은 과제</span>
+            {openItems.map((t: string) => <p>{t}</p>)}
+          </div>
+        )}
+      </div>
+    </section>
+  )}
+
+  {log.length > 0 && (
+    <section class="container block split reveal">
+      <div class="split-title">
+        <h2>실험 기록</h2>
+        <p class="dim log-hint">실험할 때마다 한 줄씩 쌓입니다.</p>
+      </div>
+      <div class="split-body">
+        {log.map((l, i) => (
+          <div class="row">
+            <span class:list={['row-date', { accent: i === 0 }]}>{l.date ?? (i === 0 ? '최근' : '')}</span>
+            <div class="row-body">
+              <span class="log-title">{l.title}</span>
+              {l.body && <span class="row-text">{l.body}</span>}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <section class="container block split reveal">
+    <h2 class="split-title">사용 기술</h2>
+    <div class="split-body stack-tags">
+      {p.technologies.map((t: string) => <span class="card">{t}</span>)}
+    </div>
+  </section>
+
+  {next && next.id !== p.id && (
+    <section class="container block">
+      <a class="next" href={base + projectHref(next.id)}>
+        <span class="dim">다음 프로젝트</span>
+        <span class="next-title">{next.titleKo} →</span>
+      </a>
+    </section>
+  )}
+</Base>
+
+<style>
+  .intro { padding-block: 80px 48px; display: flex; flex-direction: column; gap: 18px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 14px; color: var(--text-dim); }
+  .meta .accent { font-weight: 500; }
+  h1 { font-size: clamp(34px, 5vw, 56px); line-height: 1.25; }
+  .en { font-size: 16px; margin-top: -6px; }
+  .lead { margin-top: 6px; font-size: 17px; line-height: 1.85; color: var(--text-body); max-width: 720px; }
+  .objective { display: flex; gap: 14px; font-size: 15px; color: var(--text-body); }
+  .objective .accent { font-weight: 600; flex: none; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; }
+  .video { display: block; width: 100%; }
+
+  .prose { display: flex; flex-direction: column; gap: 18px; }
+  .prose :global(h2) { font-size: 26px; margin-top: 64px; }
+  .prose :global(p) { font-size: 15px; line-height: 1.85; color: var(--text-body); max-width: 760px; }
+  .prose :global(ul) { font-size: 15px; line-height: 1.85; color: var(--text-body); padding-left: 20px; margin: 0; }
+
+  .block { padding-top: 80px; }
+  .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 16px; }
+  .metric { padding: 22px 24px; font-size: 13px; }
+  .metric-value { font-family: var(--font-serif); font-weight: 600; font-size: 24px; margin-bottom: 4px; }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 20px; }
+  .col { padding: 32px; display: flex; flex-direction: column; gap: 14px; }
+  .col p { font-size: 15px; line-height: 1.75; }
+  .col-label { font-size: 13px; font-weight: 600; }
+  .open { border-top: 3px solid var(--accent); }
+
+  .split-title h2 { font-size: 26px; }
+  .log-hint { font-size: 14px; margin-top: 10px; }
+  .log-title { font-size: 16px; font-weight: 600; }
+  .stack-tags { display: flex; flex-wrap: wrap; gap: 8px; align-content: flex-start; font-family: var(--font-mono); font-size: 13px; color: var(--text-body); }
+  .stack-tags span { padding: 8px 14px; }
+
+  .next { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 16px; padding-block: 32px; border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line); }
+  .next span:first-child { font-size: 14px; }
+  .next-title { font-family: var(--font-serif); font-weight: 600; font-size: 26px; }
+</style>

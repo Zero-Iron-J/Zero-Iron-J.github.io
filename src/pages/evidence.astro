@@ -1,0 +1,75 @@
+---
+import Base from '../layouts/Base.astro';
+import EvidenceLinks from '../components/EvidenceLinks.astro';
+import { records, bioListed, levels, levelHelp, checkedAt, sources, directCount } from '../lib/evidence';
+
+const all = Object.values(sources);
+const groups = [...records, { id: 'bio', title: '강사 약력', claim: bioListed.note, sourceList: bioListed.sourceList }];
+---
+<Base title="증빙 자료" description="경력과 강의 이력을 확인할 수 있는 공식 자료 링크 모음">
+  <section class="container intro">
+    <h1>증빙 자료</h1>
+    <p class="lead">이 사이트에 적은 강의·발표 이력은 외부 기관의 공식 자료로 확인할 수 있습니다. 원문을 다시 올리지 않고, 각 기관의 페이지로 직접 연결합니다.</p>
+    <div class="stats">
+      <div><span class="num">{all.length}</span><span class="dim">공식 자료</span></div>
+      <div><span class="num">{directCount}</span><span class="dim">실명 확인</span></div>
+      <div><span class="num">{checkedAt}</span><span class="dim">링크 확인일</span></div>
+    </div>
+    <dl class="legend">
+      {Object.entries(levels).map(([k, label]) => (
+        <div><dt class:list={['badge', k]}>{label}</dt><dd>{levelHelp[k]}</dd></div>
+      ))}
+    </dl>
+  </section>
+
+  <section class="container list">
+    {groups.map((g: any) => (
+      <article class="group reveal">
+        <h2>{g.title}</h2>
+        {g.claim && <p class="claim">확인 범위 — {g.claim}</p>}
+        <ul>
+          {g.sourceList.map((s: any) => (
+            <li class="card src">
+              <div class="src-top">
+                <span class:list={['badge', s.level]}>{s.levelLabel}</span>
+                <span class="dim">{s.publisher}{s.date && ` · ${s.date.replaceAll('-', '.')}`}</span>
+              </div>
+              <a class="src-title" href={s.url} target="_blank" rel="noopener noreferrer">{s.title} ↗</a>
+              <p class="dim scope">{s.scope}</p>
+            </li>
+          ))}
+        </ul>
+      </article>
+    ))}
+  </section>
+
+  <section class="container note">
+    <p class="dim">재직 이력, 자격증, 학위는 원본 증명서로 제출할 수 있습니다. 확인 중인 항목은 확인되는 대로 추가합니다.</p>
+  </section>
+</Base>
+
+<style>
+  .intro { padding-block: 80px 40px; display: flex; flex-direction: column; gap: 22px; }
+  h1 { font-size: clamp(34px, 5vw, 48px); }
+  .lead { font-size: 17px; line-height: 1.85; color: var(--text-body); max-width: 720px; }
+  .stats { display: flex; flex-wrap: wrap; gap: 16px 48px; padding: 20px 0; border-block: 1px solid var(--line); }
+  .stats div { display: flex; flex-direction: column; gap: 2px; }
+  .num { font-family: var(--font-serif); font-weight: 600; font-size: 28px; }
+  .stats .dim { font-size: 13px; }
+  .legend { margin: 0; display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+  .legend div { display: flex; gap: 12px; align-items: baseline; }
+  .legend dd { margin: 0; color: var(--text-body); }
+  .badge { flex: none; font-size: 11px; font-weight: 600; padding: 1px 7px; border: 1px solid currentColor; }
+  .badge.direct { color: var(--accent-2); }
+  .badge.context { color: var(--text-dim); }
+
+  .list { display: flex; flex-direction: column; gap: 48px; padding-top: 24px; }
+  .group h2 { font-size: 22px; line-height: 1.4; }
+  .claim { font-size: 14px; color: var(--text-muted); margin-top: 6px; }
+  .group ul { list-style: none; padding: 0; margin: 16px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 12px; }
+  .src { padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; }
+  .src-top { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; font-size: 13px; }
+  .src-title { font-weight: 600; font-size: 15px; line-height: 1.5; }
+  .scope { font-size: 13px; line-height: 1.65; }
+  .note { padding-top: 56px; font-size: 14px; }
+</style>

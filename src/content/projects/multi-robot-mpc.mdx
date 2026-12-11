@@ -1,0 +1,22 @@
+---
+# 남은 과제 아래에 표시할 다음 계획 (확정되면 채우기)
+next: []
+# 실험 기록: 위에서부터 오래된 순. date(YYYY.MM.DD)는 확인되면 추가
+log:
+  - title: MuJoCo MPC 기본 예제
+    body: 예측 구간 N과 시간 간격 Δt가 추종 성능에 주는 영향 확인.
+  - title: Isaac Sim 개별 집기 예제 실행
+    body: 다중 로봇에 앞서 단일 로봇 기준 동작을 먼저 확보.
+  - title: 다중 로봇 PoC — 명령 불연속성 발견
+    body: 제어 주기마다 해가 튀면서 명령이 끊기는 현상과 연산 지연을 관찰.
+---
+import HorizonFigure from '../../components/HorizonFigure.astro';
+import Formula from '../../components/Formula.astro';
+
+<HorizonFigure />
+
+## 문제 정의
+
+<Formula />
+
+상태공간 모델 위에서 목표와의 오차와 제어 입력의 크기를 함께 줄이고, 로봇 사이의 최소 거리를 제약 조건으로 둡니다. 최적화 문제는 OSQP로, GPU 궤적 최적화는 cuRobo로 실험했습니다.
