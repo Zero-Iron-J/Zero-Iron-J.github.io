@@ -9,10 +9,11 @@
     "context": "과정·행사 자체의 공식 자료입니다. 개인 역할을 증명하지는 않습니다."
   },
   "courseTotals": {
-    "courses": 2,
-    "lessons": 57,
-    "videoHours": 26,
-    "note": "담당 강사로 명시된 온라인 강좌 2개 합계 (공동 강사진 과정 제외)"
+    "courses": 3,
+    "lessons": 93,
+    "note": "본인이 강의를 녹화한 유비온 온라인 강좌 3개 합계: 파이썬 27강 + FastAPI 30강 + 자율주행 36강",
+    "students": 4639,
+    "studentsNote": "고용24 전체회차 총 수강 인원 기준 (2026-12-11): 파이썬 전문가 1486명 + AI자율주행차 2618명 + FastAPI 535명"
   },
   "sources": {
     "etri": {
@@ -121,7 +122,7 @@
       "level": "context",
       "date": "2026-09-22",
       "checkedAt": "2026-12-11",
-      "scope": "정부지원 훈련 운영 기록: 제49회차 수강확정 68명, 과정 만족도 4.4/5"
+      "scope": "정부지원 훈련 운영 기록: 전체회차 총 수강 인원 535명, 평균 만족도 4.4/5 (평가 44명 중 40명 추천)"
     },
     "fastapi_work24_39": {
       "publisher": "고용24",
@@ -158,18 +159,171 @@
       "date": "2020-08-18",
       "checkedAt": "2026-12-11",
       "scope": "기본편(파이썬과 딥러닝) 8월 10~14일 종강, 프로젝트편 19일부터 3일간 (강사 이름 없음)"
+    },
+    "fastapi_work24_1": {
+      "publisher": "고용24",
+      "title": "FastAPI 훈련과정 상세 — 제1회차",
+      "url": "https://www.work24.go.kr/hr/a/a/3100/selectTracseDetl.do?crseTracseSe=C0105&tracseId=AIG20250000539914&tracseTme=1&trainstCstmrId=500020053385",
+      "level": "context",
+      "date": "2025-10-18",
+      "checkedAt": "2026-12-11",
+      "scope": "정부지원 훈련 운영 기록: 제1회차 훈련기간 2025-10-18 ~ 2025-11-17"
+    },
+    "autocar_notice": {
+      "publisher": "와우내일배움카드",
+      "title": "[안내] AI 자율주행자동차 수강 전 참고사항",
+      "url": "https://m.hrd.wowpass.com/Wanaeca/HelpDesk/Notice/View?Bid=3357902",
+      "level": "context",
+      "date": "2022-03-28",
+      "checkedAt": "2026-12-11",
+      "scope": "과정 수강 안내 공지 (2022.03.28 게시)"
+    },
+    "python_notice": {
+      "publisher": "와우내일배움카드",
+      "title": "[안내] K-디지털 기초역량훈련 일부 과정 모집 중단 안내",
+      "url": "https://m.hrd.wowpass.com/Wanaeca/HelpDesk/Notice/View?Bid=3431270",
+      "level": "context",
+      "date": "2024-03-08",
+      "checkedAt": "2026-12-11",
+      "scope": "콘텐츠 재승인으로 모집 일시 중단 대상에 이 과정이 포함 (2024.03 이전부터 운영)"
+    },
+    "keris_202108": {
+      "publisher": "한국인공지능아카데미",
+      "title": "[KERIS 한국교육학술정보원] 파이썬 (기초/심화), 시나리오 챗봇, 딥러닝 이미지처리, 딥러닝 자연어처리, 딥러닝 챗봇 교육완료 보고",
+      "url": "https://www.ai-academy.ai/post/202108-keris",
+      "level": "context",
+      "date": "2021-11-10",
+      "checkedAt": "2026-12-11",
+      "scope": "교육 기간 2021.08.21~09.04와 과정 구성(딥러닝 이미지처리 포함). 강사 이름 없음"
+    },
+    "python_work24": {
+      "publisher": "고용24",
+      "title": "프로젝트를 활용한 2주 완성 파이썬 전문가 (훈련과정 상세 · 훈련성과)",
+      "url": "https://www.work24.go.kr/hr/a/a/3100/selectTracseDetl.do?tracseId=AIG20230000413005&tracseTme=1&crseTracseSe=C0105&trainstCstmrId=500020053385",
+      "level": "context",
+      "date": null,
+      "checkedAt": "2026-12-11",
+      "scope": "정부지원 훈련 운영 기록: 1회차 2023-04-01 시작, 전체회차 총 수강 인원 1486명, 평균 만족도 4.2/5 (평가 1240명 중 1128명 추천)"
+    },
+    "autocar_work24": {
+      "publisher": "고용24",
+      "title": "코딩으로 손쉬운 AI자율주행차 만들기 (훈련과정 상세)",
+      "url": "https://www.work24.go.kr/hr/a/a/3100/selectTracseDetl.do?tracseId=AIG20240000459506&tracseTme=1&crseTracseSe=C0105&trainstCstmrId=500020053385",
+      "level": "context",
+      "date": null,
+      "checkedAt": "2026-12-11",
+      "scope": "정부지원 훈련 운영 기록: 1회차 2024-05-11 시작, 전체회차 총 수강 인원 2618명, 평균 만족도 4.3/5 (평가 1774명 중 1684명 추천)"
+    },
+    "fastapi_stats": {
+      "publisher": "고용24",
+      "title": "비전공자를 위한 FastAPI 백엔드 서버 기초 훈련성과 (만족도 및 취업률)",
+      "url": "https://www.work24.go.kr/hr/a/a/3300/selectStdgEmrt.do?tracseId=AIG20250000539914&tracseTme=26&trainstCstmrId=500020053385",
+      "level": "context",
+      "date": null,
+      "checkedAt": "2026-12-11",
+      "scope": "정부지원 훈련 성과 기록: 전체회차 총 수강 인원 535명, 평균 만족도 4.4/5 (평가 44명 중 40명 추천)"
+    },
+    "python_stats": {
+      "publisher": "고용24",
+      "title": "프로젝트를 활용한 2주 완성 파이썬 전문가 훈련성과 (만족도 및 취업률)",
+      "url": "https://www.work24.go.kr/hr/a/a/3300/selectStdgEmrt.do?tracseId=AIG20230000413005&tracseTme=1&trainstCstmrId=500020053385",
+      "level": "context",
+      "date": null,
+      "checkedAt": "2026-12-11",
+      "scope": "정부지원 훈련 성과 기록: 전체회차 총 수강 인원 1486명, 평균 만족도 4.2/5 (평가 1240명 중 1128명 추천)"
+    },
+    "autocar_stats": {
+      "publisher": "고용24",
+      "title": "코딩으로 손쉬운 AI자율주행차 만들기 훈련성과 (만족도 및 취업률)",
+      "url": "https://www.work24.go.kr/hr/a/a/3300/selectStdgEmrt.do?tracseId=AIG20240000459506&tracseTme=1&trainstCstmrId=500020053385",
+      "level": "context",
+      "date": null,
+      "checkedAt": "2026-12-11",
+      "scope": "정부지원 훈련 성과 기록: 전체회차 총 수강 인원 2618명, 평균 만족도 4.3/5 (평가 1774명 중 1684명 추천)"
     }
   },
   "records": [
+    {
+      "id": "alpaco-pohang",
+      "group": "talk",
+      "year": "2024",
+      "date": "2024-10",
+      "title": "생성형 AI를 활용한 개인화 학습·진로 추천 시스템 개발",
+      "organization": "포항고등학교 × 알파코 · 온·오프라인",
+      "role": "강사",
+      "claim": "알파코 발급 강의경력증명서 보유 (공개 링크 없음)",
+      "facts": [
+        "2024.10.08–11.07 · 15시간"
+      ],
+      "tags": [
+        "생성형 AI"
+      ],
+      "sources": [],
+      "proof": "강의경력증명서 보유"
+    },
+    {
+      "id": "alpaco-daewon",
+      "group": "talk",
+      "year": "2024",
+      "date": "2024-08",
+      "title": "텍스트 데이터를 활용한 AI 편향성 분석·시각화 프로젝트",
+      "organization": "대원여자고등학교 × 알파코 · 온·오프라인",
+      "role": "강사",
+      "claim": "알파코 발급 강의경력증명서 보유 (공개 링크 없음)",
+      "facts": [
+        "2024.08.23–11.06 · 13시간"
+      ],
+      "tags": [
+        "데이터 분석"
+      ],
+      "sources": [],
+      "proof": "강의경력증명서 보유"
+    },
+    {
+      "id": "alpaco-r",
+      "group": "course",
+      "year": "2021",
+      "date": "2021-09",
+      "title": "R 기초 과정",
+      "organization": "알파코",
+      "role": "교안 개발·촬영",
+      "claim": "알파코 콘텐츠 개발 계약서 보유 (공개 링크 없음)",
+      "facts": [
+        "2021.08.31–09.10 교안 개발·촬영·평가문항 개발"
+      ],
+      "tags": [
+        "R"
+      ],
+      "sources": [],
+      "proof": "콘텐츠 개발 계약서 보유"
+    },
+    {
+      "id": "keris-course",
+      "group": "talk",
+      "year": "2021",
+      "date": "2021-08",
+      "title": "KERIS 딥러닝 이미지처리 교육",
+      "subtitle": "CNN으로 코로나 탐지 실습",
+      "organization": "한국교육학술정보원(KERIS) × 한국인공지능아카데미 · 온라인",
+      "role": "강사",
+      "claim": "본인 진술 · 기관 교육 기록(강사 이름 없음)",
+      "tags": [
+        "CNN",
+        "컴퓨터 비전"
+      ],
+      "sources": [
+        "keris_202108"
+      ]
+    },
     {
       "id": "etri-talk",
       "group": "talk",
       "year": "2020",
       "date": "2020-10-28",
-      "title": "2020 ETRI 오픈 API 활용사례 세미나 발표",
+      "title": "2020 ETRI 오픈 API 활용사례 세미나",
       "subtitle": "음성인식 API를 활용한 유아용 질의응답 비서 구현실습",
       "organization": "한국인공지능아카데미 · 온라인(Zoom)",
-      "role": "발표자",
+      "role": "연사",
       "claim": "행사 공지에 발표자로 등재",
       "tags": [
         "음성인식 API",
@@ -212,11 +366,12 @@
       "title": "코딩활용, 왕초보도 만드는 AI 자율주행자동차",
       "subtitle": "라즈베리파이 자율주행 자동차를 직접 만들고 CNN으로 주행을 학습시키는 실습 과정",
       "organization": "유비온 · K-디지털 기초역량훈련",
-      "role": "공동 강사진",
-      "claim": "공동 강사진으로 등재 · 개인 담당 차시는 확인 중",
+      "role": "강의 녹화",
+      "claim": "공식 자료에 공동 강사진으로 등재 · 강의 녹화는 본인 진술",
       "facts": [
         "과정 전체 36강",
-        "2022년 3월 과정 안내 자료"
+        "2022년 3월 과정 안내 자료",
+        "고용24 「코딩으로 손쉬운 AI자율주행차 만들기」 전체회차 총 수강 인원 2618명 · 평균 만족도 4.3/5"
       ],
       "tags": [
         "Raspberry Pi",
@@ -229,11 +384,15 @@
         "CNN"
       ],
       "sources": [
+        "autocar_stats",
         "autocar",
+        "autocar_notice",
         "autocar_brochure",
         "autocar_pdf",
-        "autocar_video"
-      ]
+        "autocar_video",
+        "autocar_work24"
+      ],
+      "date": "2022-03"
     },
     {
       "id": "fastapi-course",
@@ -244,8 +403,8 @@
       "role": "담당 강사",
       "claim": "강좌 페이지에 담당 강사로 명시",
       "facts": [
-        "30강 · 강의 영상 약 17시간",
-        "고용24 제49회차(2026.09–10): 수강확정 68명 · 과정 만족도 4.4/5"
+        "30강",
+        "고용24 전체회차 총 수강 인원 535명 · 평균 만족도 4.4/5"
       ],
       "tags": [
         "FastAPI",
@@ -254,11 +413,14 @@
         "AWS"
       ],
       "sources": [
+        "fastapi_stats",
         "fastapi",
         "fastapi_hrd",
         "fastapi_work24",
-        "fastapi_work24_39"
-      ]
+        "fastapi_work24_39",
+        "fastapi_work24_1"
+      ],
+      "date": "2025-10"
     },
     {
       "id": "python-course",
@@ -269,16 +431,22 @@
       "role": "담당 강사",
       "claim": "강좌 페이지에 담당 강사로 명시",
       "facts": [
-        "27강 · 강의 영상 약 9시간"
+        "27강",
+        "고용24 전체회차 총 수강 인원 1486명 · 평균 만족도 4.2/5"
       ],
       "tags": [
         "Python"
       ],
       "sources": [
+        "python_stats",
         "python",
         "python_hrd",
-        "python_brochure"
-      ]
+        "python_brochure",
+        "python_notice",
+        "python_work24"
+      ],
+      "date": "2023-04",
+      "year": "2023"
     }
   ],
   "bioListed": {
@@ -291,7 +459,7 @@
       "한국인공지능아카데미 — 파이썬 및 딥러닝 프로젝트 강의",
       "알파코 × 대원여고·포항고 — AI를 활용한 시스템 개발 온·오프라인 강의",
       "알파코 — R 프로그래밍 및 데이터 분석 강의",
-      "한국표준과학연구원(KRISS) — 시각 인공지능 강의",
+      "한국교육학술정보원(KERIS) — 시각 인공지능 강의 (약력에는 KRISS로 잘못 기재)",
       "유비온 — K-디지털 기초역량훈련 Python·데이터 분석·아두이노·라즈베리파이 키트 SME 및 콘텐츠 제작"
     ]
   }

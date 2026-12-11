@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import ProjectList from '../components/ProjectList.astro';
 import EvidenceLinks from '../components/EvidenceLinks.astro';
 import ProfilePhoto from '../components/ProfilePhoto.astro';
-import { talks, courses, bioListed, courseTotals, checkedAt } from '../lib/evidence';
+import { talks, courses, courseTotals, checkedAt } from '../lib/evidence';
 import {
   profile, links, projects, experience, training, teaching, education,
   certifications, languages, awards, notes, ym, period, projectHref,
@@ -11,32 +11,20 @@ import {
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const featured = projects.filter((p) => p.featured);
+// 강의 · 세미나: 강좌와 세미나를 한 목록으로, 확인된 날짜(date, 없으면 year) 기준 최신순. 날짜가 없는 항목은 맨 아래
+const teachingList = [...courses, ...talks].sort((a, b) => (b.date ?? b.year ?? '').localeCompare(a.date ?? a.year ?? ''));
 const projectById = (id: string) => projects.find((p) => p.id === id);
-// 걸어온 길: 강의 이력 중 숫자·기관으로 바로 읽히는 순간만 골라 연혁으로. 모든 값은 아래 강의·발표의 증빙과 같음
+// 강의 하이라이트: 가장 굵직한 네 순간을 시간 흐름대로. 모든 값은 아래 강의 · 세미나와 강사 약력의 증빙과 같음
 const path = [
-  { year: '2020.10', big: 'ETRI', title: '오픈 API 활용사례 세미나 발표', text: '음성인식 API로 만든 유아용 질의응답 비서' },
-  { year: '강사 약력', big: 'KRISS', title: '시각 인공지능 강의', text: '한국표준과학연구원' },
-  { year: '온라인 강좌', big: `${courseTotals.lessons}강`, title: '파이썬 · FastAPI 강좌 담당 강사', text: `영상 약 ${courseTotals.videoHours}시간 · 국비과정 만족도 4.4 / 5 (수강생 68명)`, now: true },
-] as { year: string; big: string; title: string; text?: string; now?: boolean }[];
-// 걸어온 길 경로 곡선: 점 위치(CSS --rise 26px, 점 지름 12px)와 같은 좌표로 계산
-const RISE = 26;
-const routeH = RISE * (path.length - 1) + 12;
-const routePts = path.map((_, i) => [i * 200 + 6, (path.length - 1 - i) * RISE + 6] as [number, number]);
-const routeD = routePts.map(([x, y], i) => {
-  if (i === 0) return `M${x} ${y}`;
-  const [px, py] = routePts[i - 1];
-  return `C ${px + 110} ${py}, ${x - 90} ${y}, ${x} ${y}`;
-}).join(' ');
-const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실습 경험', 1: '학습 중' }[n] }));
+  { year: '2020.08', big: '서초구청', title: 'AI 코딩 온라인 여름캠프', lines: ['지역 중학생 대상 실시간 교육', '파이썬 · 딥러닝 기초와 프로젝트'] },
+  { year: '2020.10', big: 'ETRI', title: '오픈 API 활용사례 세미나', lines: ['유아용 질의응답 비서 구현 실습', '음성인식 API 활용 · 연사 발표'] },
+  { year: '2021.08', big: 'KERIS', title: '딥러닝 이미지처리 교육', lines: ['CNN으로 코로나 탐지 실습', '한국교육학술정보원 · 온라인'] },
+  { year: '2022 – 2026', big: '유비온', title: '국비 온라인 강좌 3개', lines: [`${courseTotals.lessons}강 · 만족도 4.2 / 5 이상`, `국비과정 누적 수강생 ${courseTotals.students.toLocaleString('ko-KR')}명`] },
+] as { year: string; big: string; title: string; lines: string[] }[];
 ---
 <Base>
   <!-- 소개 -->
   <section id="top" class="hero container">
-    <svg class="hero-line" aria-hidden="true" viewBox="0 0 1120 480" preserveAspectRatio="none">
-      <path d="M-20 440 C 220 420, 380 300, 600 300 S 900 160, 1140 120" fill="none" stroke="#e6e1d8" />
-      <path class="hero-predict" d="M600 300 C 740 270, 820 220, 920 205" fill="none" stroke="var(--accent)" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="4 6" />
-      <circle cx="600" cy="300" r="4" fill="var(--accent)" fill-opacity="0.6" />
-    </svg>
 
     <div class="hero-main">
       <ProfilePhoto class="hero-photo" />
@@ -60,18 +48,15 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
 
   <div class="container blocks">
     <!-- 대표 프로젝트 -->
-    <section id="projects" class="split reveal">
-      <div class="split-title">
-        <h2>대표 프로젝트</h2>
-        <p class="dim side-note">로보틱스 · Physical AI<br />누르면 상세 내용</p>
-      </div>
+    <section id="projects" class="split">
+      <h2 class="split-title">대표 프로젝트</h2>
       <div class="split-body">
         <ProjectList projects={featured} />
       </div>
     </section>
 
     <!-- 학력 -->
-    <section id="education" class="split reveal compact">
+    <section id="education" class="split compact">
       <h2 class="split-title">학력</h2>
       <div class="split-body">
         {education.map((ed) => (
@@ -86,7 +71,7 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
     </section>
 
     <!-- 경력 -->
-    <section id="experience" class="split reveal">
+    <section id="experience" class="split">
       <h2 class="split-title">경력</h2>
       <div class="split-body">
         {experience.map((e) => (
@@ -118,7 +103,7 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
 
     <!-- 자격증 · 어학 (어학 점수가 있으면 위에 먼저) -->
     {(languages.length > 0 || certifications.length > 0) && (
-      <section id="certifications" class="split reveal tight">
+      <section id="certifications" class="split tight">
         <h2 class="split-title">자격증 · 어학</h2>
         <div class="split-body">
           {languages.map((l: any) => (
@@ -139,7 +124,7 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
 
     <!-- 교육 이수 -->
     {training.length > 0 && (
-      <section id="training" class="split reveal tight">
+      <section id="training" class="split tight">
         <h2 class="split-title">교육 이수</h2>
         <div class="split-body">
           {training.map((t) => (
@@ -155,58 +140,39 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
       </section>
     )}
 
-    <!-- 걸어온 길: 두 번째 흐름의 표지. 소개의 곡선 모티프를 이어받아, 한 단계씩 올라가는 경로로 표현 -->
-    <section id="path" class="journey reveal">
+    <!-- 강의 하이라이트: 두 번째 흐름의 표지. 굵직한 네 순간을 흐름대로 먼저 보여 주고, 전체 목록은 아래 강의 · 세미나에 -->
+    <section id="path" class="journey">
       <header class="journey-head">
         <span class="eyebrow mono">강의 하이라이트</span>
         <h2>기술이, 누군가의 시작으로</h2>
-        <p class="journey-lede">기술을 본질부터 이해하는 데서 시작해,<br />직접 활용할 수 있을 때까지 가르쳐 왔습니다.</p>
+        <p class="journey-lede">기술을 본질부터 이해하는 데서 시작해, 직접 활용할 수 있을 때까지 가르쳐 왔습니다.</p>
       </header>
-      <div class="route" style={`--n:${path.length}`}>
-        <svg class="route-line" viewBox={`0 0 ${path.length * 200} ${routeH}`} preserveAspectRatio="none" aria-hidden="true">
-          <path d={routeD} fill="none" stroke="#bdb4a6" stroke-width="1.2" vector-effect="non-scaling-stroke" />
-          <path d={`M${routePts.at(-1)![0]} ${routePts.at(-1)![1]} C ${routePts.at(-1)![0] + 90} ${routePts.at(-1)![1]}, ${routePts.at(-1)![0] + 150} 0, ${path.length * 200 + 40} -8`}
-            fill="none" stroke="var(--accent)" stroke-opacity="0.5" stroke-width="1.5" stroke-dasharray="4 6" vector-effect="non-scaling-stroke" />
-        </svg>
-        <ol class="steps">
-          {path.map((p, i) => (
-            <li class:list={['step', { 'is-now': p.now }]} style={`--i:${path.length - 1 - i}`}>
-              <span class="step-dot" aria-hidden="true"></span>
-              <span class="step-year mono">{p.year}</span>
-              <strong class="step-big">{p.big}</strong>
-              <span class="step-title">{p.title}</span>
-              {p.text && <p class="step-text">{p.text}</p>}
-            </li>
-          ))}
-        </ol>
-      </div>
-      <div class="journey-src dim"><a href="#teaching">ETRI · 강좌 출처는 아래 강의 · 발표 ↓</a><span aria-hidden="true">·</span><span>KRISS는 공식 강좌 페이지 강사 약력</span><EvidenceLinks sources={bioListed.sourceList} inline /></div>
+      <ol class="steps">
+        {path.map((p, i) => (
+          <li class="step">
+            <span class="step-head mono"><span class="step-no">{String(i + 1).padStart(2, '0')}</span>{p.year}</span>
+            <strong class="step-big">{p.big}</strong>
+            <span class="step-title">{p.title}</span>
+            <p class="step-text">{p.lines.map((l) => <span>{l}</span>)}</p>
+          </li>
+        ))}
+      </ol>
     </section>
 
-    <!-- 강의 · 발표 -->
-    <section id="teaching" class="split reveal">
+    <!-- 강의 · 세미나 -->
+    <section id="teaching" class="split">
       <div class="split-title">
-        <h2>강의 · 발표</h2>
+        <h2>강의 · 세미나</h2>
         <p class="dim side-note">공식 자료 링크 · 확인일 {checkedAt}</p>
       </div>
       <div class="split-body">
-        {courses.map((c) => (
+        {teachingList.map((t) => (
           <div class="row">
-            <span class="row-date">{c.year ?? '온라인 강좌'}</span>
-            <div class="row-body">
-              <div class="row-title">{c.title}<small>{c.role}</small></div>
-              <p class="row-meta">{c.organization}{c.facts?.length ? ' · ' + c.facts.join(' · ') : ''}</p>
-              <EvidenceLinks sources={c.sourceList} inline />
-            </div>
-          </div>
-        ))}
-        {talks.map((t) => (
-          <div class="row">
-            <span class="row-date">{t.date ? t.date.replaceAll('-', '.') : t.year}</span>
+            <span class="row-date">{t.date ? t.date.replaceAll('-', '.') : t.year ?? '연도 확인 중'}</span>
             <div class="row-body">
               <div class="row-title">{t.title}<small>{t.role}</small></div>
               <p class="row-meta">{t.organization}{t.facts?.length ? ' · ' + t.facts.join(' · ') : ''}</p>
-              <EvidenceLinks sources={t.sourceList} inline />
+              <EvidenceLinks sources={t.sourceList} proof={t.proof} inline />
             </div>
           </div>
         ))}
@@ -227,19 +193,19 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
 
 <style>
   .hero { position: relative; padding-block: 88px 0; overflow: hidden; }
-  .hero-line { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-  @media (prefers-reduced-motion: no-preference) {
-    .hero-predict { animation: dash 2.4s linear infinite; }
-    @keyframes dash { to { stroke-dashoffset: -20; } }
-  }
   /* 좁은 화면: 사진 위, 글 아래 */
   .hero-main { position: relative; display: flex; flex-direction: column; gap: 32px; }
   .hero-main :global(.hero-photo) { --w: 180px !important; }
+  /* 사진 테두리: 네 면 모두 같은 진한 1px 선 (원본에 박힌 선 대신 CSS로) */
+  .hero-main :global(.hero-photo img) { border-color: var(--text); }
   .hero-text { min-width: 0; display: flex; flex-direction: column; gap: 22px; }
   /* 넓은 화면: 사진 높이를 글 블록의 위·아래 끝에 맞춤 */
   @media (min-width: 1240px) {
     .hero-main { display: grid; grid-template-columns: var(--lead-col) minmax(0, 1fr); gap: var(--lead-gap); align-items: stretch; }
-    .hero-main :global(.hero-photo) { width: 100% !important; height: 100%; aspect-ratio: auto; min-height: 300px; }
+    /* 높이는 글 블록이 정하고, 폭은 세로 4:5 비율로 따라감 (화면 폭과 상관없이 같은 모양). 왼쪽 기준선에 붙임 */
+    .hero-main :global(.hero-photo) { width: auto !important; max-width: 100%; height: 100%; aspect-ratio: 4 / 5; justify-self: start; }
+    /* 실제 사진이 자기 비율로 줄 높이를 늘리지 않게 */
+    .hero-main :global(.hero-photo img) { position: absolute; inset: 0; }
   }
   /* 이름 글자 윗선·마지막 줄 글자 아랫선을 사진 위·아래에 맞춤 (지원 브라우저) */
   @supports (text-box: trim-start cap alphabetic) {
@@ -271,48 +237,49 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
   .related-arrow { transition: transform 0.2s; }
   .related:hover .related-title { border-color: currentColor; }
   .related:hover .related-arrow { transform: translateX(3px); }
-  /* 걸어온 길: 두 번째 흐름의 표지 */
+  /* 강의 하이라이트: 두 번째 흐름의 표지 (베이지 띠 위에 전시 카드) */
   .journey {
-    position: relative; overflow: hidden; margin-top: calc(var(--block-gap) * 0.4);
-    padding: 56px 48px 52px; background: var(--surface-muted); border-top: 1px solid var(--line-strong);
+    position: relative; margin-top: calc(var(--block-gap) * 0.4);
+    padding: 56px 40px 44px; background: var(--surface-muted); border-top: 1px solid var(--line-strong);
   }
-  .journey-head { position: relative; display: flex; flex-direction: column; gap: 10px; max-width: 560px; }
+  .journey-head { display: flex; flex-direction: column; gap: 10px; max-width: 760px; }
   .eyebrow { font-size: 12px; color: var(--accent); letter-spacing: 0.04em; }
-  .journey-head h2 { font-size: 26px; }
-  .journey-lede { font-family: var(--font-serif); font-size: 20px; line-height: 1.6; color: var(--text-body); }
+  .journey-head h2 { font-size: 30px; line-height: 1.35; }
+  .journey-lede { font-family: var(--font-serif); font-size: 18px; line-height: 1.7; color: var(--text-body); }
 
-  /* 경로: 단계마다 조금씩 올라가는 계단. 점의 높이와 곡선이 같은 값(--i)으로 맞물림 */
-  .route { --rise: 26px; position: relative; margin-top: 44px; }
-  .route-line { position: absolute; left: 0; top: 0; width: 100%; height: calc(var(--rise) * (var(--n) - 1) + 12px); overflow: visible; }
-  .steps { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
-  .step { position: relative; display: flex; flex-direction: column; gap: 6px; padding: calc(var(--i) * var(--rise) + 26px) 24px 0 0; }
-  .step-dot {
-    position: absolute; left: 0; top: calc(var(--i) * var(--rise)); width: 12px; height: 12px; border-radius: 50%;
-    background: var(--surface-muted); border: 1.5px solid #a69d90;
+  /* 타임라인: 가로 한 줄 위에 단계마다 점 하나, 그 아래 번호 · 시기와 내용 */
+  .steps { --dot: 11px; position: relative; list-style: none; margin: 44px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .steps::before { content: ''; position: absolute; left: 0; right: 0; top: calc(var(--dot) / 2); border-top: 1px solid #b9b0a3; }
+  .step { position: relative; display: flex; flex-direction: column; gap: 6px; padding: calc(var(--dot) + 18px) 28px 0 0; }
+  .step::before {
+    content: ''; position: absolute; left: 0; top: 0; width: var(--dot); height: var(--dot); border-radius: 50%;
+    background: var(--surface-muted); border: 1.5px solid var(--text); box-sizing: border-box;
   }
-  .step-year { font-size: 13px; color: var(--text-dim); }
-  .step-big { font-family: var(--font-serif); font-size: 34px; font-weight: 600; line-height: 1.15; letter-spacing: -0.02em; color: var(--text); margin: 2px 0 4px; }
-  .step.is-now .step-big { color: var(--accent); }
-  .journey-src a { color: var(--text-dim); }
-  .journey-src a:hover { color: var(--accent); }
-  .journey-src { position: relative; margin-top: 36px; padding-top: 16px; border-top: 1px solid #ddd6cb; font-size: 13px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+  .step-head { display: flex; align-items: baseline; gap: 10px; font-size: 12px; color: var(--text-dim); }
+  .step-no { color: var(--text); font-weight: 500; }
+  .step-big { font-family: var(--font-serif); font-size: 40px; font-weight: 600; line-height: 1.15; letter-spacing: -0.02em; color: var(--text); margin: 14px 0 6px; }
   .step-title { font-size: 16px; font-weight: 600; line-height: 1.5; color: var(--text); }
   .step-text { font-size: 14px; line-height: 1.7; color: var(--text-muted); text-wrap: pretty; }
-  .step.is-now .step-dot { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 5px rgba(158, 79, 30, 0.14); }
-  .step.is-now .step-title { color: var(--accent); }
+  /* 설명은 두 줄로 고정: 한 줄 = 한 의미 */
+  .step-text span { display: block; }
 
+
+  /* 넓은 화면: 띠를 양옆 gutter만큼 넓혀 제목·카드의 왼쪽 끝이 다른 섹션 기준선과 같게 */
+  @media (min-width: 1240px) {
+    .journey { margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
+  }
+  /* 좁은 화면: 세로 타임라인 (왼쪽 세로줄 위에 점) */
   @media (max-width: 1100px) {
-    .journey { padding: 44px 32px; }
-      .route { margin-top: 32px; }
-    .route-line { display: none; }
-    .steps { grid-template-columns: 1fr; gap: 24px; }
-    .steps::before { content: ''; position: absolute; left: 5.5px; top: 8px; bottom: 8px; width: 1px; background: #bdb4a6; }
-    .step { padding: 0 0 0 32px; }
-    .step-dot { top: 4px; }
+    .steps { grid-template-columns: 1fr; row-gap: 32px; }
+    .steps::before { left: calc(var(--dot) / 2); right: auto; top: 6px; bottom: 6px; border-top: 0; border-left: 1px solid #b9b0a3; }
+    .step { padding: 0 0 0 calc(var(--dot) + 22px); }
+    .step::before { top: 3px; }
   }
   @media (max-width: 640px) {
-    .journey { padding: 36px 22px; margin-inline: calc(var(--gutter) * -1); }
-      .journey-lede { font-size: 18px; }
+    .journey { padding: 40px 22px; margin-inline: calc(var(--gutter) * -1); }
+    .journey-head h2 { font-size: 26px; }
+    .steps { row-gap: 28px; }
+    .step-big { font-size: 34px; }
   }
   /* 학력: 디자인은 그대로, 위아래 간격만 줄여 경력과 붙임 */
   .blocks > .compact:first-child { margin-top: calc(var(--block-gap) * -0.35); }
@@ -323,7 +290,7 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
   .tight { margin-top: calc(var(--block-gap) * -0.6 - 37px); }
   .tight .row { padding-block: 10px; }
   .tight .row:first-child { padding-top: 20px; }
-  /* 자격증 · 어학 → 교육 이수 → 강의 · 발표: 앞 섹션 마지막 줄 아래 여백(10px)이 경력(20px)보다 작으므로 그만큼 보정해 경력→자격증과 같은 17px 간격 */
+  /* 자격증 · 어학 → 교육 이수 → 강의 · 세미나: 앞 섹션 마지막 줄 아래 여백(10px)이 경력(20px)보다 작으므로 그만큼 보정해 경력→자격증과 같은 17px 간격 */
   .tight + .tight { margin-top: calc(var(--block-gap) * -0.6 - 27px); }
   /* 제목이 내용 위로 쌓이는 좁은 화면에서는 붙이는 양을 줄여, 다음 제목이 앞 섹션에 닿지 않게 */
   @media (max-width: 1239px) {

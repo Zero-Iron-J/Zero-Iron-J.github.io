@@ -2,16 +2,18 @@
 // 경력·강의 항목 옆에 붙는 증빙 링크 목록
 import type { Source } from '../lib/evidence';
 // inline: 이력서처럼 한 줄에 '기관명 ↗'만 나열 (제목과 확인 범위는 마우스를 올리면 보임)
-interface Props { sources: Source[]; compact?: boolean; inline?: boolean }
-const { sources, compact = false, inline = false } = Astro.props;
+// proof: 공개 링크 없이 문서(증명서·계약서)로만 확인되는 경우의 표시 문구
+interface Props { sources: Source[]; compact?: boolean; inline?: boolean; proof?: string }
+const { sources, compact = false, inline = false, proof } = Astro.props;
 // 같은 기관 자료가 여러 개면 첫 번째만 (inline)
 const shown = inline ? sources.filter((s, i) => sources.findIndex((o) => o.publisher === s.publisher) === i) : sources;
 ---
-{inline && shown.length > 0 && (
+{inline && (shown.length > 0 || proof) && (
   <p class="inline-ev">
     {shown.map((s, i) => (
       <>{i > 0 && <span class="sep" aria-hidden="true">·</span>}<a href={s.url} target="_blank" rel="noopener noreferrer" title={`${s.title} — ${s.scope}`}>{s.publisher}<span aria-hidden="true"> ↗</span></a></>
     ))}
+    {proof && <>{shown.length > 0 && <span class="sep" aria-hidden="true">·</span>}<span class="proof">{proof}</span></>}
   </p>
 )}
 {!inline && sources.length > 0 && (

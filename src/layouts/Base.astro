@@ -24,7 +24,7 @@ const nav = [
   { id: 'experience', label: '경력' },
   { id: 'certifications', label: '자격증 · 어학' },
   { id: 'path', label: '강의 하이라이트', sep: true }, // 여기부터 이력 너머의 두 번째 흐름
-  { id: 'teaching', label: '강의 · 발표' },
+  { id: 'teaching', label: '강의 · 세미나' },
 ];
 const href = (id: string) => (home ? `#${id}` : `${base}/#${id}`);
 ---
@@ -80,11 +80,6 @@ const href = (id: string) => (home ? `#${id}` : `${base}/#${id}`);
                 )}
               </li>
             ))}
-            <li class="nav-sep">
-              <a href={`${base}/evidence/`} class:list={[{ active: section === 'evidence' }]} aria-current={section === 'evidence' ? 'page' : undefined}>
-                <span class="num mono">✓</span>증빙 자료
-              </a>
-            </li>
           </ol>
         </nav>
 
@@ -106,14 +101,6 @@ const href = (id: string) => (home ? `#${id}` : `${base}/#${id}`);
     </div>
 
     <script>
-      // 스크롤 시 나타나기
-      const els = document.querySelectorAll('.reveal');
-      const io = new IntersectionObserver(
-        (entries) => entries.forEach((e) => e.isIntersecting && (e.target.classList.add('is-visible'), io.unobserve(e.target))),
-        { rootMargin: '0px 0px -8% 0px' },
-      );
-      els.forEach((el) => io.observe(el));
-
       // 지금 보고 있는 섹션을 사이드바에 표시
       const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-spy]')];
       const targets = links.map((a) => document.getElementById(a.dataset.spy!)).filter(Boolean) as HTMLElement[];
