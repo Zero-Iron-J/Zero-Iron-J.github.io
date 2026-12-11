@@ -132,12 +132,12 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
 
     <!-- 교육 이수 -->
     {training.length > 0 && (
-      <section id="training" class="split reveal">
+      <section id="training" class="split reveal tight">
         <h2 class="split-title">교육 이수</h2>
         <div class="split-body">
           {training.map((t) => (
             <div class="row">
-              <span class="row-date">{t.status === 'in_progress' ? <span class="accent">진행 중</span> : period(t.startDate, t.endDate)}</span>
+              <span class="row-date">{period(t.startDate, t.endDate)}</span>
               <div class="row-body">
                 <div class="row-title">{t.title}<small>{t.provider.replace(' (교육 운영)', '')}</small></div>
                 <p class="row-meta">{t.topics.join(' · ')}</p>
@@ -149,7 +149,7 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
     )}
 
     <!-- 강의 · 발표 -->
-    <section id="teaching" class="split reveal">
+    <section id="teaching" class="split reveal tight">
       <div class="split-title">
         <h2>강의 · 발표</h2>
         <p class="dim side-note">공식 자료 링크 · 확인일 {checkedAt}</p>
@@ -314,6 +314,12 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
   .tight { margin-top: calc(var(--block-gap) * -0.6 - 37px); }
   .tight .row { padding-block: 10px; }
   .tight .row:first-child { padding-top: 20px; }
+  /* 자격증 · 어학 → 교육 이수 → 강의 · 발표: 앞 섹션 마지막 줄 아래 여백(10px)이 경력(20px)보다 작으므로 그만큼 보정해 경력→자격증과 같은 17px 간격 */
+  .tight + .tight { margin-top: calc(var(--block-gap) * -0.6 - 27px); }
+  /* 제목이 내용 위로 쌓이는 좁은 화면에서는 붙이는 양을 줄여, 다음 제목이 앞 섹션에 닿지 않게 */
+  @media (max-width: 1239px) {
+    .compact + section, .tight, .tight + .tight { margin-top: calc(var(--block-gap) * -0.5); }
+  }
 
   @media (max-width: 640px) {
     .hero { padding-block: 56px 0; }
