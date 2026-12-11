@@ -4,7 +4,7 @@ import ProjectList from '../components/ProjectList.astro';
 import TeachingRow from '../components/TeachingRow.astro';
 import SocialLinks from '../components/SocialLinks.astro';
 import ProfilePhoto from '../components/ProfilePhoto.astro';
-import { talks, courses, courseTotals, checkedAt } from '../lib/evidence';
+import { talks, courses, courseTotals } from '../lib/evidence';
 import {
   profile, links, projects, experience, training, teaching, education,
   certifications, languages, awards, notes, ym, period, projectHref,
@@ -85,6 +85,13 @@ const path = [
             <span class="row-date">{e.periodText}</span>
             <div class="row-body">
               <div class="row-title">{e.organization}<small>{[e.role?.startsWith(e.department) ? null : e.department, e.role].filter(Boolean).join(' · ')}</small></div>
+              {e.projectId && projectById(e.projectId) && (
+                <a class="related" href={base + projectHref(e.projectId)}>
+                  <span class="related-label">관련 프로젝트</span>
+                  <span class="related-title">{projectById(e.projectId).titleKo}</span>
+                  <span class="related-arrow" aria-hidden="true">→</span>
+                </a>
+              )}
               <p class="row-text">
                 {(e.summaryLines ?? [e.summary]).map((line: string) => <span class="line">{line}</span>)}
               </p>
@@ -94,13 +101,6 @@ const path = [
                 </ul>
               )}
               {e.technologies?.length > 0 && <p class="row-meta tech">{e.technologies.map((t: string, i: number) => <>{i > 0 && ' · '}<span>{t}</span></>)}</p>}
-              {e.projectId && projectById(e.projectId) && (
-                <a class="related" href={base + projectHref(e.projectId)}>
-                  <span class="related-label">관련 프로젝트</span>
-                  <span class="related-title">{projectById(e.projectId).titleKo}</span>
-                  <span class="related-arrow" aria-hidden="true">→</span>
-                </a>
-              )}
             </div>
           </div>
         ))}
@@ -150,8 +150,7 @@ const path = [
     <!-- 2026-12-11: 회색 띠 패널 → 다른 섹션과 같은 2단(.split)으로. 홈의 리듬을 깨지 않게 -->
     <section id="path" class="split journey">
       <div class="split-title journey-head">
-        <span class="eyebrow mono">가르친 기록 · 2020 – 2026</span>
-        <h2>누군가의 시작이 된 수업</h2>
+        <h2>대표 강의</h2>
       </div>
       <div class="split-body">
       <p class="journey-lede">청소년부터 성인까지 다양한 학습자에게 파이썬과 AI를 가르쳐 왔습니다.<br />원리를 이해하고 직접 써 볼 수 있게 하는 것이 목표입니다.</p>
@@ -170,10 +169,7 @@ const path = [
 
     <!-- 강의 · 세미나 -->
     <section id="teaching" class="split">
-      <div class="split-title">
-        <h2>강의 · 세미나</h2>
-        <p class="dim side-note">공식 자료 링크 · 확인일 {checkedAt}</p>
-      </div>
+      <h2 class="split-title">강의 · 세미나</h2>
       <div class="split-body">
         <div class="acc-list">
           {teachingList.map((t) => <TeachingRow t={t} />)}
@@ -221,21 +217,21 @@ const path = [
 
   /* 모든 섹션 사이 간격을 하나로 (소개→경력 간격과 같음) */
   .blocks { display: flex; flex-direction: column; gap: var(--block-gap); padding-block: var(--block-top) var(--block-gap); }
-  .side-note { font-size: 13px; line-height: 1.7; margin-top: 10px; }
   .row-text .line { display: block; }
   .tech span { white-space: nowrap; }
   .score { font-family: var(--font-mono); font-size: 16px; font-weight: 500; color: var(--text); }
   @media (min-width: 641px) { .nowrap { white-space: nowrap; } }
   /* 경력 → 관련 프로젝트 링크 */
-  .related { align-self: flex-start; display: inline-flex; align-items: baseline; gap: 10px; margin-top: 4px; font-size: 14px; color: var(--accent); }
-  .related-label { font-size: 13px; font-weight: 600; color: var(--text-dim); }
-  .related-title { font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: rgba(30, 58, 138, 0.35); transition: text-decoration-color 0.2s; }
+  .related { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; margin: 4px 0 8px; padding: 5px 12px 5px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-muted); font-size: 14px; line-height: 1.4; color: var(--accent); transition: border-color 0.2s, background 0.2s; }
+  .related-label { font-size: 12.5px; font-weight: 600; color: var(--text-dim); padding-right: 8px; border-right: 1px solid var(--line); }
+  .related-title { font-weight: 550; }
   .related-arrow { transition: transform 0.2s; }
-  .related:hover .related-title { text-decoration-color: currentColor; }
+  .related:hover { border-color: rgba(30, 58, 138, 0.4); background: var(--surface); }
   .related:hover .related-arrow { transform: translateX(3px); }
   /* 강의 하이라이트: 다른 섹션과 같은 2단. 오른쪽에 도입 문장 + 타임라인 */
+  /* 접이식 줄은 위 여백이 2px 작아, 제목–첫 항목 간격을 다른 섹션과 같은 21px로 맞춘다 */
+  #teaching .split-title { margin-top: -2px; }
   .journey-head { display: flex; flex-direction: column; gap: 10px; }
-  .eyebrow { font-size: 13px; font-weight: 500; color: var(--text-muted); letter-spacing: 0.04em; }
   .journey-head h2 { font-size: 26px; line-height: 1.35; }
   .journey-lede { padding-top: 20px; border-top: 1px solid var(--line-strong); font-size: 16px; line-height: 1.8; color: var(--text-body); }
 
