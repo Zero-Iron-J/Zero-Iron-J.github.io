@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import ProjectList from '../components/ProjectList.astro';
 import EvidenceLinks from '../components/EvidenceLinks.astro';
 import ProfilePhoto from '../components/ProfilePhoto.astro';
-import { talks, courses, bioListed, courseTotals, checkedAt } from '../lib/evidence';
+import { talks, courses, courseTotals, checkedAt } from '../lib/evidence';
 import {
   profile, links, projects, experience, training, teaching, education,
   certifications, languages, awards, notes, ym, period, projectHref,
@@ -209,14 +209,6 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
             </div>
           </div>
         ))}
-        <div class="row">
-          <span class="row-date">강사 약력</span>
-          <div class="row-body">
-            <div class="row-title">강사 약력에 기재된 강의 이력</div>
-            <p class="row-meta">{bioListed.items.join(' · ')}</p>
-            <EvidenceLinks sources={bioListed.sourceList} inline />
-          </div>
-        </div>
         {teaching?.engagements?.map((g: any) => (
           <div class="row">
             <span class="row-date">{g.period ?? '멘토링'}</span>
