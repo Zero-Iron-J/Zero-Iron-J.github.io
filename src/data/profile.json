@@ -120,8 +120,8 @@
       "id": "nvidia-robotics",
       "title": "K-디지털 트레이닝 AI 캠퍼스 – NVIDIA 로보틱스 1회차",
       "provider": "엑스와이지 (교육 운영)",
-      "startDate": null,
-      "endDate": null,
+      "startDate": "2026-10-12",
+      "endDate": "2027-04-02",
       "status": "in_progress",
       "topics": [
         "ROS 2",

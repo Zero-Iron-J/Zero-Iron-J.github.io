@@ -6,13 +6,12 @@ import ProfilePhoto from '../components/ProfilePhoto.astro';
 import { talks, courses, bioListed, courseTotals, checkedAt } from '../lib/evidence';
 import {
   profile, links, projects, experience, training, teaching, education,
-  certifications, languages, awards, skills, notes, ym, period, projectHref,
+  certifications, languages, awards, notes, ym, period, projectHref,
 } from '../lib/profile';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const featured = projects.filter((p) => p.featured);
 const projectById = (id: string) => projects.find((p) => p.id === id);
-const dots = (n: number) => ({ on: '●'.repeat(n), off: '●'.repeat(3 - n) });
 const path = [
   { year: '2020', title: 'AI 교육과 발표', text: 'ETRI 오픈 API 세미나 발표, 서초구청 AI 코딩 캠프 교육 참여', href: '#teaching' },
   { year: '2022', title: '하드웨어 × AI 교육', text: '라즈베리파이 AI 자율주행 자동차 과정 공동 강사진 (센서·모터·OpenCV·CNN)', href: '#teaching' },
@@ -195,44 +194,6 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
       </div>
     </section>
 
-    <!-- 기술 -->
-    <section id="skills" class="split reveal">
-      <div class="split-title">
-        <h2>기술</h2>
-        <p class="dim side-note legend">
-          {levels.map((l) => <span><span class="accent">{dots(l.n).on}</span><span class="dot-off">{dots(l.n).off}</span> {l.label}</span>)}
-        </p>
-      </div>
-      <div class="split-body">
-        {skills.map((s) => (
-          <div class="row">
-            <span class="row-date skill-cat"><span class="accent">{dots(s.level.dots).on}</span><span class="dot-off">{dots(s.level.dots).off}</span> {s.categoryKo}</span>
-            <div class="row-body">
-              <p class="row-text">{s.items.join(' · ')}</p>
-            </div>
-          </div>
-        ))}
-      </div>
-    </section>
-
-    {awards.length > 0 && (
-      <section class="split reveal">
-        <h2 class="split-title">수상</h2>
-        <div class="split-body">
-          {awards.map((a: any) => <div class="row"><span class="row-date">{ym(a.date)}</span><div class="row-body"><div class="row-title">{a.name}</div></div></div>)}
-        </div>
-      </section>
-    )}
-
-    {notes.length > 0 && (
-      <section class="split reveal">
-        <h2 class="split-title">기술 노트</h2>
-        <div class="split-body">
-          {notes.map((n: any) => <div class="row"><span class="row-date">{n.category}</span><div class="row-body"><a class="row-title" href={n.url}>{n.title}</a></div></div>)}
-        </div>
-      </section>
-    )}
-
     <!-- 걸어온 길 -->
     <section id="path" class="split reveal">
       <div class="split-title">
@@ -289,10 +250,6 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
   /* 모든 섹션 사이 간격을 하나로 (소개→경력 간격과 같음) */
   .blocks { display: flex; flex-direction: column; gap: var(--block-gap); padding-block: var(--block-top) var(--block-gap); }
   .side-note { font-size: 13px; line-height: 1.7; margin-top: 10px; }
-  .legend { display: flex; flex-direction: column; gap: 2px; }
-  .dot-off { color: #d6d1c7; }
-  .skill-cat { font-family: var(--font-sans); font-size: 14px; font-weight: 500; color: var(--text); padding-top: 1px; }
-  .skill-cat .accent, .skill-cat .dot-off, .legend .accent, .legend .dot-off { font-size: 9px; letter-spacing: 1px; vertical-align: 2px; }
   .row-text .line { display: block; }
   .tech span { white-space: nowrap; }
   .score { font-family: var(--font-mono); font-size: 16px; font-weight: 500; color: var(--accent); }
