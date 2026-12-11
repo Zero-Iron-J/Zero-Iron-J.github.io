@@ -20,6 +20,9 @@
 
   --container: 1120px;
   --sidebar-w: 248px;
+  /* 넓은 화면의 2단 기준선: 왼쪽 칸(사진·섹션 제목) 폭과 칸 사이 간격. 소개와 모든 섹션이 함께 씀 */
+  --lead-col: clamp(240px, 26%, 300px);
+  --lead-gap: 56px;
   --gutter: 40px;
   --section-gap: 64px;
 }
@@ -59,6 +62,9 @@ p { margin: 0; }
 .split > .split-title { flex: 1 1 200px; font-size: 26px; }
 .split > .split-title h2 { font-size: 26px; }
 .split > .split-body { flex: 999 1 560px; min-width: 0; }
+@media (min-width: 1240px) {
+  .split { display: grid; grid-template-columns: var(--lead-col) minmax(0, 1fr); gap: var(--lead-gap); }
+}
 
 /* 날짜 + 내용 한 줄 */
 .row { display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 24px 0; border-top: 1px solid var(--line); }

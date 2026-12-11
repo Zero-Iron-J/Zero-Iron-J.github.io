@@ -250,7 +250,7 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
   .hero-text { min-width: 0; display: flex; flex-direction: column; gap: 22px; }
   /* 넓은 화면: 사진 높이를 글 블록의 위·아래 끝에 맞춤 */
   @media (min-width: 1240px) {
-    .hero-main { display: grid; grid-template-columns: clamp(240px, 26%, 300px) minmax(0, 1fr); gap: 56px; align-items: stretch; }
+    .hero-main { display: grid; grid-template-columns: var(--lead-col) minmax(0, 1fr); gap: var(--lead-gap); align-items: stretch; }
     .hero-main :global(.hero-photo) { width: 100% !important; height: 100%; aspect-ratio: auto; min-height: 300px; }
   }
   /* 이름 글자 윗선·마지막 줄 글자 아랫선을 사진 위·아래에 맞춤 (지원 브라우저) */
