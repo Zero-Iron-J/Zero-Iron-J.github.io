@@ -140,6 +140,24 @@
       "date": null,
       "checkedAt": "2026-12-11",
       "scope": "2020 세미나 공지가 포함된 행사 게시물 목록"
+    },
+    "seocho_asiae_0802": {
+      "publisher": "아시아경제",
+      "title": "'서초 홈(HOME)캉스 썸머스쿨' 운영",
+      "url": "https://view.asiae.co.kr/article/2020080207275092200",
+      "level": "context",
+      "date": "2020-08-02",
+      "checkedAt": "2026-12-11",
+      "scope": "캠프 공지: 지역 중학생 100명, 8월 10일부터 5일간 파이썬·딥러닝 기초 (강사 이름 없음)"
+    },
+    "seocho_asiae_0818": {
+      "publisher": "아시아경제",
+      "title": "서초구 '홈딜리버리 쿨 클래스' 2배 확대 운영",
+      "url": "https://view.asiae.co.kr/article/2020081814253744823",
+      "level": "context",
+      "date": "2020-08-18",
+      "checkedAt": "2026-12-11",
+      "scope": "기본편(파이썬과 딥러닝) 8월 10~14일 종강, 프로젝트편 19일부터 3일간 (강사 이름 없음)"
     }
   },
   "records": [
@@ -172,15 +190,20 @@
       "role": "교육 참여",
       "claim": "행사 후기에서 교육 참여 확인",
       "facts": [
-        "캠프 전체 8일 (기본 5일 · 심화 3일)"
+        "2020.08.10–14 기본편(파이썬과 딥러닝) · 08.19부터 3일 프로젝트편",
+        "Zoom 실시간 쌍방향",
+        "기본과정 약 100명 · 심화과정 신청 60명"
       ],
       "tags": [
         "Python",
         "컴퓨터 비전"
       ],
       "sources": [
-        "seocho"
-      ]
+        "seocho",
+        "seocho_asiae_0802",
+        "seocho_asiae_0818"
+      ],
+      "date": "2020-08"
     },
     {
       "id": "autocar-course",

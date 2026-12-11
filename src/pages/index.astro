@@ -14,12 +14,12 @@ const featured = projects.filter((p) => p.featured);
 const projectById = (id: string) => projects.find((p) => p.id === id);
 // 걸어온 길: 공식 강좌 페이지의 강사 약력(evidence.json → bioListed)에 기재된 이력만 사용. 날짜가 없어 연도는 표시하지 않음
 const path = [
-  { org: '한국인공지능아카데미', title: '파이썬·딥러닝 프로젝트 강의' },
+  { year: '2020.08', org: '한국인공지능아카데미', title: '파이썬·딥러닝 프로젝트 강의', text: '서초구청 AI 코딩 온라인 여름캠프 (Zoom)' },
   { org: '알파코 × 대원여고·포항고', title: 'AI 활용 시스템 개발', text: '온·오프라인 강의' },
   { org: '알파코', title: 'R 프로그래밍·데이터 분석 강의' },
   { org: '한국표준과학연구원(KRISS)', title: '시각 인공지능 강의' },
   { org: '유비온', title: 'K-디지털 기초역량훈련 SME·콘텐츠 제작', text: 'Python · 데이터 분석 · 아두이노 · 라즈베리파이 키트' },
-] as { org: string; title: string; text?: string; now?: boolean }[];
+] as { year?: string; org: string; title: string; text?: string; now?: boolean }[];
 // 걸어온 길 경로 곡선: 점 위치(CSS --rise 26px, 점 지름 12px)와 같은 좌표로 계산
 const RISE = 26;
 const routeH = RISE * (path.length - 1) + 12;
@@ -174,7 +174,7 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
           {path.map((p, i) => (
             <li class:list={['step', { 'is-now': p.now }]} style={`--i:${path.length - 1 - i}`}>
               <span class="step-dot" aria-hidden="true"></span>
-              <span class="step-org">{p.org}</span>
+              <span class="step-org">{p.year && <span class="mono">{p.year} · </span>}{p.org}</span>
               <span class="step-title">{p.title}</span>
               {p.text && <p class="step-text">{p.text}</p>}
             </li>
