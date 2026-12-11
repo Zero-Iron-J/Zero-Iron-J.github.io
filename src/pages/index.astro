@@ -147,8 +147,28 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
       </section>
     )}
 
+    <!-- 걸어온 길: 이력서 본문과 분리된 덧붙임 (조금 더 알고 싶은 분을 위해) -->
+    <section id="path" class="journey reveal">
+      <header class="journey-head">
+        <span class="eyebrow mono">이력 너머, 가르쳐 온 이야기</span>
+        <h2>걸어온 길</h2>
+        <p class="dim">가르치며 쌓은 AI·하드웨어 경험에서 데이터, 로보틱스로</p>
+      </header>
+      <ol class="journey-line">
+        {path.map((p) => (
+          <li class:list={['step', { 'is-now': p.now }]}>
+            <span class="step-dot" aria-hidden="true"></span>
+            <span class="step-year mono">{p.year || '\u00a0'}</span>
+            <a class="step-title" href={p.href}>{p.title}</a>
+            <p class="step-text">{p.text}</p>
+            {p.now && <span class="step-now mono">지금</span>}
+          </li>
+        ))}
+      </ol>
+    </section>
+
     <!-- 강의 · 발표 -->
-    <section id="teaching" class="split reveal tight">
+    <section id="teaching" class="split reveal">
       <div class="split-title">
         <h2>강의 · 발표</h2>
         <p class="dim side-note">공식 자료 링크 · 확인일 {checkedAt}</p>
@@ -194,25 +214,6 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
       </div>
     </section>
 
-    <!-- 걸어온 길: 이력서 본문과 분리된 덧붙임 (조금 더 알고 싶은 분을 위해) -->
-    <section id="path" class="journey reveal">
-      <header class="journey-head">
-        <span class="eyebrow mono">덧붙여, 조금 더</span>
-        <h2>걸어온 길</h2>
-        <p class="dim">가르치며 쌓은 AI·하드웨어 경험에서 데이터, 로보틱스로</p>
-      </header>
-      <ol class="journey-line">
-        {path.map((p) => (
-          <li class:list={['step', { 'is-now': p.now }]}>
-            <span class="step-dot" aria-hidden="true"></span>
-            <span class="step-year mono">{p.year || '\u00a0'}</span>
-            <a class="step-title" href={p.href}>{p.title}</a>
-            <p class="step-text">{p.text}</p>
-            {p.now && <span class="step-now mono">지금</span>}
-          </li>
-        ))}
-      </ol>
-    </section>
   </div>
 </Base>
 
