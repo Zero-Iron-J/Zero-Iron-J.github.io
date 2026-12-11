@@ -51,37 +51,7 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
     </div>
   </section>
 
-  <!-- 걸어온 길 -->
-  <section id="path" class="container section path-section">
-    <div class="section-head">
-      <h2>걸어온 길</h2>
-      <span class="dim">가르치며 쌓은 AI·하드웨어 경험에서 데이터, 로보틱스로</span>
-    </div>
-    <ol class="path">
-      {path.map((p) => (
-        <li class:list={['path-step', 'reveal', { 'is-now': p.now }]}>
-          <span class="path-dot" aria-hidden="true"></span>
-          <span class="path-year mono">{p.year || '\u00a0'}</span>
-          <a class="path-title" href={p.href}>{p.title}</a>
-          <p class="path-text">{p.text}</p>
-          <EvidenceLinks sources={p.sources} compact />
-        </li>
-      ))}
-    </ol>
-  </section>
-
-  <!-- 프로젝트 -->
-  <section id="projects" class="container section">
-    <div class="section-head">
-      <h2>대표 프로젝트</h2>
-      <span class="dim">{featured.length}개 · 카드를 누르면 상세 내용</span>
-    </div>
-    <div class="project-grid">
-      {featured.map((p) => <ProjectCard project={p} />)}
-    </div>
-  </section>
-
-  <section id="cv" class="container section stack">
+  <section id="career" class="container section">
     <!-- 경력 -->
     <div id="experience" class="split reveal">
       <h2 class="split-title">경력</h2>
@@ -102,7 +72,20 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
         ))}
       </div>
     </div>
+  </section>
 
+  <!-- 프로젝트 -->
+  <section id="projects" class="container section">
+    <div class="section-head">
+      <h2>대표 프로젝트</h2>
+      <span class="dim">{featured.length}개 · 카드를 누르면 상세 내용</span>
+    </div>
+    <div class="project-grid">
+      {featured.map((p) => <ProjectCard project={p} />)}
+    </div>
+  </section>
+
+  <section id="cv" class="container section stack">
     <!-- 강의 · 발표 -->
     <div id="teaching" class="split reveal">
       <div class="split-title">
@@ -232,6 +215,25 @@ const levels = [3, 2, 1].map((n) => ({ n, label: { 3: '실무 경험', 2: '실�
         </div>
       </div>
     )}
+  </section>
+
+  <!-- 걸어온 길 -->
+  <section id="path" class="container section path-section">
+    <div class="section-head">
+      <h2>걸어온 길</h2>
+      <span class="dim">가르치며 쌓은 AI·하드웨어 경험에서 데이터, 로보틱스로</span>
+    </div>
+    <ol class="path">
+      {path.map((p) => (
+        <li class:list={['path-step', 'reveal', { 'is-now': p.now }]}>
+          <span class="path-dot" aria-hidden="true"></span>
+          <span class="path-year mono">{p.year || '\u00a0'}</span>
+          <a class="path-title" href={p.href}>{p.title}</a>
+          <p class="path-text">{p.text}</p>
+          <EvidenceLinks sources={p.sources} compact />
+        </li>
+      ))}
+    </ol>
   </section>
 </Base>
 
