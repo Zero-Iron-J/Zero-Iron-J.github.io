@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Jeon Young Cheol CV</title>
+<link rel="stylesheet" href="cv.css" />
+<style>.item, .skills { grid-template-columns: 128px 1fr; }</style>
+</head>
+<body>
+<header>
+  <h1>Jeon Young Cheol</h1>
+  <p class="headline">Data Scientist · Robotics &amp; Physical AI</p>
+  <div class="contact">
+    <a href="mailto:jyc1355@naver.com"><span>Email</span>jyc1355@naver.com</a>
+    <a href="https://zero-iron-j.github.io"><span>Portfolio</span>zero-iron-j.github.io</a>
+    <a href="https://github.com/Zero-Iron-J"><span>GitHub</span>github.com/Zero-Iron-J</a>
+    <a href="https://www.linkedin.com/in/%EC%98%81%EC%B2%A0-%EC%A0%84-b323a43b6/"><span>LinkedIn</span>LinkedIn profile</a>
+  </div>
+</header>
+
+<section>
+  <h2>Summary</h2>
+  <p class="summary">Data scientist with a computer engineering background who has designed and operated data pipelines, analytics systems, and internal data products that support business decisions. Now extending this experience into robotics through hands-on work in robot control, optimization, ROS 2, and physics simulation. Has taught Python and AI to learners from high school students to adults.</p>
+</section>
+
+<section>
+  <h2>Experience</h2>
+  <div class="item">
+    <div class="date">Apr 2025 – May 2026</div>
+    <div>
+      <div class="title">UBION<em>Strategic Business Team · Data Scientist</em></div>
+      <ul>
+        <li>Designed, built, and operated an education market data intelligence platform (see Projects)</li>
+        <li>Analyzed education market and competitor data; produced BI reports and business and marketing strategy reports</li>
+        <li>Automated LLM-based explanations of BI metrics and monthly reports</li>
+        <li>Led a new-business proposal (AI Pre-Campus) and mentored K-Digital Training students</li>
+      </ul>
+    </div>
+  </div>
+  <div class="item">
+    <div class="date">Jan 2022 – Apr 2022</div>
+    <div>
+      <div class="title">Seogamdo<em>NLP / AI</em></div>
+      <ul>
+        <li>Built and validated NLP models for a reading product that helps students with borderline intellectual functioning improve literacy</li>
+        <li>Preprocessed training data; designed data structures for training and service, and the AI service architecture</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Projects</h2>
+  <div class="item">
+    <div class="date">Apr 2025 – May 2026</div>
+    <div>
+      <div class="title">Education Market Data Intelligence Platform<em>UBION</em></div>
+      <ul>
+        <li>Automated collection of national training course data in weekly, biweekly, and monthly batches by change frequency (API response parsing, retries, failure isolation)</li>
+        <li>Designed four PostgreSQL schemas that preserve raw data (Raw · Course · Company · BI) with trigger-based parsing</li>
+        <li>Automated monthly team reports for 27 people on 3 teams (SQL metrics + OpenAI API commentary, HTML · SMTP)</li>
+        <li>Built an internal exploration service used by about 15 people (Google Sheets · Next.js · Vercel)</li>
+        <li>Cut monthly research time per staff member from about one week to about three hours; ran unattended for about five months, then documented the handover</li>
+        <li>Used the database (about 70,000 courses, 3.5 million rows) for competitor business estimates, course positioning (clustering), and strategy reports</li>
+      </ul>
+      <div class="tech">Python · PostgreSQL · SQL · Selenium · Next.js · Vercel · OpenAI API · SMTP</div>
+    </div>
+  </div>
+  <div class="item">
+    <div class="date">Nov 2026 –</div>
+    <div>
+      <div class="title">Multi-Robot Model Predictive Control</div>
+      <ul>
+        <li>Studied MPC state-space models, cost functions, and numerical optimization; ran control PoCs with OSQP and cuRobo</li>
+        <li>Analyzed command discontinuity and computation delay when integrating with Isaac Sim</li>
+      </ul>
+      <div class="tech">Python · MPC · OSQP · cuRobo · CUDA · Isaac Sim · MuJoCo</div>
+    </div>
+  </div>
+  <div class="item">
+    <div class="date">Dec 2026 –</div>
+    <div>
+      <div class="title">ROS 2 Engineering Lab</div>
+      <ul>
+        <li>Built coordinate frames with TF trees and URDF; connected Isaac Sim to ROS 2 topics</li>
+        <li>Diagnosed and fixed Nav2 and RViz2 namespace, map frame, and lifecycle issues</li>
+      </ul>
+      <div class="tech">ROS 2 · TF2 · URDF · Nav2 · RViz2 · Isaac Sim</div>
+    </div>
+  </div>
+  <div class="item">
+    <div class="date">2026</div>
+    <div>
+      <div class="title">Robotic Manipulation &amp; Control</div>
+      <ul>
+        <li>UR10e forward kinematics and PD control tuning, gravity and friction compensation, pick-and-place practice in Isaac Sim</li>
+      </ul>
+      <div class="tech">Isaac Sim · UR10e · Forward Kinematics · PD Control</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Teaching</h2>
+  <div class="item">
+    <div class="date">2022 – 2026</div>
+    <div>
+      <div class="title">Three government-funded online courses<em>UBION</em></div>
+      <ul>
+        <li>Python (27 lessons), FastAPI backend (30), AI autonomous car (36): 93 lessons, satisfaction 4.2 / 5 or higher</li>
+        <li>4,639 enrolled students in total, including 2,618 in a co-taught course</li>
+      </ul>
+    </div>
+  </div>
+  <div class="item">
+    <div class="date">2024</div>
+    <div><div class="title">High school AI project courses<em>with Alpaco</em></div>
+      <div class="meta">Generative AI career recommendation system; AI bias analysis with text data</div></div>
+  </div>
+  <div class="item">
+    <div class="date">2020 – 2021</div>
+    <div><div class="title">KERIS deep learning image processing course · ETRI Open API seminar speaker · Seocho-gu AI coding summer camp</div></div>
+  </div>
+</section>
+
+<section>
+  <h2>Training</h2>
+  <div class="item">
+    <div class="date">Oct 2026 – Apr 2027</div>
+    <div><div class="title">K-Digital Training AI Campus: NVIDIA Robotics, Cohort 1</div>
+      <div class="meta">ROS 2 · Isaac Sim · robot control · manipulation · Physical AI</div></div>
+  </div>
+</section>
+
+<section>
+  <h2>Education</h2>
+  <div class="item">
+    <div class="date">2018 – 2022</div>
+    <div><div class="title">Gangneung-Wonju National University<em>B.S. in Computer Engineering</em></div></div>
+  </div>
+</section>
+
+<section>
+  <h2>Certifications</h2>
+  <ul class="certs">
+    <li><b>Engineer Big Data Analysis</b><span>2025</span></li>
+    <li><b>Network Administrator, Level 2</b><span>2023</span></li>
+    <li><b>Computer Specialist in Spreadsheet &amp; Database, Level 1</b><span>2023</span></li>
+    <li><b>Engineer Information Processing</b><span>2023</span></li>
+    <li><b>ADsP (Advanced Data Analytics Semi-Professional)</b><span>2021</span></li>
+  </ul>
+</section>
+
+<section>
+  <h2>Skills</h2>
+  <dl class="skills">
+    <dt>Data &amp; AI</dt><dd>Python, SQL, PostgreSQL, data modeling, data pipelines, BI, machine learning, NLP, OpenAI API, R</dd>
+    <dt>Web &amp; API</dt><dd>Next.js, Vercel, FastAPI</dd>
+    <dt>Robotics</dt><dd>ROS 2, TF2, URDF, Nav2, RViz2, MoveIt 2, Isaac Sim, MuJoCo</dd>
+    <dt>Control</dt><dd>PID / PD, MPC, state-space models, OSQP, cuRobo, robot kinematics</dd>
+  </dl>
+</section>
+</body>
+</html>

@@ -5,4 +5,5 @@ export default defineConfig({
   site: 'https://zero-iron-j.github.io',
   integrations: [mdx()],
   trailingSlash: 'always',
+  devToolbar: { enabled: false },
 });

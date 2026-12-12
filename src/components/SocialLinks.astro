@@ -11,7 +11,8 @@ const items = [
   links.github && { key: 'github', label: 'GitHub', href: links.github, external: true },
   links.linkedin && { key: 'linkedin', label: 'LinkedIn', href: links.linkedin, external: true },
   links.youtube && { key: 'youtube', label: 'YouTube', href: links.youtube, external: true },
-  links.cv && { key: 'cv', label: '이력서 PDF', href: links.cv, external: true },
+  links.cv && { key: 'cv', label: 'CV', href: links.cv, external: true },
+  links.cvEn && { key: 'cv', label: 'CV (EN)', href: links.cvEn, external: true },
 ].filter(Boolean) as { key: string; label: string; href: string; external: boolean }[];
 ---
 {items.length > 0 && (

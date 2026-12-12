@@ -1,0 +1,44 @@
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css');
+
+@page { size: A4; margin: 16mm 16mm 14mm; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  margin: 0; font-family: 'Pretendard Variable', Pretendard, sans-serif; font-weight: 450;
+  font-size: 9.6pt; line-height: 1.55; color: #3f4550; word-break: keep-all;
+}
+a { color: #1e3a8a; text-decoration: none; }
+
+header { padding-bottom: 12px; border-bottom: 1.5px solid #1f232b; margin-bottom: 4px; }
+h1 { margin: 0; font-size: 21pt; font-weight: 700; color: #1f232b; letter-spacing: -0.01em; }
+h1 small { margin-left: 8px; font-size: 11pt; font-weight: 500; color: #6f7581; letter-spacing: 0; }
+.headline { margin: 3px 0 8px; font-size: 10.5pt; font-weight: 600; color: #1f232b; }
+.contact { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 9pt; }
+.contact span { color: #6f7581; margin-right: 4px; }
+
+section { margin-top: 13px; }
+h2 {
+  margin: 0 0 6px; padding-bottom: 3px; font-size: 10.5pt; font-weight: 700; color: #1f232b;
+  border-bottom: 1px solid #eaecef; letter-spacing: 0.02em; break-after: avoid;
+}
+h2 + .item { break-before: avoid; }
+.summary { margin: 0; }
+
+.item { display: grid; grid-template-columns: 112px 1fr; gap: 0 12px; break-inside: avoid; }
+.item + .item { margin-top: 8px; }
+.date { white-space: nowrap; font-size: 8.8pt; color: #6f7581; padding-top: 1px; font-variant-numeric: tabular-nums; }
+.title { font-weight: 650; color: #1f232b; }
+.title em { font-style: normal; font-weight: 500; color: #525864; margin-left: 6px; }
+.meta { font-size: 8.8pt; color: #6f7581; }
+ul { margin: 3px 0 0; padding-left: 14px; }
+li { margin: 1px 0; }
+li::marker { color: #9aa3b5; }
+.tech { margin-top: 2px; font-size: 8.6pt; color: #6f7581; }
+
+.skills { display: grid; grid-template-columns: 112px 1fr; gap: 3px 14px; }
+.skills dt { font-size: 8.8pt; color: #6f7581; }
+.skills dd { margin: 0; }
+.certs { columns: 2; column-gap: 24px; list-style: none; padding: 0; margin: 0; }
+.certs li { break-inside: avoid; }
+.certs b { font-weight: 600; color: #1f232b; }
+.certs span { color: #6f7581; font-size: 8.8pt; margin-left: 4px; }

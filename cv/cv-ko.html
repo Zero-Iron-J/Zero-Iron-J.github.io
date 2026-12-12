@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<title>전영철 CV</title>
+<link rel="stylesheet" href="cv.css" />
+</head>
+<body>
+<header>
+  <h1>전영철<small>Jeon Young Cheol</small></h1>
+  <p class="headline">데이터 사이언티스트 · 로보틱스 &amp; Physical AI</p>
+  <div class="contact">
+    <a href="mailto:jyc1355@naver.com"><span>Email</span>jyc1355@naver.com</a>
+    <a href="https://zero-iron-j.github.io"><span>Portfolio</span>zero-iron-j.github.io</a>
+    <a href="https://github.com/Zero-Iron-J"><span>GitHub</span>github.com/Zero-Iron-J</a>
+    <a href="https://www.linkedin.com/in/%EC%98%81%EC%B2%A0-%EC%A0%84-b323a43b6/"><span>LinkedIn</span>linkedin.com/in/영철-전</a>
+  </div>
+</header>
+
+<section>
+  <h2>요약</h2>
+  <p class="summary">데이터 사이언티스트로 일하며 데이터 수집·모델링·자동화로 의사결정을 지원해 왔습니다. 이후 그 경험을 로보틱스로 넓혀 로봇 제어, 최적화, ROS 2, 물리 시뮬레이션을 학습하고 구현했습니다. 청소년부터 성인까지 파이썬과 AI를 가르쳐 왔습니다.</p>
+</section>
+
+<section>
+  <h2>경력</h2>
+  <div class="item">
+    <div class="date">2025.04 – 2026.05</div>
+    <div>
+      <div class="title">㈜유비온<em>전략사업팀 · 데이터 사이언티스트 / 대리</em></div>
+      <ul>
+        <li>교육시장 데이터 인텔리전스 플랫폼 설계·구축·운영 (아래 프로젝트)</li>
+        <li>교육시장·경쟁사 데이터 분석, BI 리포팅, 사업전략·마케팅 전략 보고서 작성</li>
+        <li>LLM 기반 BI 지표 해설·월간 리포트 자동화</li>
+        <li>AI Pre-Campus 신규 사업 제안 총괄, KDT 수강생 멘토링</li>
+      </ul>
+    </div>
+  </div>
+  <div class="item">
+    <div class="date">2022.01 – 2022.04</div>
+    <div>
+      <div class="title">㈜서감도<em>NLP / AI</em></div>
+      <ul>
+        <li>경계선 지능 학생의 문해력 향상을 돕는 독해 상품의 NLP 모델 구축과 결과 검증</li>
+        <li>학습·분석용 데이터 전처리, 학습·서비스용 데이터 구조와 AI 서비스 아키텍처 설계</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>주요 프로젝트</h2>
+  <div class="item">
+    <div class="date">2025.04 – 2026.05</div>
+    <div>
+      <div class="title">교육시장 데이터 인텔리전스 플랫폼<em>㈜유비온</em></div>
+      <ul>
+        <li>고용24 국비 과정 데이터를 변경 빈도별 매주·격주·매달 배치로 자동 수집 (조회 응답 파싱, 재시도·실패 격리)</li>
+        <li>원본을 보존하는 PostgreSQL 4개 스키마(Raw · Course · Company · BI)와 Trigger 파싱 설계</li>
+        <li>3개 팀 27명에게 팀별 월간 리포트 자동 발송 (SQL 지표 + OpenAI API 코멘트, HTML · SMTP)</li>
+        <li>약 15명이 쓰는 내부 탐색 서비스 구축 (Google Sheets · Next.js · Vercel)</li>
+        <li>담당자 1명당 월간 조사 시간 약 1주 → 약 3시간, 약 5개월 무인 운영 후 인수인계 문서화</li>
+        <li>누적 약 7만 강좌 · 약 350만 행 DB로 경쟁사 사업성 추정, 교육상품 포지셔닝(클러스터링), 사업전략·마케팅 전략 보고서 작성</li>
+      </ul>
+      <div class="tech">Python · PostgreSQL · SQL · Selenium · Next.js · Vercel · OpenAI API · SMTP</div>
+    </div>
+  </div>
+  <div class="item">
+    <div class="date">2026.11 –</div>
+    <div>
+      <div class="title">다중 로봇 모델 예측 제어 (MPC)</div>
+      <ul>
+        <li>MPC 상태공간 모델, 비용함수, 수치 최적화 학습 후 OSQP · cuRobo 기반 제어 PoC 실험</li>
+        <li>Isaac Sim 연동에서 제어 명령 불연속성과 연산 지연 문제 분석</li>
+      </ul>
+      <div class="tech">Python · MPC · OSQP · cuRobo · CUDA · Isaac Sim · MuJoCo</div>
+    </div>
+  </div>
+  <div class="item">
+    <div class="date">2026.12 –</div>
+    <div>
+      <div class="title">ROS 2 엔지니어링 실습</div>
+      <ul>
+        <li>TF 트리 · URDF 기반 좌표계 구성, Isaac Sim과 ROS 2 토픽 연동</li>
+        <li>Nav2 · RViz2의 네임스페이스, 맵 프레임, 라이프사이클 오류 분석과 해결</li>
+      </ul>
+      <div class="tech">ROS 2 · TF2 · URDF · Nav2 · RViz2 · Isaac Sim</div>
+    </div>
+  </div>
+  <div class="item">
+    <div class="date">2026</div>
+    <div>
+      <div class="title">로봇팔 기구학과 제어</div>
+      <ul>
+        <li>UR10e 순기구학 체인과 PD 제어 튜닝, 중력·마찰 보상 탐색, Isaac Sim Pick &amp; Place 실습</li>
+      </ul>
+      <div class="tech">Isaac Sim · UR10e · Forward Kinematics · PD Control</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>강의</h2>
+  <div class="item">
+    <div class="date">2022 – 2026</div>
+    <div>
+      <div class="title">유비온 국비 온라인 강좌 3개<em>K-디지털 기초역량훈련</em></div>
+      <ul>
+        <li>파이썬 전문가 27강 · FastAPI 백엔드 30강 · AI 자율주행자동차 36강, 총 93강, 만족도 4.2 / 5 이상</li>
+        <li>고용24 기준 누적 수강생 4,639명 (공동 강의 과정 2,618명 포함)</li>
+      </ul>
+    </div>
+  </div>
+  <div class="item">
+    <div class="date">2024</div>
+    <div><div class="title">고등학교 AI 프로젝트 출강<em>포항고 · 대원여고 × 알파코</em></div>
+      <div class="meta">생성형 AI 진로 추천 시스템, 텍스트 데이터 AI 편향성 분석 프로젝트</div></div>
+  </div>
+  <div class="item">
+    <div class="date">2020 – 2021</div>
+    <div><div class="title">KERIS 딥러닝 이미지처리 교육 · ETRI 오픈 API 활용사례 세미나 연사 · 서초구청 AI 코딩 여름캠프</div></div>
+  </div>
+</section>
+
+<section>
+  <h2>교육 이수</h2>
+  <div class="item">
+    <div class="date">2026.10 – 2027.04</div>
+    <div><div class="title">K-디지털 트레이닝 AI 캠퍼스 NVIDIA 로보틱스 1회차</div>
+      <div class="meta">ROS 2 · Isaac Sim · 로봇 제어 · 매니퓰레이션 · Physical AI</div></div>
+  </div>
+</section>
+
+<section>
+  <h2>학력</h2>
+  <div class="item">
+    <div class="date">2018.03 – 2022.02</div>
+    <div><div class="title">강릉원주대학교<em>컴퓨터공학과 학사</em></div></div>
+  </div>
+</section>
+
+<section>
+  <h2>자격증</h2>
+  <ul class="certs">
+    <li><b>빅데이터분석기사</b><span>2025.12</span></li>
+    <li><b>네트워크관리사 2급</b><span>2023.12</span></li>
+    <li><b>컴퓨터활용능력 1급</b><span>2023.09</span></li>
+    <li><b>정보처리기사</b><span>2023.06</span></li>
+    <li><b>ADsP 데이터분석 준전문가</b><span>2021.04</span></li>
+  </ul>
+</section>
+
+<section>
+  <h2>기술</h2>
+  <dl class="skills">
+    <dt>데이터 · AI</dt><dd>Python, SQL, PostgreSQL, 데이터 모델링, 데이터 파이프라인, BI, Machine Learning, NLP, OpenAI API, R</dd>
+    <dt>웹 · API</dt><dd>Next.js, Vercel, FastAPI</dd>
+    <dt>로보틱스</dt><dd>ROS 2, TF2, URDF, Nav2, RViz2, MoveIt 2, Isaac Sim, MuJoCo</dd>
+    <dt>제어 · 최적화</dt><dd>PID / PD, MPC, 상태공간 모델, OSQP, cuRobo, 로봇 기구학</dd>
+  </dl>
+</section>
+</body>
+</html>

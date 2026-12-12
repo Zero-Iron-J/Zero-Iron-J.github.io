@@ -24,7 +24,7 @@ const path = [
   { year: '2020.08', big: '서초구청', title: 'AI 코딩 온라인 여름캠프', lines: ['지역 중학생 대상 실시간 교육', '파이썬 · 딥러닝 기초와 프로젝트'] },
   { year: '2020.10', big: 'ETRI', title: '오픈 API 활용사례 세미나', lines: ['유아용 질의응답 비서 구현 실습', '음성인식 API 활용 · 연사 발표'] },
   { year: '2021.08', big: 'KERIS', title: '딥러닝 이미지처리 교육', lines: ['CNN으로 코로나 탐지 실습', '한국교육학술정보원 · 온라인'] },
-  { year: '2022 – 2026', big: '유비온', title: '국비 온라인 강좌 3개', lines: [`${courseTotals.lessons}강 · 만족도 4.2 / 5 이상`, `국비과정 누적 수강생 ${courseTotals.students.toLocaleString('ko-KR')}명`] },
+  { year: '2022 – 2026', big: '유비온', title: '국비 온라인 강좌 3개', lines: [`${courseTotals.lessons}강 · 만족도 4.2 / 5 이상`, `국비과정 누적 수강생 ${courseTotals.students.toLocaleString('ko-KR')}명 (공동 강의 과정 ${courseTotals.coTaughtStudents.toLocaleString('ko-KR')}명 포함)`] },
 ] as { year: string; big: string; title: string; lines: string[] }[];
 ---
 <Base>

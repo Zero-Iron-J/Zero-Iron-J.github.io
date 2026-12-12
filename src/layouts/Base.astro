@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { profile, links, updatedAt, projects, projectHref } from '../lib/profile';
+import { profile, links, projects, projectHref } from '../lib/profile';
 import SocialLinks from '../components/SocialLinks.astro';
 
 interface Props {
@@ -23,6 +23,7 @@ const nav = [
   { id: 'education', label: '학력' },
   { id: 'experience', label: '경력' },
   { id: 'certifications', label: '자격증 · 어학' },
+  { id: 'training', label: '교육 이수' },
   { id: 'path', label: '대표 강의', sep: true }, // 여기부터 이력 너머의 두 번째 흐름
   { id: 'teaching', label: '강의 · 세미나' },
 ];
@@ -91,7 +92,6 @@ const href = (id: string) => (home ? `#${id}` : `${base}/#${id}`);
         {section !== 'projects' && (
           <div class="side-foot">
             <SocialLinks />
-            <span class="dim">업데이트 {updatedAt}</span>
           </div>
         )}
       </aside>
@@ -100,10 +100,6 @@ const href = (id: string) => (home ? `#${id}` : `${base}/#${id}`);
         <main>
           <slot />
         </main>
-        <footer class="site-footer container">
-          <span>최종 업데이트 {updatedAt}</span>
-          {links.github && <a href={links.github}>{links.github.replace('https://', '')} ↗</a>}
-        </footer>
       </div>
     </div>
 
@@ -179,6 +175,8 @@ const href = (id: string) => (home ? `#${id}` : `${base}/#${id}`);
   .brand-role { font-size: 13px; line-height: 1.6; color: var(--text-dim); }
   .brand:hover .brand-name { color: var(--accent); }
 
+  /* 메뉴로 이동했을 때 섹션 제목이 화면 꼭대기에 붙지 않게 */
+  :global(html) { scroll-padding-top: 56px; }
   .side-nav ol, .side-nav ul { list-style: none; margin: 0; padding: 0; }
   .side-nav ol { display: flex; flex-direction: column; gap: 2px; }
   .side-nav a {
@@ -202,15 +200,7 @@ const href = (id: string) => (home ? `#${id}` : `${base}/#${id}`);
   .sidebar :global(.top-social) { display: none; }
   .back { font-size: 14px; }
   .side-foot { margin-top: auto; display: flex; flex-direction: column; gap: 12px; font-size: 13px; color: var(--text-muted); }
-  .side-foot .dim { font-size: 13px; }
 
-  .site-footer {
-    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px;
-    padding-block: 40px 56px; margin-top: 64px; border-top: 1px solid var(--line);
-    font-size: 13px; color: var(--text-dim);
-  }
-  .site-footer a { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: rgba(30, 58, 138, 0.35); }
-  .site-footer a:hover { text-decoration-color: var(--accent); }
 
   /* ── 태블릿·모바일: 상단 바 + 가로 스크롤 메뉴 ── */
   @media (max-width: 1023px) {
@@ -233,7 +223,7 @@ const href = (id: string) => (home ? `#${id}` : `${base}/#${id}`);
     .side-nav a::before { top: auto; bottom: 0; left: 0; width: 0; height: 2px; transform: none; transition: width 0.25s ease; }
     .side-nav a.active::before { width: 100%; height: 2px; }
     .nav-sep { margin: 0; padding: 0; border: 0; }
-    /* 고정 상단 바 높이만큼 앵커 위치 보정 */
-    :global(html) { scroll-padding-top: 96px; }
+    /* 고정 상단 바 높이 + 여유만큼 앵커 위치 보정 */
+    :global(html) { scroll-padding-top: 120px; }
   }
 </style>

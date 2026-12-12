@@ -26,7 +26,8 @@
       "linkedin": "https://www.linkedin.com/in/%EC%98%81%EC%B2%A0-%EC%A0%84-b323a43b6/",
       "youtube": null,
       "publicEmail": "jyc1355@naver.com",
-      "cv": null
+      "cv": "/cv/jeon-youngcheol-cv-ko.pdf",
+        "cvEn": "/cv/jeon-youngcheol-cv-en.pdf"
     },
     "taglineKo": "데이터로 시작해, 움직이는 지능으로.",
     "headlineKo": "데이터 사이언티스트 · 로보틱스 & Physical AI",
@@ -387,10 +388,10 @@
       },
       "summary": "고용24 국비 과정 데이터를 주기적으로 수집해 분석, BI 리포팅, 내부 탐색 서비스까지 연결했습니다.",
       "contributions": [
-        "화면 파싱에서 조회 API로 바꾼 월간 수집 배치 (재시도 · 실패 격리)",
-        "원본을 보존하는 PostgreSQL 4개 스키마와 Trigger 파싱",
-        "3개 팀 27명 월간 리포트 자동 발송과 내부 탐색 서비스",
-        "GPT 코멘트를 붙인 팀별 월간 리포트 자동 발송 (HTML · SMTP)"
+        "조회 응답을 파싱하는 매주 · 격주 · 매달 수집 배치 (재시도 · 실패 격리)",
+        "원본을 보존하는 PostgreSQL 4개 스키마 (Raw · Course · Company · BI)",
+        "3개 팀 27명 월간 리포트 자동 발송 (OpenAI API 코멘트 · HTML · SMTP)",
+        "약 15명이 쓰는 내부 탐색 서비스 (Google Sheets · Next.js · Vercel)"
       ],
       "technologies": [
         "Python",

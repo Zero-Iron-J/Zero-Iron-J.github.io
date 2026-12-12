@@ -23,9 +23,9 @@ const K = 4; // 링을 그릴 시점
       <text x={B[0][0]} y={B[0][1] + 1} text-anchor="middle" class="rb">B</text>
       <text x="586" y="56" class="lb" style="fill:#b45309">B의 목표</text>
       <!-- 같은 시점 최소 거리 -->
-      <circle cx={B[K][0]} cy={B[K][1]} r="92" fill="#15803d" fill-opacity=".07" stroke="#15803d" stroke-width="1.8" stroke-dasharray="6 5" />
-      <path d={`M${B[K][0]} ${B[K][1]} L${B[K][0] - 88} ${B[K][1] + 26}`} stroke="#15803d" stroke-width="1.5" />
-      <text x={B[K][0] - 40} y={B[K][1] + 4} text-anchor="middle" class="dm">d_safe</text>
+      <circle cx={B[K][0]} cy={B[K][1]} r="56" fill="#15803d" fill-opacity=".07" stroke="#15803d" stroke-width="1.8" stroke-dasharray="6 5" />
+      <path d={`M${B[K][0]} ${B[K][1]} L${B[K][0] - 53} ${B[K][1] - 17}`} stroke="#15803d" stroke-width="1.5" />
+      <text x={B[K][0] - 22} y={B[K][1] + 24} text-anchor="middle" class="dm">d_safe</text>
       <text x="680" y="130" class="lb ok">같은 시점 k+4에도</text>
       <text x="680" y="152" class="lb ok">거리 ≥ d_safe</text>
       <!-- 범례 -->
