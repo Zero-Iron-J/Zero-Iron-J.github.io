@@ -6,8 +6,8 @@ import SocialLinks from '../components/SocialLinks.astro';
 import ProfilePhoto from '../components/ProfilePhoto.astro';
 import { talks, courses, courseTotals } from '../lib/evidence';
 import {
-  profile, links, projects, experience, training, teaching, education,
-  certifications, languages, awards, notes, ym, period, projectHref,
+  profile, links, projects, experience, training, education,
+  certifications, languages, ym, period, projectHref,
 } from '../lib/profile';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -173,7 +173,6 @@ const path = [
       <div class="split-body">
         <div class="acc-list">
           {teachingList.map((t) => <TeachingRow t={t} />)}
-          {teaching?.engagements?.map((g: any) => <TeachingRow t={{ year: g.period ?? '멘토링', title: g.organization, role: g.role, organization: g.description }} />)}
         </div>
       </div>
     </section>

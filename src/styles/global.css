@@ -98,8 +98,6 @@ p { margin: 0; }
 .row-text { font-size: 16px; line-height: 1.8; color: var(--text-body); }
 .row-list { margin: 0; padding-left: 18px; font-size: 16px; line-height: 1.8; color: var(--text-body); }
 
-.tags { display: flex; flex-wrap: wrap; gap: 6px; font-family: var(--font-mono); font-size: 13px; color: var(--text-muted); }
-.tags span { background: var(--surface-muted); padding: 4px 10px; }
 
 .card { background: var(--surface); border: 1px solid var(--line); }
 
@@ -110,5 +108,4 @@ p { margin: 0; }
 
 @media print {
   body { background: #fff; }
-  .site-nav { opacity: 1 !important; transform: none !important; }
 }

@@ -1,24 +1,9 @@
 {
-  "schemaVersion": "1.0.0",
-  "updatedAt": "2026-12-11",
   "profile": {
     "name": "전영철",
     "nameEn": "Jeon Young Cheol",
     "headline": "Data Scientist | Robotics & Physical AI",
-    "tagline": "From Data to Physical Intelligence",
     "summary": "컴퓨터공학을 전공하고 데이터 사이언티스트로서 데이터 수집·모델링·자동화, 머신러닝 및 데이터 기반 의사결정 지원 업무를 수행했습니다. 이후 이러한 실무 역량을 로보틱스로 확장해 로봇 제어, 최적화, ROS 2 기반 시스템 및 물리 시뮬레이션을 학습하고 구현했습니다. 기술을 이해하고 구현하며 정량적으로 검증하는 과정에 관심이 있습니다.",
-    "summaryEn": "With a background in computer engineering and professional experience in data science, I have designed and operated data pipelines, analytics systems, and internal data products. I am now extending this experience into robotics through hands-on work in robot control, optimization, ROS 2, and physics simulation.",
-    "experienceSummary": "총 경력 1년 7개월 (기존 이력서 기준)",
-    "interests": [
-      "Robotics Software",
-      "Physical AI",
-      "Model Predictive Control",
-      "Motion Planning",
-      "Robot Kinematics and Dynamics",
-      "Reinforcement Learning",
-      "Sim-to-Real",
-      "Data-driven Robotics"
-    ],
     "image": "/profile.jpg",
     "links": {
       "github": "https://github.com/Zero-Iron-J",
@@ -27,7 +12,7 @@
       "youtube": null,
       "publicEmail": "jyc1355@naver.com",
       "cv": "/cv/jeon-youngcheol-cv-ko.pdf",
-        "cvEn": "/cv/jeon-youngcheol-cv-en.pdf"
+      "cvEn": "/cv/jeon-youngcheol-cv-en.pdf"
     },
     "taglineKo": "데이터로 시작해, 움직이는 지능으로.",
     "headlineKo": "데이터 사이언티스트 · 로보틱스 & Physical AI",
@@ -46,8 +31,7 @@
       "degree": "학사",
       "degreeEn": "Bachelor's degree in Computer Engineering",
       "startDate": "2018-03",
-      "endDate": "2022-02",
-      "status": "graduated"
+      "endDate": "2022-02"
     }
   ],
   "experience": [
@@ -60,7 +44,6 @@
       "roleEn": "Data Scientist",
       "startDate": "2025-04",
       "endDate": "2026-05",
-      "status": "completed",
       "summary": "교육시장 데이터 인텔리전스 시스템을 설계·구축하고 분석 결과를 사업 의사결정에 연결했습니다.",
       "summaryLines": [
         "교육시장 데이터 인텔리전스 시스템을 설계·구축하고",
@@ -82,9 +65,7 @@
         "Vercel",
         "OpenAI API"
       ],
-      "projectId": "education-market-intelligence",
-      "publicationReviewRequired": true,
-      "publicationApproved": false
+      "projectId": "education-market-intelligence"
     },
     {
       "id": "seogamdo",
@@ -95,7 +76,6 @@
       "roleEn": "NLP / AI",
       "startDate": "2022-01",
       "endDate": "2022-04",
-      "status": "completed",
       "summary": "경계선 지능 학생의 문해력 향상을 돕는 독해 상품에서 AI 모델을 구축하고 데이터 구조를 설계했습니다.",
       "summaryLines": [
         "경계선 지능 학생의 문해력 향상을 돕는 독해 상품에서",
@@ -124,7 +104,6 @@
       "provider": "엑스와이지 (교육 운영)",
       "startDate": "2026-10-12",
       "endDate": "2027-04-02",
-      "status": "in_progress",
       "topics": [
         "ROS 2",
         "Isaac Sim",
@@ -136,22 +115,6 @@
       "description": "로보틱스 및 물리 시뮬레이션 관련 교육과 팀 프로젝트 수행 중. NVIDIA 재직 경력이나 자격 취득을 의미하지 않음."
     }
   ],
-  "teaching": {
-    "summary": "데이터 분석, 인공지능 및 소프트웨어 개발 관련 강의를 하고 교육 콘텐츠를 제작해 왔습니다.",
-    "topics": [
-      "Python",
-      "R",
-      "데이터 분석",
-      "데이터 수집",
-      "데이터 시각화",
-      "Machine Learning",
-      "Deep Learning",
-      "FastAPI",
-      "협업 도구"
-    ],
-    "engagements": [],
-    "otherEngagementsPendingVerification": true
-  },
   "languages": [],
   "certifications": [
     {
@@ -185,86 +148,12 @@
       "issuer": "한국데이터산업진흥원"
     }
   ],
-  "awards": [],
-  "skills": [
-    {
-      "category": "Programming & Data",
-      "level": "professional_experience",
-      "items": [
-        "Python",
-        "SQL",
-        "PostgreSQL",
-        "Data Modeling",
-        "Data Pipelines",
-        "BI Analytics",
-        "Machine Learning"
-      ]
-    },
-    {
-      "category": "Data & AI Applications",
-      "level": "professional_experience",
-      "items": [
-        "Next.js",
-        "Vercel",
-        "OpenAI API",
-        "R"
-      ]
-    },
-    {
-      "category": "API Development",
-      "level": "practical_experience",
-      "items": [
-        "FastAPI"
-      ]
-    },
-    {
-      "category": "Robotics Middleware",
-      "level": "hands_on_learning",
-      "items": [
-        "ROS 2",
-        "TF2",
-        "URDF",
-        "RViz2",
-        "Nav2",
-        "MoveIt 2"
-      ]
-    },
-    {
-      "category": "Control & Optimization",
-      "level": "hands_on_learning",
-      "items": [
-        "PID",
-        "PD Control",
-        "MPC",
-        "State-space Models",
-        "OSQP",
-        "cuRobo",
-        "Robot Kinematics"
-      ]
-    },
-    {
-      "category": "Simulation",
-      "level": "hands_on_learning",
-      "items": [
-        "NVIDIA Isaac Sim",
-        "MuJoCo"
-      ]
-    },
-    {
-      "category": "Systems Programming",
-      "level": "learning",
-      "items": [
-        "C++"
-      ]
-    }
-  ],
   "projects": [
     {
       "id": "multi-robot-mpc",
       "title": "Multi-Robot Model Predictive Control",
       "category": "Control & Optimization",
       "featured": true,
-      "status": "experimental",
       "period": {
         "start": "2026-11",
         "end": null
@@ -309,7 +198,6 @@
       "title": "ROS 2 Engineering Lab",
       "category": "Robotics Software",
       "featured": true,
-      "status": "in_progress",
       "period": {
         "start": "2026-12",
         "end": null
@@ -349,7 +237,6 @@
       "title": "Robotic Manipulation & Control",
       "category": "Robot Manipulation",
       "featured": true,
-      "status": "in_progress",
       "summary": "로봇암 기구학과 제어를 학습하고 물리 시뮬레이션 기반 Pick & Place 실험을 수행.",
       "contributions": [
         "UR10e 순기구학 체인 및 PD 제어 튜닝 실험",
@@ -381,7 +268,6 @@
       "title": "Education Market Data Intelligence Platform",
       "category": "Data Science & Engineering",
       "featured": true,
-      "status": "professional_completed",
       "period": {
         "start": "2025-04",
         "end": "2026-05"
@@ -413,18 +299,15 @@
         "repository": null,
         "report": null
       },
-      "publicationReviewRequired": true,
       "titleKo": "교육시장 데이터 인텔리전스 플랫폼",
       "cardSummary": "고용24 국비 과정 데이터를 주기적으로 자동 수집해 분석하고 팀별 리포트로 보내는 시스템을 만들었습니다. 그 결과 담당자의 월간 조사 시간이 약 1주에서 약 3시간으로 줄었습니다.",
-      "order": 4,
-      "publicationApproved": true
+      "order": 4
     },
     {
       "id": "nlp-ai-service",
       "title": "NLP Model Development & AI Service Architecture",
       "category": "Natural Language Processing",
       "featured": false,
-      "status": "professional_completed",
       "period": {
         "start": "2022-01",
         "end": "2022-04"
@@ -452,68 +335,9 @@
         "repository": null,
         "report": null
       },
-      "publicationReviewRequired": true,
       "titleKo": "NLP 모델 개발과 AI 서비스 설계",
       "cardSummary": "경계선 지능 학생의 문해력 향상을 돕는 독해 상품에서 AI 모델을 구축하고 데이터 구조를 설계했습니다.",
-      "order": 5,
-      "publicationApproved": false
+      "order": 5
     }
-  ],
-  "technicalNotes": [
-    {
-      "id": "mpc-foundations",
-      "title": "From State-Space Models to Model Predictive Control",
-      "category": "Control Theory",
-      "status": "planned",
-      "url": null
-    },
-    {
-      "id": "ros2-architecture",
-      "title": "Understanding ROS 2 Communication Architecture",
-      "category": "Robotics Software",
-      "status": "planned",
-      "url": null
-    },
-    {
-      "id": "gpu-motion-optimization",
-      "title": "GPU-Accelerated Motion Optimization with cuRobo",
-      "category": "Optimization",
-      "status": "planned",
-      "url": null
-    },
-    {
-      "id": "robot-kinematics",
-      "title": "Robot Kinematics and Coordinate Transformations",
-      "category": "Robotics Fundamentals",
-      "status": "planned",
-      "url": null
-    }
-  ],
-  "site": {
-    "language": "ko",
-    "navigation": [
-      "About",
-      "Projects",
-      "Notes",
-      "CV"
-    ],
-    "homeSections": [
-      "profile",
-      "experience",
-      "training",
-      "projects",
-      "teaching",
-      "education",
-      "certifications"
-    ],
-    "plannedUrl": "https://zero-iron-j.github.io/",
-    "published": false,
-    "renderRules": {
-      "hideNullFields": true,
-      "hideEmptySections": true,
-      "hideUnpublishedLinks": true,
-      "hidePlannedNotes": true,
-      "hideReviewMetadata": true
-    }
-  }
+  ]
 }

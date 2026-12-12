@@ -15,7 +15,7 @@ const meta = ((t.organization ?? '') + (t.facts?.length ? ' · ' + t.facts.join(
   </summary>
   <div class="acc-body">
     <p class="row-meta">{meta.map((x: string, i: number) => i % 2 ? <b class="fig">{x}</b> : x)}</p>
-    {(t.sourceList?.length > 0 || t.proof) && <EvidenceLinks sources={t.sourceList ?? []} proof={t.proof} inline />}
+    {(t.sourceList?.length > 0 || t.proof) && <EvidenceLinks sources={t.sourceList ?? []} proof={t.proof} />}
   </div>
 </details>
 
