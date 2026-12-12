@@ -9,7 +9,7 @@ const meta = ((t.organization ?? '') + (t.facts?.length ? ' · ' + t.facts.join(
 ---
 <details class="acc">
   <summary>
-    <span class="row-date">{t.date ? t.date.replaceAll('-', '.') : t.year ?? '연도 확인 중'}</span>
+    <span class="row-date">{t.date ? t.date.slice(0, 7).replaceAll('-', '.') : t.year ?? '연도 확인 중'}</span>
     <span class="acc-title row-title">{t.title}<small>{t.role}</small></span>
     <span class="acc-mark" aria-hidden="true"></span>
   </summary>
