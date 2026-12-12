@@ -1,0 +1,40 @@
+---
+// 형태소 분석 교차 검증 예시. 예문은 직접 만든 문장이고, 결과는 2026-12-13에 KoNLPy 0.6 Kkma · kiwipiepy 0.25로 실제로 돌린 출력이다(당시 회사 데이터 아님).
+// 두 분석기가 갈리는 토큰(diff)만 강조한다. EPT · EP 같은 태그 이름 차이는 품사 체계 차이라 강조하지 않는다.
+import '../../styles/figure.css';
+type Tok = [string, string, boolean?];
+const rows: { name: string; toks: Tok[]; note: string }[] = [
+  { name: '꼬꼬마', note: '열 → 열다 (동사)', toks: [['줄넘기', 'NNG'], ['를', 'JKO'], ['열', 'VV', true], ['ㄹ', 'ETD', true], ['번', 'NNB'], ['이나', 'JX'], ['넘', 'VV'], ['었', 'EPT'], ['어요', 'EFN'], ['.', 'SF']] },
+  { name: 'Kiwi', note: '열 → 수 (10)', toks: [['줄넘기', 'NNG'], ['를', 'JKO'], ['열', 'NR', true], ['번', 'NNB'], ['이나', 'JX'], ['넘', 'VV'], ['었', 'EP'], ['어요', 'EF'], ['.', 'SF']] },
+];
+---
+<figure class="fg card mf">
+  <div class="mf-body">
+    <p class="mf-src">줄넘기를 열 번이나 넘었어요.</p>
+    {rows.map((r) => (
+      <div class="mf-row">
+        <span class="mf-name">{r.name}</span>
+        <span class="mf-toks">{r.toks.map(([w, t, d]) => <span class:list={['mf-tok', { diff: d }]}><b>{w}</b><small>{t}</small></span>)}</span>
+        <span class="mf-note">{r.note}</span>
+      </div>
+    ))}
+  </div>
+  <figcaption><b class="fig-n"></b>같은 문장을 두 분석기로 나눈 예시. 결과가 갈리는 곳이 다시 확인할 지점이 된다.</figcaption>
+</figure>
+
+<style>
+  .mf-body { display: flex; flex-direction: column; gap: 12px; padding: 18px 20px; }
+  .mf-src { margin: 0 0 4px; font-size: 16px; font-weight: 600; color: var(--text); }
+  .mf-row { display: grid; grid-template-columns: 56px minmax(0, 1fr) 128px; gap: 12px; align-items: center; }
+  .mf-name { font-size: 13px; font-weight: 650; color: var(--c-teal); }
+  .mf-toks { display: flex; flex-wrap: wrap; gap: 6px; }
+  .mf-tok { display: inline-flex; flex-direction: column; align-items: center; min-width: 36px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: #fff; line-height: 1.3; }
+  .mf-tok b { font-size: 14px; font-weight: 600; color: var(--text); }
+  .mf-tok small { font-family: var(--font-mono); font-size: 11px; color: var(--text-dim); }
+  .mf-tok.diff { border-color: var(--c-amber); background: var(--t-amber); }
+  .mf-tok.diff small { color: var(--c-amber); }
+  .mf-note { font-size: 13px; color: var(--c-amber); font-weight: 600; }
+  @media (max-width: 640px) {
+    .mf-row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  }
+</style>

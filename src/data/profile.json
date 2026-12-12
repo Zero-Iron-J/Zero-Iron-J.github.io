@@ -322,9 +322,10 @@
       ],
       "technologies": [
         "Python",
-        "NLP",
-        "Machine Learning",
-        "Deep Learning"
+        "KoNLPy (Kkma)",
+        "Kiwi",
+        "LSTM",
+        "AWS"
       ],
       "media": {
         "thumbnail": null,

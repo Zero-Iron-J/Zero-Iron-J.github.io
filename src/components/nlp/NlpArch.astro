@@ -1,0 +1,28 @@
+---
+// NLP 독해 학습 플랫폼 아키텍처 (사용자 설명 2026-12-13): ETRI 어휘 자원 · 초등 국어 교과서 → 토큰화 · 재구성 검증 → 적층 LSTM → AWS 백엔드 → 학습 플랫폼
+// 교과서 데이터화 · 모델 · AWS는 설계·시도 단계. 회사 코드·내부 화면은 쓰지 않는다.
+import ArchFigure from '../robot/ArchFigure.astro';
+---
+<ArchFigure w={1000} h={300}
+  aria="ETRI 어휘 자원과 초등 국어 교과서를 꼬꼬마와 Kiwi 두 형태소 분석기로 교차 검증하며 토큰화하고, 대표의 알고리즘에 따라 토큰을 다시 구성해 검증한다. 이 데이터로 LSTM을 여러 층 쌓은 모델을 학습시키고, AWS 백엔드를 거쳐 경계선 지능 학생이 쓰는 학습 플랫폼에 연결하는 구조로 설계했다."
+  caption="전체 아키텍처. 어휘 자원과 교과서를 토큰으로 바꿔 모델을 학습시키고 AWS 백엔드로 학습 플랫폼에 연결한다."
+  groups={[
+    { x: 20, y: 20, w: 430, h: 260, label: '데이터 준비', tone: 'teal' },
+    { x: 480, y: 20, w: 350, h: 260, label: '모델 · 서비스 설계', tone: 'blue' },
+  ]}
+  nodes={[
+    { x: 40, y: 66, w: 170, h: 86, label: 'ETRI 어휘 자원', sub: ['word bag'], tone: 'teal', soft: true },
+    { x: 40, y: 176, w: 170, h: 86, label: '초등 국어 교과서', sub: ['데이터화 시도'], tone: 'teal', soft: true },
+    { x: 240, y: 104, w: 200, h: 122, label: '형태소 분석', sub: ['꼬꼬마 · Kiwi', '교차 검증', '토큰 재구성 검증'], key: true, tone: 'teal' },
+    { x: 500, y: 110, w: 150, h: 110, label: '적층 LSTM', sub: ['자사 모델'], tone: 'violet' },
+    { x: 670, y: 110, w: 140, h: 110, label: 'AWS 백엔드', sub: ['처음 학습해', '도입 준비'], tone: 'blue' },
+    { x: 855, y: 110, w: 125, h: 110, label: '학습 플랫폼', sub: ['경계선 지능', '학생'], tone: 'amber', soft: true },
+  ]}
+  links={[
+    { d: 'M210 109 H225 V150 H238' },
+    { d: 'M210 219 H225 V180 H238' },
+    { d: 'M440 165 H498', accent: true },
+    { d: 'M650 165 H668' },
+    { d: 'M810 165 H853' },
+  ]}
+/>
