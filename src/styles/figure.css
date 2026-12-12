@@ -3,6 +3,10 @@
 .fg-body { padding: 18px 20px; }
 .fg figcaption { padding: 10px 18px; border-top: 1px solid var(--line); font-size: 13px; line-height: 1.7; color: var(--text-dim); }
 .fg figcaption b { color: var(--text); font-weight: 600; margin-right: 6px; }
+/* 그림 번호: 본문(.prose) 안의 figure 순서대로 자동 */
+.prose { counter-reset: fig; }
+.prose figure { counter-increment: fig; }
+.fig-n::before { content: "그림 " counter(fig); }
 
 /* 모바일(640px 이하): 가로 도식 대신 세로 배치(.fg-m)를 보인다 */
 .fg-m { display: none; }

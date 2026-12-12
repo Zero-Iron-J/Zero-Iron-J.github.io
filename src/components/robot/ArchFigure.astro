@@ -6,8 +6,10 @@ type Node = { x: number; y: number; w: number; h: number; label: string; sub?: s
 type Link = { d: string; accent?: boolean; dashed?: boolean };
 type Note = { x: number; y: number; text: string; anchor?: 'start' | 'middle' | 'end'; strong?: boolean };
 type Group = { x: number; y: number; w: number; h: number; label: string; tone?: string };
-interface Props { num: number; caption: string; aria: string; w: number; h: number; minWidth?: number; groups?: Group[]; nodes: Node[]; links?: Link[]; notes?: Note[] }
-const { num, caption, aria, w, h, minWidth = 760, groups = [], nodes, links = [], notes = [] } = Astro.props;
+interface Props { caption: string; aria: string; w: number; h: number; minWidth?: number; groups?: Group[]; nodes: Node[]; links?: Link[]; notes?: Note[] }
+const { caption, aria, w, h, minWidth = 760, groups = [], nodes, links = [], notes = [] } = Astro.props;
+// 화살표 marker id: 한 페이지에 도식이 여럿이어도 겹치지 않게 aria 문구로 만든다
+const mid = 'af-' + [...aria].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7).toString(36);
 // 모바일 세로 배치: 노드를 순서대로, 그룹 안에 있으면 그 그룹 단계로 묶는다
 const inG = (n: Node) => groups.find((g) => n.x >= g.x && n.x + n.w <= g.x + g.w && n.y >= g.y && n.y + n.h <= g.y + g.h);
 const stages: { title: string; tone?: string; rows: { t: string; d?: string; tone?: string }[] }[] = [];
@@ -25,8 +27,8 @@ const foot = notes.filter((t) => t.strong).map((t) => t.text);
   <div class="fg-body scroll">
     <svg class="arch" viewBox={`10 10 ${w - 20} ${h - 14}`} role="img" aria-label={aria} style={`min-width:${minWidth}px`}>
       <defs>
-        <marker id={`af-${num}`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#a6abb3" /></marker>
-        <marker id={`af-${num}-a`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1e3a8a" /></marker>
+        <marker id={mid} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#a6abb3" /></marker>
+        <marker id={`${mid}-a`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1e3a8a" /></marker>
       </defs>
       {groups.map((g) => (
         <g>
@@ -35,7 +37,7 @@ const foot = notes.filter((t) => t.strong).map((t) => t.text);
         </g>
       ))}
       {links.map((l) => (
-        <path d={l.d} fill="none" stroke={l.accent ? '#1e3a8a' : '#a6abb3'} stroke-width={l.accent ? 2 : 1.6} stroke-dasharray={l.dashed ? '5 5' : undefined} marker-end={`url(#af-${num}${l.accent ? '-a' : ''})`} />
+        <path d={l.d} fill="none" stroke={l.accent ? '#1e3a8a' : '#a6abb3'} stroke-width={l.accent ? 2 : 1.6} stroke-dasharray={l.dashed ? '5 5' : undefined} marker-end={`url(#${mid}${l.accent ? '-a' : ''})`} />
       ))}
       {nodes.map((n) => {
         const lines = n.sub ?? [];
@@ -53,7 +55,7 @@ const foot = notes.filter((t) => t.strong).map((t) => t.text);
     </svg>
   </div>
   <MobileFlow stages={stages} foot={foot} />
-  <figcaption><b>그림 {num}</b>{caption}</figcaption>
+  <figcaption><b class="fig-n"></b>{caption}</figcaption>
 </figure>
 
 <style>

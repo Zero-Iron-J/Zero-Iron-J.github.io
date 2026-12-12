@@ -1,0 +1,23 @@
+---
+// 스크린샷·사진·영상 자리. src가 있으면 실제 이미지, 없으면 무엇을 찍어 넣을지 적힌 빈 자리(가안용)를 보여 준다.
+// 이미지 파일은 public/projects/<프로젝트 id>/ 에 넣고 src="/projects/<id>/<파일>"로 지정.
+import '../styles/figure.css';
+interface Props { caption: string; want?: string; src?: string; alt?: string; ratio?: string }
+const { caption, want, src, alt = caption, ratio = '16 / 9' } = Astro.props;
+---
+<figure class="fg card shot">
+  {src
+    ? <img src={src} alt={alt} loading="lazy" style={`aspect-ratio:${ratio}`} />
+    : <div class="slot" style={`aspect-ratio:${ratio}`}><span class="tag">자리</span><p>{want}</p></div>}
+  <figcaption><b class="fig-n"></b>{caption}</figcaption>
+</figure>
+
+<style>
+  .shot img { display: block; width: 100%; height: auto; object-fit: cover; background: #f2f3f5; }
+  .slot {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 24px;
+    background: repeating-linear-gradient(135deg, #f6f7f9 0 14px, #eff1f4 14px 28px); color: var(--text-muted); text-align: center;
+  }
+  .slot .tag { font-family: var(--font-mono); font-size: 12px; padding: 2px 8px; border: 1px dashed var(--text-dim); color: var(--text-dim); }
+  .slot p { margin: 0; max-width: 32em; font-size: 14px; line-height: 1.6; }
+</style>

@@ -1,5 +1,5 @@
 ---
-// 그림 6. 결과: 배치마다 쌓인 교육시장 DB → 분석 → 사업 활용. 항목은 사용자 확인 사실만 (2026-12-11).
+// 결과: 배치마다 쌓인 교육시장 DB → 분석 → 사업 활용. 항목은 사용자 확인 사실만 (2026-12-11).
 import '../../styles/figure.css';
 import MobileFlow from '../MobileFlow.astro';
 const analyses = [
@@ -67,7 +67,7 @@ const uy = (i: number) => 48 + i * 54;
     { title: '분석', tone: 'amber', rows: analyses.map((a) => ({ t: a.t })) },
     { title: '사업 활용', tone: 'green', rows: uses.map((u) => ({ t: u.t, d: u.s })) },
   ]} />
-  <figcaption><b>그림 6</b>쌓인 데이터가 분석과 사업 보고서의 원천이 됐다.</figcaption>
+  <figcaption><b class="fig-n"></b>쌓인 데이터가 분석과 사업 보고서의 원천이 됐다.</figcaption>
 </figure>
 <style>
   .scroll { overflow-x: auto; }

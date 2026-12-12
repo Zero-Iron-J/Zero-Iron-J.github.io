@@ -1,0 +1,7 @@
+---
+// 절 도입 문단: 한 줄에 한 문장. 문장마다 1440px에서 한 줄에 들어가게 쓴다.
+// 예: <Lead lines={['첫 문장입니다.', '둘째 문장입니다.']} />
+interface Props { lines: string[] }
+const { lines } = Astro.props;
+---
+<p class="lead">{lines.map((l, i) => <>{i > 0 && <br />}{l}</>)}</p>

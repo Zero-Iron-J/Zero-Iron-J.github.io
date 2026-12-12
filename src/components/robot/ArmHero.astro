@@ -1,5 +1,5 @@
 ---
-// 그림 1. 로봇팔 Pick & Place 한눈에 보기 (개념도). 팔 자세는 2링크 역기구학으로 계산해 그린다(그림용).
+// 로봇팔 Pick & Place 한눈에 보기 (개념도). 팔 자세는 2링크 역기구학으로 계산해 그린다(그림용).
 import '../../styles/figure.css';
 const L1 = 120, L2 = 110, L3 = 36;
 const pose = (x0: number, tx: number, ty: number) => {
@@ -50,7 +50,7 @@ const r = (v: number) => Math.round(v * 10) / 10;
   <div class="fg-m crops">
     {frames.map((f) => <svg viewBox={`${f.x0 + 6} 8 308 342`} role="img" aria-label={`${f.n}. ${f.t}`}><use href="#arm-hero" /></svg>)}
   </div>
-  <figcaption><b>그림 1</b>Isaac Sim UR10e로 접근 → 집기 → 옮겨 놓기 (Pick &amp; Place 실습, 개념도).</figcaption>
+  <figcaption><b class="fig-n"></b>Isaac Sim UR10e로 접근 → 집기 → 옮겨 놓기 (Pick &amp; Place 실습, 개념도).</figcaption>
 </figure>
 
 <style>

@@ -1,8 +1,8 @@
 ---
-// 그림 2. 다중 로봇 MPC 아키텍처: 시뮬레이션 상태 → MPC 문제(모델 · 비용 · 제약) → 솔버 → 첫 입력만 적용, 매 주기 반복
+// 다중 로봇 MPC 아키텍처: 시뮬레이션 상태 → MPC 문제(모델 · 비용 · 제약) → 솔버 → 첫 입력만 적용, 매 주기 반복
 import ArchFigure from './ArchFigure.astro';
 ---
-<ArchFigure num={2} w={1000} h={390}
+<ArchFigure w={1000} h={390}
   aria="Isaac Sim의 여러 로봇에서 현재 상태 x(k)를 받아 상태공간 모델과 비용 · 제약으로 MPC 문제를 만들고, OSQP나 cuRobo로 풀어 N 스텝 계획 중 첫 입력 u(k)만 로봇에 적용한다. 다음 제어 주기에 다시 계산한다."
   caption="전체 아키텍처. 제어 주기마다 현재 상태로 문제를 새로 풀고, 첫 입력만 로봇에 보낸다."
   groups={[{ x: 290, y: 20, w: 690, h: 270, label: 'MPC 제어기 · 매 제어 주기', tone: 'blue' }]}

@@ -1,0 +1,48 @@
+---
+// 상세 페이지 상단: 큰 대표 장면 1개 + 상태별 작은 장면 타일 (영상 그리드형).
+// tiles는 2개(3칸 격자) 또는 4개(4칸 격자). 큰 장면이 2×2를 차지하므로 이 두 경우에 빈칸 없이 채워진다.
+// 칸마다 단계 색 라벨(데이터분석 도식과 같은 --c-*/--t-* 팔레트). src가 없으면 무엇을 넣을지 적힌 빈 자리.
+// src: 이미지(.jpg/.png/.gif/.webp) 또는 영상(.mp4/.webm, 자동 재생·무음·반복). public/projects/<id>/ 에 넣는다.
+import '../styles/figure.css';
+type Tone = 'teal' | 'blue' | 'amber' | 'violet' | 'green' | 'red';
+interface Shot { label: string; tone: Tone; title: string; want?: string; src?: string }
+interface Props { caption: string; main: Shot; tiles: Shot[] }
+const { caption, main, tiles } = Astro.props;
+const cols = tiles.length === 2 ? 3 : 4;
+const isVideo = (s?: string) => !!s && /\.(mp4|webm)$/i.test(s);
+---
+<figure class="fg card mh">
+  <div class="mh-grid" style={`--cols:${cols}`}>
+    {[main, ...tiles].map((s, i) => (
+      <div class:list={['mh-cell', { main: i === 0 }]} style={`--c:var(--c-${s.tone});--t:var(--t-${s.tone})`}>
+        <div class="mh-media">
+          {s.src
+            ? (isVideo(s.src)
+                ? <video src={s.src} autoplay muted loop playsinline aria-label={s.title} />
+                : <img src={s.src} alt={s.title} loading={i === 0 ? 'eager' : 'lazy'} />)
+            : <p class="mh-want">{s.want}</p>}
+        </div>
+        <div class="mh-cap"><span class="mh-chip">{s.label}</span><span class="mh-title">{s.title}</span></div>
+      </div>
+    ))}
+  </div>
+  <figcaption><b class="fig-n"></b>{caption}</figcaption>
+</figure>
+
+<style>
+  .mh-grid { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 12px; padding: 18px 20px; }
+  .mh-cell { display: flex; flex-direction: column; border: 1px solid color-mix(in srgb, var(--c) 30%, transparent); border-radius: 10px; background: var(--t); overflow: hidden; }
+  .mh-cell.main { grid-column: span 2; grid-row: span 2; }
+  .mh-media { position: relative; aspect-ratio: 16 / 10; flex: 1; background: repeating-linear-gradient(135deg, #f6f7f9 0 12px, #eff1f4 12px 24px); display: flex; align-items: center; justify-content: center; }
+  .mh-media img, .mh-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .mh-want { margin: 0; padding: 10px 14px; max-width: 26em; font-size: 12.5px; line-height: 1.55; color: var(--text-muted); text-align: center; }
+  .main .mh-want { font-size: 14px; }
+  .mh-cap { display: flex; align-items: baseline; gap: 8px; padding: 8px 10px; border-top: 1px solid color-mix(in srgb, var(--c) 22%, transparent); }
+  .mh-chip { flex: none; font-size: 11.5px; font-weight: 650; color: var(--c); }
+  .mh-title { min-width: 0; font-size: 13px; font-weight: 550; color: var(--text); line-height: 1.4; }
+  .main .mh-cap { padding: 10px 12px; }
+  .main .mh-title { font-size: 14.5px; }
+  @media (max-width: 900px) {
+    .mh-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 14px; gap: 10px; }
+  }
+</style>

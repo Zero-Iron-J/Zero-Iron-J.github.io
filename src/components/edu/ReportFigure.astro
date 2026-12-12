@@ -1,5 +1,5 @@
 ---
-// 그림 4. 팀에 전달: 탐색 서비스(상시)와 월간 리포트(월 1회). 리포트의 계산은 SQL, 설명은 LLM으로 나눈다
+// 팀에 전달: 탐색 서비스(상시)와 월간 리포트(월 1회). 리포트의 계산은 SQL, 설명은 LLM으로 나눈다
 import '../../styles/figure.css';
 import MobileFlow from '../MobileFlow.astro';
 const S = 40;
@@ -64,7 +64,7 @@ const S = 40;
     { title: '탐색 서비스 · 상시', tone: 'amber', rows: [{ t: 'Google Sheets → Next.js · Vercel' }, { t: '내부 사용자 약 15명', d: '검색 · CSV 내려받기 · 추이 차트 (화면 디자인 일부 협업)' }] },
     { title: '월간 리포트 · 월 1회', rows: [{ t: '팀별 추출', d: '관심 사업 · 범위' }, { t: '계산 · SQL', d: '모집 · 정원 · 수료 등 수치. 숫자는 DB 계산값 그대로', tone: 'blue' }, { t: '설명 · OpenAI API', d: '변화 · 특이 동향 코멘트 (JSON)', tone: 'violet' }, { t: 'HTML 템플릿 → SMTP', d: '3개 팀 27명' }] },
   ]} />
-  <figcaption><b>그림 5</b>탐색 서비스는 상시 조회, 월간 리포트는 매달 발송. 리포트의 수치는 SQL로, 코멘트만 LLM으로.</figcaption>
+  <figcaption><b class="fig-n"></b>탐색 서비스는 상시 조회, 월간 리포트는 매달 발송. 리포트의 수치는 SQL로, 코멘트만 LLM으로.</figcaption>
 </figure>
 <style>
   .scroll { overflow-x: auto; }

@@ -1,5 +1,5 @@
 ---
-// 그림 3. 데이터 모델: Raw에 원본을 보존하고 Trigger로 Course · Company에 파싱, 둘을 합쳐 BI view로 분석
+// 데이터 모델: Raw에 원본을 보존하고 Trigger로 Course · Company에 파싱, 둘을 합쳐 BI view로 분석
 import '../../styles/figure.css';
 import MobileFlow from '../MobileFlow.astro';
 type Card = { x: number; y: number; w: number; name: string; lines: string[]; view?: boolean };
@@ -57,7 +57,7 @@ const OX = 770, OW = 214, OH = 56;
     { title: 'PostgreSQL', tone: 'blue', rows: [{ t: 'Raw', d: '수집 원본 그대로, 고쳐 쓰지 않음' }, { t: 'Course', d: '강좌 · 회차 · 모집 지표 (Trigger 파싱)' }, { t: 'Company', d: '사업자등록 기준 기관 · 회사 (Trigger 파싱)' }, { t: 'BI view', d: '강좌 × 기관 결합 view' }] },
     { title: '분석', tone: 'amber', rows: [{ t: '경쟁사 사업성 추정', d: '매출 추정 − 마케팅 비용' }, { t: '강의 트렌드', d: '기간별 변화' }, { t: '사업별 사업성 추정', d: '폐강 현황 포함' }] },
   ]} />
-  <figcaption><b>그림 3</b>원본은 Raw에 그대로 두고 Trigger로 Course · Company에 나눠 담는다. 분석은 BI view에서.</figcaption>
+  <figcaption><b class="fig-n"></b>원본은 Raw에 그대로 두고 Trigger로 Course · Company에 나눠 담는다. 분석은 BI view에서.</figcaption>
 </figure>
 <style>
   .scroll { overflow-x: auto; }

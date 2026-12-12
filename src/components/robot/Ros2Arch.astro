@@ -1,8 +1,8 @@
 ---
-// 그림 2. ROS 2 연동 아키텍처: Isaac Sim 로봇 모델 · ROS 2 연동 → TF · 토픽 → Nav2 · RViz2, 이동 명령은 다시 시뮬레이션으로
+// ROS 2 연동 아키텍처: Isaac Sim 로봇 모델 · ROS 2 연동 → TF · 토픽 → Nav2 · RViz2, 이동 명령은 다시 시뮬레이션으로
 import ArchFigure from './ArchFigure.astro';
 ---
-<ArchFigure num={2} w={1000} h={400}
+<ArchFigure w={1000} h={400}
   aria="Isaac Sim의 URDF 로봇 모델이 ROS 2로 연동되어 TF 트리와 센서 · 상태 토픽을 낸다. Nav2와 RViz2가 이를 받아 map 프레임 위에서 쓰고, Nav2의 이동 명령은 다시 시뮬레이션 로봇으로 간다. 네임스페이스, 맵 경로, 라이프사이클 관련 오류를 점검했다."
   caption="전체 아키텍처. 시뮬레이션 로봇의 TF와 토픽을 Nav2 · RViz2가 같은 기준으로 쓰도록 맞췄다."
   groups={[

@@ -1,36 +1,102 @@
 ---
-# MDX가 페이지를 직접 구성 (그림 1 → 한 일 · 확인한 것 → 아키텍처 → 본문)
+# [목데이터] 배경 · 목표 · 회고 문장은 구조 확인용 예시. 2026-12-13 사용자 결정으로 이 상태로 배포. 실제 내용으로 교체 필요
+# 틀: templates/project-detail.mdx (그림 1 → 배경 → 목표 → 전체 아키텍처 → 번호 절 → 회고)
 compact: true
 next: []
-# 진행 과정: 진행 순서대로. date(YYYY.MM.DD)는 확인되면 추가
-log:
-  - title: MuJoCo MPC 기본 예제
-    body: 예측 구간 N과 시간 간격 Δt가 추종 성능에 주는 영향 확인.
-  - title: Isaac Sim 개별 집기 예제 실행
-    body: 다중 로봇에 앞서 단일 로봇의 기준 동작을 먼저 확보.
-  - title: 다중 로봇 PoC — 명령 불연속성 발견
-    body: 제어 주기마다 해가 튀면서 명령이 끊기는 현상과 연산 지연을 관찰.
 ---
 import MpcHero from '../../components/robot/MpcHero.astro';
 import MpcArch from '../../components/robot/MpcArch.astro';
-import Outcome from '../../components/Outcome.astro';
 import HorizonFigure from '../../components/HorizonFigure.astro';
 import Formula from '../../components/Formula.astro';
+import ShotSlot from '../../components/ShotSlot.astro';
+import MediaHero from '../../components/MediaHero.astro';
+import Lead from '../../components/Lead.astro';
 
-<MpcHero />
+<MediaHero caption="다중 로봇 MPC 실험 장면. 시뮬레이션 · 예제 · 최적화 결과를 한 화면에."
+  main={{ label: 'Isaac Sim', tone: 'teal', title: '다중 로봇 PoC', want: '두 로봇이 같은 작업 공간에서 각자 목표로 움직이는 장면 (5~10초 GIF 또는 영상)' }}
+  tiles={[
+    { label: 'MuJoCo', tone: 'teal', title: 'MPC 기본 예제', want: 'MuJoCo MPC 예제 실행 화면' },
+    { label: 'Isaac Sim', tone: 'teal', title: '단일 로봇 집기', want: '로봇 한 대가 물체를 집는 예제 화면' },
+    { label: 'cuRobo', tone: 'violet', title: 'GPU 궤적 최적화', want: 'cuRobo로 계산한 궤적 화면' },
+    { label: 'MPC', tone: 'blue', title: '예측 궤적', want: '매 주기 예측한 N 스텝 궤적을 띄운 디버그 화면' },
+  ]} />
 
-<Outcome id="multi-robot-mpc" />
+## 배경
+
+<Lead lines={[
+  '물류 창고나 공장에서는 로봇 여러 대가 같은 공간을 나눠 씁니다.',
+  '각자 경로를 따로 짜면 서로의 움직임을 모른 채 부딪힐 위험이 생깁니다.',
+  '그래서 앞으로의 움직임을 예측하며 함께 계획하는 MPC를 직접 실험했습니다.',
+]} />
+
+- 출발점: NVIDIA 로보틱스 과정의 다중 로봇 제어 과제
+- 계기: 데이터 일에서 다룬 최적화 · 시계열 문제와 닮은 구조
+
+## 목표
+
+<Lead lines={[
+  'GPU로 여러 로봇의 MPC를 제어 주기 안에 풀 수 있는지 확인하는 것이 목표였습니다.',
+  '로봇 사이 거리 제약을 문제 안에 넣었을 때 명령이 안정적인지도 함께 보려 했습니다.',
+]} />
+
+- 제어 주기 안에 해가 나오는가
+- 거리 제약을 넣어도 명령이 매끄러운가
+- 시뮬레이터와 붙였을 때 같은 결과가 나오는가
 
 ## 전체 아키텍처
 
+<Lead lines={[
+  '시뮬레이터의 상태를 받아 MPC 문제를 풀고 첫 제어 입력만 로봇에 보냅니다.',
+  '이 루프를 제어 주기마다 반복해 계획을 계속 고쳐 나갑니다.',
+]} />
+
 <MpcArch />
 
-## 문제 정의
+## 1. 문제 정의
+
+<Lead lines={[
+  '여러 로봇이 같은 공간에서 각자 목표를 따라가야 합니다.',
+  '목표 오차와 입력 크기를 줄이면서 로봇 사이 거리를 지키는 최적화 문제로 세웠습니다.',
+]} />
+
+<MpcHero />
 
 <Formula />
 
-- 목적: 목표와의 오차와 제어 입력의 크기를 함께 최소화
 - 제약: 상태공간 모델, 로봇 사이 최소 거리 d_safe
 - 풀이: QP는 OSQP, GPU 궤적 최적화는 cuRobo로 실험
 
+## 2. 예측 구간과 시간 간격
+
+<Lead lines={[
+  'MPC는 앞으로 N 스텝을 예측하고 첫 입력만 실행합니다.',
+  'MuJoCo MPC 기본 예제로 N과 Δt가 추종 성능에 주는 영향을 먼저 확인했습니다.',
+]} />
+
 <HorizonFigure />
+
+- N이 길수록 궤적은 매끄럽지만 한 주기 연산 시간 증가
+- 상태공간 모델 · 비용함수 · 수치 최적화 이론 학습
+
+## 3. Isaac Sim 연동
+
+<Lead lines={[
+  '단일 로봇 집기 예제로 기준 동작을 먼저 확보했습니다.',
+  '이후 여러 로봇으로 넓힌 PoC에서 제어 명령의 안정성 문제를 분석했습니다.',
+]} />
+
+<ShotSlot caption="다중 로봇 PoC의 제어 명령. 주기마다 해가 튀며 명령이 끊긴다." want="시간에 따른 관절 속도 명령 그래프 (로그에서 뽑은 실제 값). 끊기는 구간이 보이게." ratio="2 / 1" />
+
+- 제어 주기마다 해가 튀면서 명령이 끊기는 현상 관찰
+- 연산 지연 문제 발견
+
+## 회고
+
+<Lead lines={[
+  '예제에서는 잘 돌던 MPC도 시뮬레이터와 붙이자 명령이 끊기고 연산이 밀렸습니다.',
+  '제어는 알고리즘보다 주기 · 지연 · 초기값 같은 실행 조건에서 먼저 무너졌습니다.',
+  '다음에는 해의 튐과 연산 시간부터 잡을 계획입니다.',
+]} />
+
+- 이전 해를 초기값으로 쓰는 warm start로 해의 튐 완화
+- 예측 구간 단축으로 연산 시간을 제어 주기 안에 맞추기
